@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://kamranmuazzam.github.io/Researchers-IDE-RIDE/"><strong>Website</strong></a> ·
   <a href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"><strong>Microsoft Store (Windows 10/11)</strong></a> ·
   <a href="PRIVACY.md">Privacy Policy</a> ·
   <a href="LICENSE">License Notice</a>
@@ -21,6 +22,7 @@
 | Field | Value |
 | --- | --- |
 | **Application Name** | Researchers IDE \| RIDE |
+| **Website (GitHub Pages)** | https://kamranmuazzam.github.io/Researchers-IDE-RIDE/ |
 | **Publisher / Developer** | NATDS (Kamran Muazzam) |
 | **GitHub Owner** | `@kamranmuazzam` |
 | **Microsoft Store Product ID** | `9P2CBGGKGPB9` |
