@@ -8,56 +8,65 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="./">
-        <img src="assets/logo.png" alt="RIDE logo" />
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="./">
+        <img src="assets/logo.png" alt="Researchers IDE | RIDE icon" />
         <span>Researchers IDE | RIDE</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./">Home</a>
+      <nav class="masthead-nav" aria-label="Primary">
+        <a href="./">Overview</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
         <a href="terms.html">Terms</a>
-        <a href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE">GitHub</a>
+        <a href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main class="container prose">
-    <h1>Privacy Policy</h1>
-    <p><strong>Effective date:</strong> December 14, 2026 · <strong>Publisher:</strong> NATDS (Kamran Muazzam)</p>
+  <main class="doc-page">
+    <div class="wrap-narrow">
+      <div class="doc-header">
+        <p class="eyebrow">Legal &amp; Governance</p>
+        <h1>Privacy Policy</h1>
+        <p class="doc-meta">Effective Date: December 14, 2026 · Publisher: NATDS (Kamran Muazzam)</p>
+      </div>
 
-    <h2>1. Local Research Workspace</h2>
-    <p>
-      Your workspace folders, PDFs, datasets, manuscripts, and local chat history remain stored locally on your machine.
-      NATDS does not sell, publish, or claim ownership over your research files.
-    </p>
+      <div class="doc-body">
+        <h2>1. Local Research Workspace</h2>
+        <p>
+          Your workspace folders, PDFs, datasets, manuscripts, and local chat history remain stored locally on your machine.
+          NATDS does not sell, publish, or claim ownership over your research files.
+        </p>
 
-    <h2>2. Authentication &amp; Usage Accounting</h2>
-    <p>
-      Account sign-in uses Google Firebase Authentication (email/password or Google Sign-In). Your account record stores
-      your email address, membership tier, daily/weekly token usage totals, active session device metadata (computer name, OS,
-      and approximate IP region), and—for Free-tier accounts—a one-way cryptographic hash of your operating system device ID
-      to prevent duplicate Free signups on the same device.
-    </p>
+        <h2>2. Authentication &amp; Usage Accounting</h2>
+        <p>
+          Account sign-in uses Google Firebase Authentication (email/password or Google Sign-In). Your account record stores
+          your email address, membership tier, daily and weekly usage totals, active session device metadata (computer name,
+          operating system, and approximate IP region), and—for Free-tier accounts—a one-way cryptographic hash of your
+          operating system device ID to prevent duplicate Free signups on the same device.
+        </p>
 
-    <h2>3. AI Gateway Processing</h2>
-    <p>
-      When you send a research task to an online model, your prompt and relevant workspace excerpts are sent over HTTPS
-      through Kado (<code>api.kado.so</code>) under application ID <code>app_fyRwE-btJKq1TmhgLLyq9g</code> solely to fulfill your request.
-    </p>
+        <h2>3. Online Request Processing</h2>
+        <p>
+          When you send a research task to an online model, your prompt and relevant workspace excerpts are sent over HTTPS
+          through Kado (<code>api.kado.so</code>) under application ID <code>app_fyRwE-btJKq1TmhgLLyq9g</code> solely to
+          fulfill your request.
+        </p>
 
-    <h2>4. Support &amp; Deletion Requests</h2>
-    <p>
-      To request account support or deletion, contact NATDS at
-      <a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a>.
-    </p>
+        <h2>4. Support &amp; Account Deletion</h2>
+        <p>
+          To request account support or account deletion, contact NATDS at
+          <a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a>.
+        </p>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
+  <footer class="colophon">
+    <div class="wrap colophon-inner">
       <span>© 2026 NATDS (Kamran Muazzam).</span>
-      <div class="footer-links">
-        <a href="./">Home</a>
+      <div class="colophon-links">
+        <a href="./">Overview</a>
         <a href="terms.html">Terms of Use</a>
       </div>
     </div>
