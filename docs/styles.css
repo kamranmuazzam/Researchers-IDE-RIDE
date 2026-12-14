@@ -841,6 +841,11 @@ code {
     gap: 12px;
   }
 
+  .masthead-nav {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
   .hero-stage {
     padding-top: 48px;
     padding-bottom: 48px;
@@ -852,6 +857,82 @@ code {
 
   .hero-copy {
     padding-bottom: 32px;
+  }
+
+  .app-chrome {
+    height: auto;
+    min-height: 36px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .app-chrome-left {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .app-chrome-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-chrome-badge {
+    display: none;
+  }
+
+  .matrix-table th:nth-child(2),
+  .matrix-table td:nth-child(2) {
+    display: none;
+  }
+
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .spec-table tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .spec-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .spec-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 4px 0;
+    border-bottom: none;
+    text-align: right;
+  }
+
+  .spec-table td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .spec-table td.tier-name {
+    font-size: 16px;
+    padding-bottom: 8px;
+  }
+
+  .spec-table td.tier-name::before {
+    display: none;
   }
 
   .band {
