@@ -6,128 +6,239 @@
   <title>Researchers IDE | RIDE — Desktop Research Workspace</title>
   <meta
     name="description"
-    content="Researchers IDE | RIDE is a desktop workspace published by NATDS for literature review, research gap identification, quantitative data analysis, and manuscript drafting."
+    content="Researchers IDE | RIDE keeps scholarly PDFs, statistical datasets, and cited manuscript drafts inside one local desktop workspace."
   />
   <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="wordmark" href="./">
-        <img src="assets/logo.png" alt="Researchers IDE | RIDE icon" />
-        <span>Researchers IDE | RIDE</span>
+        <svg class="wordmark-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="17" height="17" rx="3" stroke="#1f1b16" stroke-width="1.5" />
+          <path d="M6.5 2V11L9 9.2L11.5 11V2" fill="#8c2f19" />
+          <path d="M5.5 14.5H14.5" stroke="#1f1b16" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+        <span>Researchers IDE</span>
       </a>
-      <nav class="masthead-nav" aria-label="Primary">
-        <a href="#workflows">Workflows</a>
-        <a href="#editions">Editions</a>
-        <a href="#record">Publisher Record</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
+      <div class="masthead-right">
+        <nav class="masthead-nav" aria-label="Primary">
+          <a href="#workflows">Workflows</a>
+          <a href="#editions">Editions</a>
+          <a href="#record">Publisher record</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+        <a
+          class="nav-cta"
+          href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Download</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Desktop Application · Release v0.2.1 · Publisher: NATDS · Windows Store</p>
-        <div class="hero-grid">
-          <h1>A structured desktop environment for literature synthesis, data analysis, and scholarly writing.</h1>
-          <div class="hero-aside">
-            <p>
-              RIDE keeps your PDFs, datasets, methodology notes, and manuscript drafts in one local folder.
-              Every synthesis table and factual claim stays traceable back to your source papers and verified tables.
+    <section class="hero-stage">
+      <div class="hero-backdrop">
+        <div class="hero-scene-wrap" aria-hidden="true">
+          <img
+            class="hero-scene"
+            src="assets/hero-desk.jpg"
+            width="1344"
+            height="756"
+            alt=""
+            fetchpriority="high"
+          />
+        </div>
+
+        <div class="wrap">
+          <div class="hero-copy">
+            <p class="hero-meta">
+              <span>RIDE v0.2.1</span>
+              <span aria-hidden="true">·</span>
+              <span>Published by NATDS for Windows</span>
+            </p>
+            <h1>One workspace for your papers, data, and manuscript</h1>
+            <p class="hero-subhead">
+              Researchers IDE organizes source PDFs, statistical tables, and cited drafts in a single local project folder. Every claim in your review stays traceable to its source.
             </p>
             <div class="hero-actions">
               <a
-                class="btn-store"
+                class="btn-primary"
                 href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"
                 target="_blank"
                 rel="noopener noreferrer"
               >Get on Microsoft Store</a>
-              <a
-                class="link-subtle"
-                href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Public Repository</a>
-              <a class="link-subtle" href="#record">Verification Record</a>
+              <a class="hero-secondary-link" href="#record">Publisher record &amp; plans</a>
+            </div>
+          </div>
+
+          <div class="app-preview-wrap">
+            <div class="app-window" role="region" aria-label="Workspace preview">
+              <div class="app-chrome">
+                <div class="app-chrome-left">
+                  <div class="app-dot-row" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <span class="app-chrome-title">clinical_outcomes_review — Researchers IDE</span>
+                </div>
+                <span class="app-chrome-badge">27 sources indexed · Local project</span>
+              </div>
+
+              <div class="app-shell">
+                <aside class="app-sidebar" aria-label="Project explorer">
+                  <p class="app-pane-label">Project files</p>
+                  <ul class="tree-list">
+                    <li class="tree-item">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M2 4.5C2 3.67 2.67 3 3.5 3H6.2L7.5 4.5H12.5C13.33 4.5 14 5.17 14 6V11.5C14 12.33 13.33 13 12.5 13H3.5C2.67 13 2 12.33 2 11.5V4.5Z" />
+                      </svg>
+                      <span>studies_corpus</span>
+                      <span class="tree-count">27</span>
+                    </li>
+                    <li class="tree-item">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M4 2.5H9.5L12.5 5.5V13.5H4V2.5Z" />
+                        <path d="M9.5 2.5V5.5H12.5" />
+                      </svg>
+                      <span>protocol_prisma.md</span>
+                    </li>
+                    <li class="tree-item">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <rect x="2.5" y="3" width="11" height="10" rx="1.5" />
+                        <path d="M2.5 6.5H13.5M6.5 6.5V13" />
+                      </svg>
+                      <span>cohort_survival.csv</span>
+                    </li>
+                    <li class="tree-item is-active">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M4 2.5H9.5L12.5 5.5V13.5H4V2.5Z" />
+                        <path d="M6 8.5H10.5M6 11H9" />
+                      </svg>
+                      <span>manuscript_draft.pdf</span>
+                    </li>
+                  </ul>
+                </aside>
+
+                <div class="app-editor">
+                  <div class="doc-sheet">
+                    <div class="doc-sheet-meta">
+                      <span>3.2 Pooled adherence outcomes</span>
+                      <span>APA 7th · Verified draft</span>
+                    </div>
+                    <h2>Comparison across included clinical cohorts</h2>
+                    <p>
+                      Across 1,387 enrolled patients followed for 12 months, structured telerehabilitation reduced hospital readmissions relative to standard clinic follow-up <span class="cite-mark">[1]</span>. Effect heterogeneity remained low across multi-center trials <span class="cite-mark">[2]</span>.
+                    </p>
+                    <table class="matrix-table">
+                      <thead>
+                        <tr>
+                          <th>Study</th>
+                          <th>Design</th>
+                          <th class="num">Sample</th>
+                          <th class="num">Hazard ratio</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Chen et al. (2024)</td>
+                          <td>Multi-center RCT</td>
+                          <td class="num">412</td>
+                          <td class="num">0.74 (0.61–0.89)</td>
+                        </tr>
+                        <tr>
+                          <td>Okafor &amp; Patel (2025)</td>
+                          <td>Prospective cohort</td>
+                          <td class="num">680</td>
+                          <td class="num">0.81 (0.70–0.94)</td>
+                        </tr>
+                        <tr>
+                          <td>Lindholm et al. (2025)</td>
+                          <td>Stepped-wedge trial</td>
+                          <td class="num">295</td>
+                          <td class="num">0.69 (0.54–0.88)</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <aside class="app-assistant" aria-label="Synthesis log">
+                  <p class="app-pane-label">Research checks</p>
+                  <div class="assistant-card">
+                    <p class="assistant-title">Literature matrix</p>
+                    <p class="assistant-detail">27 PDFs screened; 3 cohorts extracted to Table 3 with page citations.</p>
+                  </div>
+                  <div class="assistant-card">
+                    <p class="assistant-title">Statistical summary</p>
+                    <p class="assistant-detail">Random-effects I² = 12%, Cochran Q = 4.18 (p = 0.24).</p>
+                  </div>
+                  <div class="assistant-status">
+                    <span>Citation audit</span>
+                    <span>0 unverified</span>
+                  </div>
+                </aside>
+              </div>
+            </div>
+            <p class="preview-caption">Workspace layout: local folder tree, manuscript draft with source citations, and dataset verification panel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows" class="band">
+      <div class="wrap band-split">
+        <div>
+          <h2 class="section-heading">Built around how an empirical paper comes together</h2>
+          <p class="section-lead">
+            Instead of scattering notes across browser tabs and spreadsheets, every phase writes cleanly into your own project folder.
+          </p>
+        </div>
+
+        <div class="workflow-list">
+          <div class="workflow-row">
+            <span class="workflow-ref">[1]</span>
+            <div>
+              <h3>Literature review and gap mapping</h3>
+              <p>Screen local collections of PDFs into structured evidence matrices, PRISMA-style inclusion tables, and grounded thematic syntheses.</p>
+            </div>
+          </div>
+          <div class="workflow-row">
+            <span class="workflow-ref">[2]</span>
+            <div>
+              <h3>Methodology notes and data analysis</h3>
+              <p>Confirm study ethics checkpoints before drafting, inspect tabular datasets, run statistical tests, and place verified figures in your results.</p>
+            </div>
+          </div>
+          <div class="workflow-row">
+            <span class="workflow-ref">[3]</span>
+            <div>
+              <h3>Manuscript typesetting and citation formatting</h3>
+              <p>Export paginated PDF manuscripts using APA, IEEE, Chicago, Harvard, or Vancouver references checked directly against your workspace sources.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="plate-section" aria-label="Workspace preview">
-      <div class="wrap">
-        <figure class="figure-frame">
-          <img
-            src="assets/ride-screenshot.png"
-            alt="Researchers IDE | RIDE desktop workspace showing source files, evidence drafting, and manuscript preview"
-            loading="eager"
-          />
-          <figcaption class="figure-caption">
-            <span>Local folder explorer, structured drafting pane, and document preview operating directly on workspace files.</span>
-            <span class="figure-num">FIG. 01 — WORKSPACE VIEW</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="workflows" class="band">
-      <div class="wrap">
-        <div class="band-header">
-          <span class="section-index">01 / Workflows</span>
-          <div>
-            <h2 class="band-title">Organized around the stages of an academic paper.</h2>
-            <p class="band-lead">
-              Built for researchers working across qualitative corpora, quantitative spreadsheets, and multi-revision
-              manuscripts without scattering files across separate web tabs.
-            </p>
-          </div>
-        </div>
-
-        <div class="cols-3">
-          <article class="col-item">
-            <div class="col-kicker">01.1 Literature</div>
-            <h3>Evidence &amp; Gap Review</h3>
-            <p>
-              Screen folders of scholarly PDFs side-by-side with structured comparison matrices, PRISMA-style tracking,
-              and cross-paper thematic synthesis.
-            </p>
-          </article>
-          <article class="col-item">
-            <div class="col-kicker">01.2 Methodology &amp; Data</div>
-            <h3>Quantitative Analysis</h3>
-            <p>
-              Inspect tabular datasets, run reproducible statistical tests, generate publication-grade charts, and verify
-              results before drafting.
-            </p>
-          </article>
-          <article class="col-item">
-            <div class="col-kicker">01.3 Manuscripts</div>
-            <h3>Drafting &amp; Citation Checks</h3>
-            <p>
-              Assemble formatted PDF manuscripts using standard reference styles (APA, IEEE, Chicago, Harvard, Vancouver)
-              with source-checked claims.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="editions" class="band">
       <div class="wrap">
-        <div class="band-header">
-          <span class="section-index">02 / Editions</span>
-          <div>
-            <h2 class="band-title">Usage allowances by plan.</h2>
-            <p class="band-lead">
-              Daily allowances reset automatically at 00:00 UTC alongside Monday-start weekly caps.
-              Subscriptions are provisioned by the publisher on request.
-            </p>
-          </div>
+        <div class="band-head">
+          <h2 class="section-heading">Editions and daily allowances</h2>
+          <p class="section-lead">
+            Daily quotas reset automatically at 00:00 UTC alongside Monday-start weekly allowances.
+          </p>
         </div>
 
         <div class="table-scroll">
@@ -137,36 +248,36 @@
                 <th>Edition</th>
                 <th>Monthly</th>
                 <th>Annual</th>
-                <th>Allowance</th>
-                <th>Included Capabilities</th>
+                <th>Daily allowance</th>
+                <th>Included capabilities</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td class="tier-name">Free</td>
-                <td>$0</td>
-                <td>—</td>
+                <td class="tier-price">$0</td>
+                <td class="tier-price">—</td>
                 <td>Starter quota</td>
                 <td>Core workspace, daily reset at 00:00 UTC</td>
               </tr>
               <tr>
                 <td class="tier-name">Plus</td>
-                <td>$10 / mo</td>
-                <td>$100 / yr</td>
+                <td class="tier-price">$10 / mo</td>
+                <td class="tier-price">$100 / yr</td>
                 <td>Free + 2x use</td>
                 <td>Extended daily capacity, daily reset at 00:00 UTC</td>
               </tr>
               <tr>
                 <td class="tier-name">Pro</td>
-                <td>$20 / mo</td>
-                <td>$200 / yr</td>
+                <td class="tier-price">$20 / mo</td>
+                <td class="tier-price">$200 / yr</td>
                 <td>4x use</td>
                 <td>Research Knowledge Graph, multi-paper synthesis</td>
               </tr>
               <tr>
                 <td class="tier-name">Ultra</td>
-                <td>$50 / mo</td>
-                <td>$500 / yr</td>
+                <td class="tier-price">$50 / mo</td>
+                <td class="tier-price">$500 / yr</td>
                 <td>8x use</td>
                 <td>Research Knowledge Graph, natural academic prose mode</td>
               </tr>
@@ -174,39 +285,36 @@
           </table>
         </div>
         <p class="tier-note">
-          Plan changes and institutional inquiries are handled directly by NATDS at
-          <a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a>.
+          Plan provisioning and institutional inquiries are handled directly by NATDS at
+          <a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a>
         </p>
       </div>
     </section>
 
     <section id="record" class="band">
       <div class="wrap">
-        <div class="band-header">
-          <span class="section-index">03 / Publisher Record</span>
-          <div>
-            <h2 class="band-title">Application &amp; ownership verification.</h2>
-            <p class="band-lead">
-              Official distribution identifiers for Researchers IDE | RIDE, published independently by Kamran Muazzam (NATDS).
-            </p>
-          </div>
+        <div class="band-head">
+          <h2 class="section-heading">Publisher record</h2>
+          <p class="section-lead">
+            Official distribution identifiers for Researchers IDE | RIDE, published by Kamran Muazzam (NATDS).
+          </p>
         </div>
 
         <div class="ledger">
           <div class="ledger-row">
-            <span class="ledger-key">Application Name</span>
+            <span class="ledger-key">Application name</span>
             <span class="ledger-val">Researchers IDE | RIDE</span>
           </div>
           <div class="ledger-row">
-            <span class="ledger-key">Publisher / Author</span>
+            <span class="ledger-key">Publisher and author</span>
             <span class="ledger-val">NATDS · Kamran Muazzam</span>
           </div>
           <div class="ledger-row">
-            <span class="ledger-key">Current Release</span>
-            <span class="ledger-val">v0.2.1</span>
+            <span class="ledger-key">Current release</span>
+            <span class="ledger-val"><code>v0.2.1</code></span>
           </div>
           <div class="ledger-row">
-            <span class="ledger-key">GitHub Owner</span>
+            <span class="ledger-key">GitHub owner</span>
             <span class="ledger-val">
               <a href="https://github.com/kamranmuazzam" target="_blank" rel="noopener noreferrer">@kamranmuazzam</a>
             </span>
@@ -218,15 +326,15 @@
             </span>
           </div>
           <div class="ledger-row">
-            <span class="ledger-key">Package Identity</span>
+            <span class="ledger-key">Package identity</span>
             <span class="ledger-val"><code>NATDS.ResearchersIDERIDE</code></span>
           </div>
           <div class="ledger-row">
-            <span class="ledger-key">Kado App ID</span>
+            <span class="ledger-key">Kado application ID</span>
             <span class="ledger-val"><code>app_fyRwE-btJKq1TmhgLLyq9g</code></span>
           </div>
           <div class="ledger-row">
-            <span class="ledger-key">Contact Email</span>
+            <span class="ledger-key">Support email</span>
             <span class="ledger-val"><a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a></span>
           </div>
         </div>
@@ -236,7 +344,7 @@
 
   <footer class="colophon">
     <div class="wrap colophon-inner">
-      <span>© 2026 NATDS (Kamran Muazzam). Researchers IDE | RIDE.</span>
+      <span>© 2026 NATDS (Kamran Muazzam) · Researchers IDE | RIDE</span>
       <div class="colophon-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
