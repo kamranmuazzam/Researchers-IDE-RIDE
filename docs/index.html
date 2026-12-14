@@ -31,17 +31,13 @@
       <div class="masthead-right">
         <nav class="masthead-nav" aria-label="Primary">
           <a href="#workflows">Workflows</a>
+          <a href="#install">Download</a>
           <a href="#editions">Editions</a>
           <a href="#record">Publisher record</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
         </nav>
-        <a
-          class="nav-cta"
-          href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Download</a>
+        <a class="nav-cta" href="#install">Download</a>
       </div>
     </div>
   </header>
@@ -65,7 +61,7 @@
             <p class="hero-meta">
               <span>RIDE v0.2.1</span>
               <span aria-hidden="true">·</span>
-              <span>Published by NATDS for Windows</span>
+              <span>Published by NATDS · Windows &amp; macOS</span>
             </p>
             <h1>One workspace for your papers, data, and manuscript</h1>
             <p class="hero-subhead">
@@ -74,11 +70,9 @@
             <div class="hero-actions">
               <a
                 class="btn-primary"
-                href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Get on Microsoft Store</a>
-              <a class="hero-secondary-link" href="#record">Publisher record &amp; plans</a>
+                href="ms-windows-store://pdp/?productid=9P2CBGGKGPB9"
+              >Open in Microsoft Store</a>
+              <a class="hero-secondary-link" href="#install">Download for macOS (.dmg)</a>
             </div>
           </div>
 
@@ -232,6 +226,84 @@
       </div>
     </section>
 
+    <section id="install" class="band">
+      <div class="wrap band-split">
+        <div>
+          <h2 class="section-heading">Download and install</h2>
+          <p class="section-lead">
+            Install directly through the Microsoft Store app on Windows or download the Apple Silicon disk image for macOS.
+          </p>
+        </div>
+
+        <div class="install-stack">
+          <div class="install-block">
+            <div class="install-head">
+              <h3>Windows 10 and 11</h3>
+              <span class="install-meta">Microsoft Store · Package NATDS.ResearchersIDERIDE</span>
+            </div>
+            <p class="install-desc">
+              Opens the native Microsoft Store listing on Windows so you can click Get directly without browser share redirects.
+            </p>
+            <div class="install-actions">
+              <a
+                class="btn-primary"
+                href="ms-windows-store://pdp/?productid=9P2CBGGKGPB9"
+              >Open in Microsoft Store</a>
+              <a
+                class="hero-secondary-link"
+                href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View web page</a>
+            </div>
+          </div>
+
+          <div class="install-block">
+            <div class="install-head">
+              <h3>macOS (Apple Silicon)</h3>
+              <span class="install-meta">RIDE_0.2.1_aarch64.dmg · 11.3 MB</span>
+            </div>
+            <p class="install-desc">
+              Verified disk image for Apple Silicon Macs (M1 through M4) with embedded bundle signature.
+            </p>
+            <div class="install-actions">
+              <a
+                class="btn-secondary"
+                href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.1/RIDE_0.2.1_aarch64.dmg"
+              >Download RIDE_0.2.1_aarch64.dmg</a>
+            </div>
+
+            <ol class="install-steps">
+              <li>
+                Open <code>RIDE_0.2.1_aarch64.dmg</code> and drag <code>RIDE.app</code> into your <code>Applications</code> folder.
+              </li>
+              <li>
+                Because this standalone Mac build is not notarized with an Apple Developer ID certificate, macOS adds a download quarantine flag that blocks first launch. Press <code>Command + Space</code>, open <code>Terminal</code>, paste the command below, and press <code>Return</code>:
+                <div class="cmd-box">
+                  <div class="cmd-bar">
+                    <span>Terminal (run once after moving RIDE.app to Applications)</span>
+                    <button
+                      type="button"
+                      class="cmd-copy"
+                      id="copy-mac-cmd"
+                      data-command="xattr -cr /Applications/RIDE.app && open /Applications/RIDE.app"
+                    >Copy</button>
+                  </div>
+                  <pre class="cmd-pre"><code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></pre>
+                </div>
+              </li>
+              <li>
+                RIDE opens immediately and remains allowed on future launches from Spotlight or Applications.
+              </li>
+            </ol>
+            <p class="checksum-note">
+              SHA-256: e06b05089d8b54ddc84bebc6af6ba1129dcabd482cd01f2278d73595010578ef
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="editions" class="band">
       <div class="wrap">
         <div class="band-head">
@@ -349,9 +421,26 @@
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
         <a href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://apps.microsoft.com/detail/9P2CBGGKGPB9" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+        <a href="ms-windows-store://pdp/?productid=9P2CBGGKGPB9">Microsoft Store</a>
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-mac-cmd");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var cmd = btn.getAttribute("data-command");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmd).then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () {
+              btn.textContent = "Copy";
+            }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
