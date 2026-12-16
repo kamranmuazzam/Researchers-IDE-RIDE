@@ -1,0 +1,16 @@
+{
+  "version": "0.2.4",
+  "mandatory": true,
+  "msStoreUrl": "ms-windows-store://pdp/?productid=9P2CBGGKGPB9",
+  "notes": "RIDE v0.2.4 adds 60-second automatic update alerts with automatic macOS quarantine removal, customizable PDF naming formats, token-saving 100+ paper / book screening, refs.bib management, and bulk criteria-driven paper downloads.",
+  "platforms": {
+    "macosAarch64": {
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.4/RIDE_0.2.4_aarch64.dmg",
+      "sha256": "f89415e63b1692e4e80935c729b079d775e2b97c93af9a2f87ee756ebd0cd9e3"
+    },
+    "windowsX8664": {
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.4/RIDE_0.2.4_x64-setup.exe",
+      "sha256": "0e080417200d86d898b91053788b9a379711cdae28919d4cc6165cf870b37721"
+    }
+  }
+}
