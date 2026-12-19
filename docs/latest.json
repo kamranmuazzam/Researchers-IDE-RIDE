@@ -1,16 +1,16 @@
 {
-  "version": "0.2.5",
+  "version": "0.2.6",
   "mandatory": true,
   "msStoreUrl": "ms-windows-store://pdp/?productid=9P2CBGGKGPB9",
-  "notes": "RIDE v0.2.5 promotes Data Analysis (local Python diagnostics + qualitative audio coding) and Manuscript Writing Studio (journal templates, BibTeX refs & direct Typst compiler) to dedicated panes, fixes Typst CSL style mappings, aligns publication-year/DOI extraction, and polishes mandatory & macOS updates.",
+  "notes": "RIDE v0.2.6 updates plan schedules (Free 2 daily tasks + 1× Full Showcase Previews with cooldowns, Plus 3×20m, Pro 3×60m, Ultra 5×60m), adds an inbuilt PDF.js viewer with Cmd+/Cmd- zoom, fixes Windows Explorer reveal, adds flexible timed group grants, and improves native Typst & Freebuff compilation.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.5/RIDE_0.2.5_aarch64.dmg",
-      "sha256": "21d921e4e828a7d50266a72a18ac9acdad0bdf774ccdf9108b01ad71fbb39b61"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.6/RIDE_0.2.6_aarch64.dmg",
+      "sha256": "94a973bb1367c64fec7affed08bb832c98dd3b15cf99e4e691ed6cccbab7de13"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.5/RIDE_0.2.5_x64-setup.exe",
-      "sha256": "02d27f005164ac64825cb85326f2a286e0e7b3ecc4fd98b277f43eb79d8a18a2"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.6/RIDE_0.2.6_x64-setup.exe",
+      "sha256": "337afc9d053d295c899045ee4ebaee567d26cab54af809dec062d410e79ada85"
     }
   }
 }
