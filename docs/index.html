@@ -32,7 +32,9 @@
         <nav class="masthead-nav" aria-label="Primary">
           <a href="#workflows">Workflows</a>
           <a href="#install">Download</a>
+          <a href="#tutorial">Install Guide</a>
           <a href="#editions">Editions</a>
+          <a href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">User Guide PDF</a>
           <a href="#record">Publisher record</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
@@ -59,7 +61,7 @@
         <div class="wrap">
           <div class="hero-copy">
             <p class="hero-meta">
-              <span>RIDE v0.2.7</span>
+              <span>RIDE v0.2.8</span>
               <span aria-hidden="true">·</span>
               <span>Published by NATDS · Windows &amp; macOS</span>
             </p>
@@ -73,6 +75,7 @@
                 href="ms-windows-store://pdp/?productid=9P2CBGGKGPB9"
               >Open in Microsoft Store</a>
               <a class="hero-secondary-link" href="#install">Windows (.exe) &amp; macOS (.dmg)</a>
+              <a class="hero-secondary-link" href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">User Guide (PDF)</a>
             </div>
           </div>
 
@@ -239,7 +242,7 @@
           <div class="install-block">
             <div class="install-head">
               <h3>Windows 10 and 11</h3>
-              <span class="install-meta">RIDE_0.2.7_x64-setup.exe · 12.5 MB · Store v0.2.7</span>
+              <span class="install-meta">RIDE_0.2.8_x64-setup.exe · 12.6 MB · Store v0.2.8</span>
             </div>
             <p class="install-desc">
               Opens the Microsoft Store desktop app directly without browser share redirects, or install directly using the standalone Windows setup executable.
@@ -251,8 +254,8 @@
               >Open in Microsoft Store</a>
               <a
                 class="btn-secondary"
-                href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.7/RIDE_0.2.7_x64-setup.exe"
-              >Download RIDE_0.2.7_x64-setup.exe</a>
+                href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_x64-setup.exe"
+              >Download RIDE_0.2.8_x64-setup.exe</a>
               <a
                 class="hero-secondary-link"
                 href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"
@@ -261,14 +264,14 @@
               >View web page</a>
             </div>
             <p class="checksum-note">
-              EXE SHA-256: 337afc9d053d295c899045ee4ebaee567d26cab54af809dec062d410e79ada85
+              EXE SHA-256: ab48b462b34e10f93b91ebc00a4ec0d99f2c762ed7f145d569bc28ce20755181
             </p>
           </div>
 
           <div class="install-block">
             <div class="install-head">
               <h3>macOS (Apple Silicon)</h3>
-              <span class="install-meta">RIDE_0.2.7_aarch64.dmg · 17.5 MB</span>
+              <span class="install-meta">RIDE_0.2.8_aarch64.dmg · 17.3 MB</span>
             </div>
             <p class="install-desc">
               Verified disk image for Apple Silicon Macs (M1 through M4) with deep ad-hoc bundle signature sealed prior to packaging.
@@ -276,13 +279,19 @@
             <div class="install-actions">
               <a
                 class="btn-secondary"
-                href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.7/RIDE_0.2.7_aarch64.dmg"
-              >Download RIDE_0.2.7_aarch64.dmg</a>
+                href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_aarch64.dmg"
+              >Download RIDE_0.2.8_aarch64.dmg</a>
+              <a
+                class="hero-secondary-link"
+                href="assets/RIDE_v0.2.8_User_Guide.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Full Illustrated User Guide (PDF)</a>
             </div>
 
             <ol class="install-steps">
               <li>
-                Open <code>RIDE_0.2.7_aarch64.dmg</code> and drag <code>RIDE.app</code> into your <code>Applications</code> folder.
+                Open <code>RIDE_0.2.8_aarch64.dmg</code> and drag <code>RIDE.app</code> into your <code>Applications</code> folder.
               </li>
               <li>
                 Because this standalone Mac build is not notarized with an Apple Developer ID certificate, macOS adds a download quarantine flag that blocks first launch. Press <code>Command + Space</code>, open <code>Terminal</code>, paste the command below, and press <code>Return</code>:
@@ -304,9 +313,78 @@
               </li>
             </ol>
             <p class="checksum-note">
-              DMG SHA-256: 94a973bb1367c64fec7affed08bb832c98dd3b15cf99e4e691ed6cccbab7de13
+              DMG SHA-256: 89c2942931d2fc51608ea5e7867499a00cbfc265baf4ac0a06d668a99a91866b
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutorial" class="band">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="section-heading">Visual installation &amp; troubleshooting guide</h2>
+          <p class="section-lead">
+            Exact step-by-step screenshots for macOS and Windows, including expected OS security prompts and how to resolve them cleanly.
+          </p>
+        </div>
+
+        <div class="tutorial-grid">
+          <article class="tutorial-card">
+            <div class="tutorial-card-head">
+              <h3>macOS (Apple Silicon M1–M4) · Install &amp; Gatekeeper Fix</h3>
+              <span class="install-meta">RIDE_0.2.8_aarch64.dmg</span>
+            </div>
+            <p class="install-desc">
+              Drag <code>RIDE.app</code> into <code>Applications</code>. On first double-click, macOS normally shows <em>"RIDE.app is damaged and can't be opened"</em> or <em>"Apple could not verify RIDE"</em>—click <strong>Cancel</strong> (never Move to Trash) and clear quarantine once in Terminal.
+            </p>
+            <figure class="tutorial-figure">
+              <img src="assets/tutorials/mac-install-dmg.png" alt="macOS DMG drag-to-Applications, expected Gatekeeper alert, and Terminal xattr fix" loading="lazy" />
+              <figcaption>Step 1: Drag RIDE.app into Applications · Step 2: Dismiss Gatekeeper alert · Step 3: Run <code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></figcaption>
+            </figure>
+            <figure class="tutorial-figure">
+              <img src="assets/tutorials/mac-errors-fix.png" alt="macOS expected errors and exact solutions" loading="lazy" />
+              <figcaption>Common macOS security prompts, prerequisite setup, and Google sign-in troubleshooting.</figcaption>
+            </figure>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-card-head">
+              <h3>Windows 10 &amp; 11 · Store, SmartScreen &amp; Expected Errors</h3>
+              <span class="install-meta">Microsoft Store or RIDE_0.2.8_x64-setup.exe</span>
+            </div>
+            <p class="install-desc">
+              Installing from the Microsoft Store avoids all warnings. If you run the standalone <code>.exe</code>, Windows Defender SmartScreen displays <em>"Windows protected your PC"</em>—click <strong>More info</strong> and then <strong>Run anyway</strong>.
+            </p>
+            <figure class="tutorial-figure">
+              <img src="assets/tutorials/win-install-smartscreen.png" alt="Windows Microsoft Store vs SmartScreen More info and Run anyway" loading="lazy" />
+              <figcaption>Option A: Microsoft Store (zero warnings) · Option B: Click (1) More info, then (2) Run anyway.</figcaption>
+            </figure>
+            <figure class="tutorial-figure">
+              <img src="assets/tutorials/win-errors-fix.png" alt="Windows expected errors and exact solutions" loading="lazy" />
+              <figcaption>Windows SmartScreen, Defender quarantine, Python stub isolation, and WebView2 solutions.</figcaption>
+            </figure>
+          </article>
+
+          <article class="tutorial-card">
+            <div class="tutorial-card-head">
+              <h3>First-Run Prerequisites &amp; Pro Google Sign-In</h3>
+              <span class="install-meta">Both macOS &amp; Windows</span>
+            </div>
+            <p class="install-desc">
+              After opening RIDE, click <strong>Download &amp; Set Up</strong> in the Assistant pane once to install the standalone Research Engine, Python 3.12 + scientific libraries, PDF Builder, and (on Windows) MinGit Bash. Then open <strong>Research Account</strong> and click <strong>Continue with Google</strong> with your registered Pro Gmail.
+            </p>
+            <div class="tutorial-pair">
+              <figure class="tutorial-figure">
+                <img src="assets/tutorials/first-run-prereqs.png" alt="RIDE first-launch Download and Set Up prerequisites button" loading="lazy" />
+                <figcaption>(1) Click Download &amp; Set Up once to install Engine, Python 3.12, and Typst PDF Builder.</figcaption>
+              </figure>
+              <figure class="tutorial-figure">
+                <img src="assets/tutorials/google-signin-pro.png" alt="RIDE Research Account Continue with Google and Pro plan card" loading="lazy" />
+                <figcaption>(1) Click Continue with Google with your registered Gmail to activate (2) Pro Plan (3 × 60m sessions).</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -390,7 +468,7 @@
           </div>
           <div class="ledger-row">
             <span class="ledger-key">Current release</span>
-            <span class="ledger-val"><code>v0.2.7</code></span>
+            <span class="ledger-val"><code>v0.2.8</code></span>
           </div>
           <div class="ledger-row">
             <span class="ledger-key">GitHub owner</span>

@@ -1,16 +1,16 @@
 {
-  "version": "0.2.7",
+  "version": "0.2.8",
   "mandatory": true,
   "msStoreUrl": "ms-windows-store://pdp/?productid=9P2CBGGKGPB9",
-  "notes": "RIDE v0.2.7 fixes local figure & image viewing, improves progress narration with live progress bars, adds Study Group View with side navigation for reports and figures, enforces paragraph switching & scholarly provenance, expands secondary data portals (WHO GHO, OWID, Figshare, Hugging Face, Custom/Other), and adds methodology-driven questionnaire/guide extraction with validated Google Forms Apps Script (.gs).",
+  "notes": "RIDE v0.2.8 enforces sequential 5-stage full-paper execution (downloading open-access PDFs into papers/, Literature Review PDF, Methodology PDF, Python Analysis Report & Figures PDF, and Final IMRaD Manuscript PDF) with live progress and clickable intermediate outputs, bundles all scientific Python libraries and MinGit/Typst prerequisites cleanly on first setup, and refines seamless background auto-updating.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.7/RIDE_0.2.7_aarch64.dmg",
-      "sha256": "d09f98b6e6688f6ec48f0be65b515760955504cd3c0e3addb1a112f9d26f1e41"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_aarch64.dmg",
+      "sha256": "89c2942931d2fc51608ea5e7867499a00cbfc265baf4ac0a06d668a99a91866b"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.7/RIDE_0.2.7_x64-setup.exe",
-      "sha256": "1a13fa8c2bdd1188df1d026c8092cf3ae4a292b83dace73b1e8cb2324bc1a583"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_x64-setup.exe",
+      "sha256": "ab48b462b34e10f93b91ebc00a4ec0d99f2c762ed7f145d569bc28ce20755181"
     }
   }
 }

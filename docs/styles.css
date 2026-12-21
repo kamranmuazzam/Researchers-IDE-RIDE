@@ -1115,3 +1115,72 @@ code {
     gap: 4px;
   }
 }
+
+/* Visual Installation & Troubleshooting Tutorial */
+.tutorial-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.tutorial-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tutorial-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tutorial-card-head h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.tutorial-figure {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f6f3ec;
+}
+
+.tutorial-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tutorial-figure figcaption {
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+}
+
+.tutorial-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .tutorial-pair {
+    grid-template-columns: 1fr;
+  }
+}
