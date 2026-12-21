@@ -31,13 +31,10 @@
       <div class="masthead-right">
         <nav class="masthead-nav" aria-label="Primary">
           <a href="#workflows">Workflows</a>
-          <a href="#install">Download</a>
           <a href="#tutorial">Install Guide</a>
           <a href="#editions">Editions</a>
-          <a href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">User Guide PDF</a>
-          <a href="#record">Publisher record</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
+          <a href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">User Guide</a>
+          <a href="#record">Record</a>
         </nav>
         <a class="nav-cta" href="#install">Download</a>
       </div>
@@ -231,11 +228,30 @@
 
     <section id="install" class="band">
       <div class="wrap band-split">
-        <div>
+        <div class="band-rail">
           <h2 class="section-heading">Download and install</h2>
           <p class="section-lead">
             Install directly through the Microsoft Store app on Windows or download the Apple Silicon disk image for macOS.
           </p>
+
+          <aside class="rail-card" aria-label="Documentation and visual guides">
+            <p class="rail-kicker">Companion manual · v0.2.8</p>
+            <h3>Full Illustrated User Guide</h3>
+            <p>
+              12-page visual manual covering research pipelines, APA/IEEE/Nature Typst typesetting, and OS setup.
+            </p>
+            <a
+              class="btn-secondary rail-btn"
+              href="assets/RIDE_v0.2.8_User_Guide.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open User Guide (PDF)</a>
+            <div class="rail-links">
+              <a href="#tutorial" data-open-tab="mac">macOS Gatekeeper guide ↓</a>
+              <a href="#tutorial" data-open-tab="win">Windows SmartScreen guide ↓</a>
+              <a href="#tutorial" data-open-tab="setup">First-run &amp; Pro sign-in ↓</a>
+            </div>
+          </aside>
         </div>
 
         <div class="install-stack">
@@ -245,7 +261,7 @@
               <span class="install-meta">RIDE_0.2.8_x64-setup.exe · 12.6 MB · Store v0.2.8</span>
             </div>
             <p class="install-desc">
-              Opens the Microsoft Store desktop app directly without browser share redirects, or install directly using the standalone Windows setup executable.
+              Opens the Microsoft Store desktop app with zero security warnings, or install directly using the standalone Windows setup executable (click <strong>More info</strong> → <strong>Run anyway</strong> if SmartScreen prompts).
             </p>
             <div class="install-actions">
               <a
@@ -255,7 +271,7 @@
               <a
                 class="btn-secondary"
                 href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_x64-setup.exe"
-              >Download RIDE_0.2.8_x64-setup.exe</a>
+              >Download .exe installer</a>
               <a
                 class="hero-secondary-link"
                 href="https://apps.microsoft.com/detail/9P2CBGGKGPB9"
@@ -264,7 +280,7 @@
               >View web page</a>
             </div>
             <p class="checksum-note">
-              EXE SHA-256: ab48b462b34e10f93b91ebc00a4ec0d99f2c762ed7f145d569bc28ce20755181
+              <span>EXE SHA-256:</span> <code>ab48b462b34e10f93b91ebc00a4ec0d99f2c762ed7f145d569bc28ce20755181</code>
             </p>
           </div>
 
@@ -278,31 +294,25 @@
             </p>
             <div class="install-actions">
               <a
-                class="btn-secondary"
+                class="btn-primary"
                 href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_aarch64.dmg"
-              >Download RIDE_0.2.8_aarch64.dmg</a>
-              <a
-                class="hero-secondary-link"
-                href="assets/RIDE_v0.2.8_User_Guide.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Full Illustrated User Guide (PDF)</a>
+              >Download .dmg (Apple Silicon)</a>
+              <a class="hero-secondary-link" href="#tutorial" data-open-tab="mac">See Gatekeeper screenshots</a>
             </div>
 
             <ol class="install-steps">
               <li>
-                Open <code>RIDE_0.2.8_aarch64.dmg</code> and drag <code>RIDE.app</code> into your <code>Applications</code> folder.
+                Open <code>RIDE_0.2.8_aarch64.dmg</code> and drag <code>RIDE.app</code> into <code>Applications</code>.
               </li>
               <li>
-                Because this standalone Mac build is not notarized with an Apple Developer ID certificate, macOS adds a download quarantine flag that blocks first launch. Press <code>Command + Space</code>, open <code>Terminal</code>, paste the command below, and press <code>Return</code>:
+                Because this standalone Mac build is not notarized with an Apple Developer ID certificate, macOS adds a download quarantine flag on first launch. Open <code>Terminal</code> (<code>Command + Space</code>), paste this once, and press <code>Return</code>:
                 <div class="cmd-box">
                   <div class="cmd-bar">
                     <span>Terminal command</span>
                     <button
                       type="button"
                       class="cmd-copy"
-                      id="copy-mac-cmd"
-                      data-command="xattr -cr /Applications/RIDE.app && open /Applications/RIDE.app"
+                      data-copy="xattr -cr /Applications/RIDE.app && open /Applications/RIDE.app"
                     >Copy</button>
                   </div>
                   <pre class="cmd-pre"><code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></pre>
@@ -313,7 +323,7 @@
               </li>
             </ol>
             <p class="checksum-note">
-              DMG SHA-256: 89c2942931d2fc51608ea5e7867499a00cbfc265baf4ac0a06d668a99a91866b
+              <span>DMG SHA-256:</span> <code>89c2942931d2fc51608ea5e7867499a00cbfc265baf4ac0a06d668a99a91866b</code>
             </p>
           </div>
         </div>
@@ -322,69 +332,195 @@
 
     <section id="tutorial" class="band">
       <div class="wrap">
-        <div class="band-head">
-          <h2 class="section-heading">Visual installation &amp; troubleshooting guide</h2>
-          <p class="section-lead">
-            Exact step-by-step screenshots for macOS and Windows, including expected OS security prompts and how to resolve them cleanly.
-          </p>
+        <div class="tutorial-header">
+          <div class="band-head">
+            <h2 class="section-heading">Visual installation &amp; troubleshooting guide</h2>
+            <p class="section-lead">
+              Step-by-step screenshots for macOS, Windows, and first-run Pro activation, including expected OS prompts and exact fixes.
+            </p>
+          </div>
+
+          <div class="tutorial-tabs" role="tablist" aria-label="Operating system guide">
+            <button
+              type="button"
+              class="tutorial-tab"
+              role="tab"
+              id="tab-mac"
+              aria-selected="true"
+              aria-controls="panel-mac"
+              data-tab-target="mac"
+            >macOS (Apple Silicon)</button>
+            <button
+              type="button"
+              class="tutorial-tab"
+              role="tab"
+              id="tab-win"
+              aria-selected="false"
+              aria-controls="panel-win"
+              data-tab-target="win"
+            >Windows 10 &amp; 11</button>
+            <button
+              type="button"
+              class="tutorial-tab"
+              role="tab"
+              id="tab-setup"
+              aria-selected="false"
+              aria-controls="panel-setup"
+              data-tab-target="setup"
+            >First-Run &amp; Pro Sign-In</button>
+          </div>
         </div>
 
-        <div class="tutorial-grid">
-          <article class="tutorial-card">
-            <div class="tutorial-card-head">
-              <h3>macOS (Apple Silicon M1–M4) · Install &amp; Gatekeeper Fix</h3>
-              <span class="install-meta">RIDE_0.2.8_aarch64.dmg</span>
+        <div class="tutorial-panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" data-tab-panel="mac">
+          <div class="tutorial-panel-intro">
+            <div>
+              <h3>macOS Install &amp; Gatekeeper Unblock</h3>
+              <p>
+                Drag <code>RIDE.app</code> into <code>Applications</code>. If macOS displays <em>"RIDE.app is damaged"</em> or <em>"Apple could not verify RIDE"</em>, click <strong>Cancel</strong> (never Move to Trash) and clear the quarantine flag once in Terminal.
+              </p>
             </div>
-            <p class="install-desc">
-              Drag <code>RIDE.app</code> into <code>Applications</code>. On first double-click, macOS normally shows <em>"RIDE.app is damaged and can't be opened"</em> or <em>"Apple could not verify RIDE"</em>—click <strong>Cancel</strong> (never Move to Trash) and clear quarantine once in Terminal.
-            </p>
-            <figure class="tutorial-figure">
-              <img src="assets/tutorials/mac-install-dmg.png" alt="macOS DMG drag-to-Applications, expected Gatekeeper alert, and Terminal xattr fix" loading="lazy" />
-              <figcaption>Step 1: Drag RIDE.app into Applications · Step 2: Dismiss Gatekeeper alert · Step 3: Run <code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></figcaption>
-            </figure>
-            <figure class="tutorial-figure">
-              <img src="assets/tutorials/mac-errors-fix.png" alt="macOS expected errors and exact solutions" loading="lazy" />
-              <figcaption>Common macOS security prompts, prerequisite setup, and Google sign-in troubleshooting.</figcaption>
-            </figure>
-          </article>
+            <button
+              type="button"
+              class="cmd-chip"
+              data-copy="xattr -cr /Applications/RIDE.app && open /Applications/RIDE.app"
+            >
+              <code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code>
+              <span class="cmd-chip-action">Copy</span>
+            </button>
+          </div>
 
-          <article class="tutorial-card">
-            <div class="tutorial-card-head">
-              <h3>Windows 10 &amp; 11 · Store, SmartScreen &amp; Expected Errors</h3>
-              <span class="install-meta">Microsoft Store or RIDE_0.2.8_x64-setup.exe</span>
-            </div>
-            <p class="install-desc">
-              Installing from the Microsoft Store avoids all warnings. If you run the standalone <code>.exe</code>, Windows Defender SmartScreen displays <em>"Windows protected your PC"</em>—click <strong>More info</strong> and then <strong>Run anyway</strong>.
-            </p>
-            <figure class="tutorial-figure">
-              <img src="assets/tutorials/win-install-smartscreen.png" alt="Windows Microsoft Store vs SmartScreen More info and Run anyway" loading="lazy" />
-              <figcaption>Option A: Microsoft Store (zero warnings) · Option B: Click (1) More info, then (2) Run anyway.</figcaption>
-            </figure>
-            <figure class="tutorial-figure">
-              <img src="assets/tutorials/win-errors-fix.png" alt="Windows expected errors and exact solutions" loading="lazy" />
-              <figcaption>Windows SmartScreen, Defender quarantine, Python stub isolation, and WebView2 solutions.</figcaption>
-            </figure>
-          </article>
+          <figure class="tutorial-seamless">
+            <img
+              src="assets/tutorials/mac-install-dmg.png"
+              alt="macOS DMG drag-to-Applications, expected Gatekeeper alert, and Terminal xattr fix"
+            />
+            <figcaption>Step 1: Drag RIDE.app into Applications · Step 2: Click Cancel on the Gatekeeper alert · Step 3: Clear quarantine once in Terminal.</figcaption>
+          </figure>
 
-          <article class="tutorial-card">
-            <div class="tutorial-card-head">
-              <h3>First-Run Prerequisites &amp; Pro Google Sign-In</h3>
-              <span class="install-meta">Both macOS &amp; Windows</span>
+          <div class="tutorial-divider">
+            <h4>Expected macOS prompts &amp; exact fixes</h4>
+            <p class="tutorial-subnote">Reference solutions for Gatekeeper warnings, prerequisite setup, and browser OAuth popup returns.</p>
+          </div>
+
+          <figure class="tutorial-seamless">
+            <img
+              src="assets/tutorials/mac-errors-fix.png"
+              alt="macOS expected errors and exact solutions"
+            />
+          </figure>
+
+          <details class="fix-drawer">
+            <summary>View mobile-friendly text &amp; copyable commands</summary>
+            <div class="fix-grid">
+              <div class="fix-item">
+                <strong>1. "RIDE.app is damaged and can't be opened"</strong>
+                <p>Caused by browser quarantine (<code>com.apple.quarantine</code>). Open Terminal and run:</p>
+                <code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code>
+              </div>
+              <div class="fix-item">
+                <strong>2. "Not Opened — Apple could not verify RIDE"</strong>
+                <p>Click <strong>Done</strong>, then open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run the Terminal command above.</p>
+              </div>
+              <div class="fix-item">
+                <strong>3. First launch: "Download &amp; Set Up" prerequisites</strong>
+                <p>Click <strong>Download &amp; Set Up</strong> in the Assistant pane and wait 1–2 minutes. Installs cleanly inside <code>~/.ride/</code> without Homebrew or Xcode.</p>
+              </div>
+              <div class="fix-item">
+                <strong>4. "Continue with Google" tab doesn't return</strong>
+                <p>Allow local popups if prompted, complete Google sign-in with your registered Pro Gmail, wait for <em>"Signed in to RIDE"</em>, and switch back to the RIDE window.</p>
+              </div>
             </div>
-            <p class="install-desc">
-              After opening RIDE, click <strong>Download &amp; Set Up</strong> in the Assistant pane once to install the standalone Research Engine, Python 3.12 + scientific libraries, PDF Builder, and (on Windows) MinGit Bash. Then open <strong>Research Account</strong> and click <strong>Continue with Google</strong> with your registered Pro Gmail.
-            </p>
-            <div class="tutorial-pair">
-              <figure class="tutorial-figure">
-                <img src="assets/tutorials/first-run-prereqs.png" alt="RIDE first-launch Download and Set Up prerequisites button" loading="lazy" />
-                <figcaption>(1) Click Download &amp; Set Up once to install Engine, Python 3.12, and Typst PDF Builder.</figcaption>
-              </figure>
-              <figure class="tutorial-figure">
-                <img src="assets/tutorials/google-signin-pro.png" alt="RIDE Research Account Continue with Google and Pro plan card" loading="lazy" />
-                <figcaption>(1) Click Continue with Google with your registered Gmail to activate (2) Pro Plan (3 × 60m sessions).</figcaption>
+          </details>
+        </div>
+
+        <div class="tutorial-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" data-tab-panel="win" hidden>
+          <div class="tutorial-panel-intro">
+            <div>
+              <h3>Windows Store vs. Standalone SmartScreen</h3>
+              <p>
+                Installing from the Microsoft Store avoids all warnings and updates automatically. If you use standalone <code>RIDE_0.2.8_x64-setup.exe</code>, Windows Defender SmartScreen shows an unrecognized-app prompt—click <strong>More info</strong>, then <strong>Run anyway</strong>.
+              </p>
+            </div>
+            <a class="btn-secondary" href="ms-windows-store://pdp/?productid=9P2CBGGKGPB9">Open in Microsoft Store</a>
+          </div>
+
+          <figure class="tutorial-seamless">
+            <img
+              src="assets/tutorials/win-install-smartscreen.png"
+              alt="Windows Microsoft Store vs SmartScreen More info and Run anyway"
+            />
+            <figcaption>Option A: Microsoft Store (zero warnings) · Option B: Standalone .exe → click (1) More info, then (2) Run anyway.</figcaption>
+          </figure>
+
+          <div class="tutorial-divider">
+            <h4>Expected Windows errors &amp; exact fixes</h4>
+            <p class="tutorial-subnote">Solutions for SmartScreen, Defender heuristic scans, Windows Store Python stubs, and WebView2 runtime.</p>
+          </div>
+
+          <figure class="tutorial-seamless">
+            <img
+              src="assets/tutorials/win-errors-fix.png"
+              alt="Windows expected errors and exact solutions"
+            />
+          </figure>
+
+          <details class="fix-drawer">
+            <summary>View mobile-friendly Windows troubleshooting checklist</summary>
+            <div class="fix-grid">
+              <div class="fix-item">
+                <strong>1. "Windows protected your PC" (SmartScreen)</strong>
+                <p>Shown on standalone <code>RIDE_0.2.8_x64-setup.exe</code> prior to EV code-signing. Click <strong>More info → Run anyway</strong> (or install via Microsoft Store).</p>
+              </div>
+              <div class="fix-item">
+                <strong>2. Defender pauses engine download</strong>
+                <p>Open <strong>Windows Security → Virus &amp; threat protection → Protection history</strong> and choose <strong>Restore &amp; Allow</strong> for <code>%USERPROFILE%\.ride\</code>.</p>
+              </div>
+              <div class="fix-item">
+                <strong>3. Windows Store <code>python.exe</code> stub or missing Bash</strong>
+                <p>RIDE v0.2.8 automatically installs standalone Python 3.12 (with NumPy/Pandas/SciPy/Matplotlib), MinGit Bash, and Typst inside <code>%USERPROFILE%\.ride\</code> when you click <strong>Download &amp; Set Up</strong>.</p>
+              </div>
+              <div class="fix-item">
+                <strong>4. Blank window on older Windows 10</strong>
+                <p>The NSIS installer auto-installs Microsoft Edge WebView2 Runtime, or install the Evergreen Bootstrapper from Microsoft and relaunch RIDE.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="tutorial-panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" data-tab-panel="setup" hidden>
+          <div class="setup-step-grid">
+            <div class="setup-step">
+              <div class="setup-step-copy">
+                <span class="setup-step-num">Step 1 · Once per machine</span>
+                <h3>Install bundled prerequisites</h3>
+                <p>
+                  Open RIDE and click <strong>Download &amp; Set Up</strong> in the right-hand Assistant panel. Wait 1–2 minutes while RIDE provisions its isolated Research Engine, Python 3.12 scientific stack, Typst PDF Builder, and (on Windows) MinGit Bash inside <code>~/.ride/</code>.
+                </p>
+              </div>
+              <figure class="setup-frame">
+                <img
+                  src="assets/tutorials/first-run-prereqs.png"
+                  alt="RIDE first-launch Download and Set Up prerequisites button"
+                />
               </figure>
             </div>
-          </article>
+
+            <div class="setup-step">
+              <div class="setup-step-copy">
+                <span class="setup-step-num">Step 2 · Activate Pro access</span>
+                <h3>Continue with Google</h3>
+                <p>
+                  Click <strong>Account</strong> in the top bar (or open <strong>Research Account</strong>) and choose <strong>Continue with Google</strong> using your registered Pro Gmail address. Pre-provisioned Pro access (3 × 60m sessions/day, 150 AI helper calls, 20-PDF synthesis, Knowledge Graph) activates immediately.
+                </p>
+              </div>
+              <figure class="setup-frame">
+                <img
+                  src="assets/tutorials/google-signin-pro.png"
+                  alt="RIDE Research Account Continue with Google and Pro plan card"
+                />
+              </figure>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -512,19 +648,63 @@
   </footer>
   <script>
     (function () {
-      var btn = document.getElementById("copy-mac-cmd");
-      if (!btn) return;
-      btn.addEventListener("click", function () {
-        var cmd = btn.getAttribute("data-command");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(cmd).then(function () {
-            btn.textContent = "Copied";
-            setTimeout(function () {
-              btn.textContent = "Copy";
-            }, 1800);
-          });
-        }
+      // Copy-to-clipboard buttons (.cmd-copy and .cmd-chip)
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy");
+          var label = btn.querySelector(".cmd-chip-action") || btn;
+          var orig = label.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              label.textContent = "Copied";
+              setTimeout(function () {
+                label.textContent = orig;
+              }, 1800);
+            });
+          }
+        });
       });
+
+      // Visual installation tabs
+      var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-tab-target]"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll("[data-tab-panel]"));
+      function activateTab(name) {
+        tabs.forEach(function (tab) {
+          var active = tab.getAttribute("data-tab-target") === name;
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          var active = panel.getAttribute("data-tab-panel") === name;
+          if (active) {
+            panel.removeAttribute("hidden");
+          } else {
+            panel.setAttribute("hidden", "hidden");
+          }
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activateTab(tab.getAttribute("data-tab-target"));
+        });
+      });
+
+      document.querySelectorAll("[data-open-tab]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          activateTab(link.getAttribute("data-open-tab"));
+        });
+      });
+
+      // Auto-select OS tab based on URL query/hash or visitor platform
+      var params = new URLSearchParams(window.location.search);
+      var reqTab = params.get("os");
+      if (reqTab === "win" || reqTab === "mac" || reqTab === "setup") {
+        activateTab(reqTab);
+      } else if (/Win/i.test(navigator.platform || navigator.userAgent || "")) {
+        activateTab("win");
+      } else {
+        activateTab("mac");
+      }
     })();
   </script>
 </body>
