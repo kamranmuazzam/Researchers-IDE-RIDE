@@ -1,16 +1,15 @@
 {
-  "version": "0.2.8",
+  "version": "0.2.9",
   "mandatory": true,
-  "msStoreUrl": "ms-windows-store://pdp/?productid=9P2CBGGKGPB9",
-  "notes": "RIDE v0.2.8 enforces sequential 5-stage full-paper execution (downloading open-access PDFs into papers/, Literature Review PDF, Methodology PDF, Python Analysis Report & Figures PDF, and Final IMRaD Manuscript PDF) with live progress and clickable intermediate outputs, bundles all scientific Python libraries and MinGit/Typst prerequisites cleanly on first setup, and refines seamless background auto-updating.",
+  "notes": "RIDE v0.2.9 fixes the nonstop automatic PDF build notification loop when deliverable filenames differ from template expectations, deduplicates stacked toast banners, and eliminates PDF viewer flickering via offscreen double-buffered rendering, byte-fingerprint reloads, and stable scrollbar gutters.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_aarch64.dmg",
-      "sha256": "89c2942931d2fc51608ea5e7867499a00cbfc265baf4ac0a06d668a99a91866b"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.9/RIDE_0.2.9_aarch64.dmg",
+      "sha256": "8d34352af70517cda6653cb7d8dfceb16e0668d55de0a0c3f7b27a05382d0ac3"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.8/RIDE_0.2.8_x64-setup.exe",
-      "sha256": "ab48b462b34e10f93b91ebc00a4ec0d99f2c762ed7f145d569bc28ce20755181"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.9/RIDE_0.2.9_x64-setup.exe",
+      "sha256": "ac2ebc931aea6b94605528742dc2f71f19420c6de1fea293b46813c3def5c15f"
     }
   }
 }
