@@ -1,15 +1,15 @@
 {
-  "version": "0.2.10",
+  "version": "0.2.11",
   "mandatory": true,
-  "notes": "RIDE v0.2.10 adds one-click Folder & Windows Defender / Controlled Folder Access permissions in Settings and New Project creation (plus macOS Full Disk Access settings), fixes Windows Git Bash PATH/SHELL injection so Python analysis scripts & figures run cleanly, and flags missing shell/Python tools inline.",
+  "notes": "RIDE v0.2.11 fixes the 'Updating…' auto-update freeze, installs real Windows Bash (PortableGit with bin/bash.exe + cygpath.exe, plus MinGit bridge fallback) so Python scripts and figures execute cleanly on Windows, accurately verifies Documents/Defender permissions, and auto-repairs missing tools after Grant Access.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.10/RIDE_0.2.10_aarch64.dmg",
-      "sha256": "e3f43a59ccb64460d3c15af5259e22991377428ecffacc4180af6c54efd0590e"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.11/RIDE_0.2.11_aarch64.dmg",
+      "sha256": "63943b5d713ecf0e8c28e811dbd52eb9ab6116c2804f35007b8fdc9b7969acc5"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.10/RIDE_0.2.10_x64-setup.exe",
-      "sha256": "af9f993ceec3bb509a682ada4faf1cbd175289897ad4873719eac0cce0dc7ca9"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.11/RIDE_0.2.11_x64-setup.exe",
+      "sha256": "c9dcd854ebf8d2aefb0e2592a574d8c761ea4f0f1ffb1ecbea265be6c4a766b0"
     }
   }
 }
