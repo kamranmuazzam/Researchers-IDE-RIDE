@@ -1,15 +1,15 @@
 {
-  "version": "0.2.9",
+  "version": "0.2.10",
   "mandatory": true,
-  "notes": "RIDE v0.2.9 fixes the nonstop automatic PDF build notification loop when deliverable filenames differ from template expectations, deduplicates stacked toast banners, and eliminates PDF viewer flickering via offscreen double-buffered rendering, byte-fingerprint reloads, and stable scrollbar gutters.",
+  "notes": "RIDE v0.2.10 adds one-click Folder & Windows Defender / Controlled Folder Access permissions in Settings and New Project creation (plus macOS Full Disk Access settings), fixes Windows Git Bash PATH/SHELL injection so Python analysis scripts & figures run cleanly, and flags missing shell/Python tools inline.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.9/RIDE_0.2.9_aarch64.dmg",
-      "sha256": "8d34352af70517cda6653cb7d8dfceb16e0668d55de0a0c3f7b27a05382d0ac3"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.10/RIDE_0.2.10_aarch64.dmg",
+      "sha256": "e3f43a59ccb64460d3c15af5259e22991377428ecffacc4180af6c54efd0590e"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.9/RIDE_0.2.9_x64-setup.exe",
-      "sha256": "ac2ebc931aea6b94605528742dc2f71f19420c6de1fea293b46813c3def5c15f"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.10/RIDE_0.2.10_x64-setup.exe",
+      "sha256": "af9f993ceec3bb509a682ada4faf1cbd175289897ad4873719eac0cce0dc7ca9"
     }
   }
 }
