@@ -58,7 +58,7 @@
         <div class="wrap">
           <div class="hero-copy">
             <p class="hero-meta">
-              <span>RIDE v0.2.11</span>
+              <span>RIDE v0.3.0</span>
               <span aria-hidden="true">·</span>
               <span>Published by NATDS · Windows &amp; macOS</span>
             </p>
@@ -93,7 +93,7 @@
                   </div>
                   <span class="app-chrome-title">Himalayan_Telemedicine_Study — Researchers IDE | RIDE</span>
                 </div>
-                <span class="app-chrome-badge">v0.2.11 · Local workspace</span>
+                <span class="app-chrome-badge">v0.3.0 · Local workspace</span>
               </div>
               <img
                 class="hero-app-img"
@@ -176,10 +176,10 @@
           <div class="install-block" id="install-win-block">
             <div class="install-head">
               <h3>Windows 10 and 11 <span class="os-pill" id="win-os-pill" hidden>Your OS</span></h3>
-              <span class="install-meta" id="win-install-meta">RIDE_x64-setup.exe · 12.6 MB · v0.2.11</span>
+              <span class="install-meta" id="win-install-meta">RIDE_x64-setup.exe · 266.2 MB · v0.3.0</span>
             </div>
             <p class="install-desc">
-              Standalone Windows x64 installer with WebView2 Runtime bundling and silent auto-updates. If Windows Defender SmartScreen prompts on launch, click <strong>More info</strong> → <strong>Run anyway</strong>.
+              All-in-one Windows x64 installer with Research Engine, Python 3.12 scientific stack, Typst, PortableGit Bash, and WebView2 built inside—no extra download steps required. If Windows Defender SmartScreen prompts on launch, click <strong>More info</strong> → <strong>Run anyway</strong>.
             </p>
             <div class="install-actions">
               <a
@@ -189,18 +189,29 @@
               >Download Latest Windows (.exe)</a>
               <a class="hero-secondary-link" href="#tutorial" data-open-tab="win">See SmartScreen screenshots</a>
             </div>
+            <div class="cmd-box" style="margin-top: 16px;">
+              <div class="cmd-bar">
+                <span>One-line Command Prompt install (silent + auto-open)</span>
+                <button
+                  type="button"
+                  class="cmd-copy"
+                  data-copy='powershell -NoProfile -Command "try { Get-AppxPackage '\''*ResearchersIDERIDE*'\'' | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}" && curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" -o "%TEMP%\RIDE_x64-setup.exe" && "%TEMP%\RIDE_x64-setup.exe" /S && start "" "%LOCALAPPDATA%\RIDE\ride.exe"'
+                >Copy</button>
+              </div>
+              <pre class="cmd-pre"><code>powershell -NoProfile -Command "try { Get-AppxPackage '*ResearchersIDERIDE*' | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}" &amp;&amp; curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" -o "%TEMP%\RIDE_x64-setup.exe" &amp;&amp; "%TEMP%\RIDE_x64-setup.exe" /S &amp;&amp; start "" "%LOCALAPPDATA%\RIDE\ride.exe"</code></pre>
+            </div>
             <p class="checksum-note">
-              <span>EXE SHA-256:</span> <code id="win-sha">c9dcd854ebf8d2aefb0e2592a574d8c761ea4f0f1ffb1ecbea265be6c4a766b0</code>
+              <span>EXE SHA-256:</span> <code id="win-sha">9ec5da8577f317632186c5d4b74767b1a43f6ca67be17ccc7d411185a083b7b6</code>
             </p>
           </div>
 
           <div class="install-block" id="install-mac-block">
             <div class="install-head">
               <h3>macOS (Apple Silicon) <span class="os-pill" id="mac-os-pill" hidden>Your OS</span></h3>
-              <span class="install-meta" id="mac-install-meta">RIDE_aarch64.dmg · 17.3 MB · v0.2.11</span>
+              <span class="install-meta" id="mac-install-meta">RIDE_aarch64.dmg · 161.1 MB · v0.3.0</span>
             </div>
             <p class="install-desc">
-              Verified disk image for Apple Silicon Macs (M1 through M4) with deep ad-hoc bundle signature sealed prior to packaging.
+              All-in-one disk image for Apple Silicon Macs (M1 through M4) with Research Engine, Python 3.12 scientific stack, and Typst built right inside the bundle.
             </p>
             <div class="install-actions">
               <a
@@ -211,15 +222,27 @@
               <a class="hero-secondary-link" href="#tutorial" data-open-tab="mac">See Gatekeeper screenshots</a>
             </div>
 
+            <div class="cmd-box" style="margin-top: 16px;">
+              <div class="cmd-bar">
+                <span>One-line Terminal full install (silent + auto-open)</span>
+                <button
+                  type="button"
+                  class="cmd-copy"
+                  data-copy='curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_aarch64.dmg" -o /tmp/RIDE.dmg && hdiutil attach -nobrowse -quiet -mountpoint /tmp/ride_mnt /tmp/RIDE.dmg && rm -rf /Applications/RIDE.app && cp -R /tmp/ride_mnt/RIDE.app /Applications/ && hdiutil detach -quiet /tmp/ride_mnt && rm -f /tmp/RIDE.dmg && xattr -cr /Applications/RIDE.app && open /Applications/RIDE.app'
+                >Copy</button>
+              </div>
+              <pre class="cmd-pre"><code>curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_aarch64.dmg" -o /tmp/RIDE.dmg &amp;&amp; hdiutil attach -nobrowse -quiet -mountpoint /tmp/ride_mnt /tmp/RIDE.dmg &amp;&amp; rm -rf /Applications/RIDE.app &amp;&amp; cp -R /tmp/ride_mnt/RIDE.app /Applications/ &amp;&amp; hdiutil detach -quiet /tmp/ride_mnt &amp;&amp; rm -f /tmp/RIDE.dmg &amp;&amp; xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></pre>
+            </div>
+
             <ol class="install-steps">
               <li>
-                Open <code>RIDE_aarch64.dmg</code> (latest) and drag <code>RIDE.app</code> into <code>Applications</code>.
+                Or open <code>RIDE_aarch64.dmg</code> manually and drag <code>RIDE.app</code> into <code>Applications</code>.
               </li>
               <li>
-                Because this standalone Mac build is not notarized with an Apple Developer ID certificate, macOS adds a download quarantine flag on first launch. Open <code>Terminal</code> (<code>Command + Space</code>), paste this once, and press <code>Return</code>:
+                If macOS shows a quarantine prompt on manual drag-and-drop install, run once in <code>Terminal</code>:
                 <div class="cmd-box">
                   <div class="cmd-bar">
-                    <span>Terminal command</span>
+                    <span>Unblock manual install</span>
                     <button
                       type="button"
                       class="cmd-copy"
@@ -229,12 +252,9 @@
                   <pre class="cmd-pre"><code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></pre>
                 </div>
               </li>
-              <li>
-                RIDE opens immediately and remains allowed on future launches from Spotlight or Applications.
-              </li>
             </ol>
             <p class="checksum-note">
-              <span>DMG SHA-256:</span> <code id="mac-sha">63943b5d713ecf0e8c28e811dbd52eb9ab6116c2804f35007b8fdc9b7969acc5</code>
+              <span>DMG SHA-256:</span> <code id="mac-sha">418f6925ff60f253d3f2504c570063ca4021201a972eb1be03ce845b8fc73508</code>
             </p>
           </div>
         </div>
@@ -333,8 +353,8 @@
                 <p>Click <strong>Done</strong>, then open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run the Terminal command above.</p>
               </div>
               <div class="fix-item">
-                <strong>3. First launch: "Download &amp; Set Up" prerequisites</strong>
-                <p>Click <strong>Download &amp; Set Up</strong> in the Assistant pane and wait 1–2 minutes. Installs cleanly inside <code>~/.ride/</code> without Homebrew or Xcode.</p>
+                <strong>3. First launch: automatic built-in setup</strong>
+                <p>Everything is built into the setup and unpacks automatically inside <code>~/.ride/</code> on first launch with no extra downloads.</p>
               </div>
               <div class="fix-item">
                 <strong>4. "Continue with Google" tab doesn't return</strong>
@@ -347,23 +367,23 @@
         <div class="tutorial-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" data-tab-panel="win" hidden>
           <div class="tutorial-panel-intro">
             <div>
-              <h3>Windows 10 &amp; 11 · Standalone Setup &amp; SmartScreen</h3>
+              <h3>Windows 10 &amp; 11 · All-in-One Setup &amp; SmartScreen</h3>
               <p>
-                Download and run <code>RIDE_0.2.11_x64-setup.exe</code>. Because standalone builds are prior to EV code-signing, Windows Defender SmartScreen displays an unrecognized-app prompt—click <strong>More info</strong>, then <strong>Run anyway</strong>.
+                Download and run <code>RIDE_0.3.0_x64-setup.exe</code> (or use the one-line silent install command above). If Windows Defender SmartScreen displays an unrecognized-app prompt, click <strong>More info</strong>, then <strong>Run anyway</strong>.
               </p>
             </div>
             <a
               class="btn-secondary"
-              href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.11/RIDE_0.2.11_x64-setup.exe"
+              href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe"
             >Download .exe</a>
           </div>
 
           <figure class="tutorial-seamless">
             <img
               src="assets/tutorials/win-install-smartscreen.png"
-              alt="Windows RIDE_0.2.11_x64-setup.exe SmartScreen More info and Run anyway steps"
+              alt="Windows RIDE_0.3.0_x64-setup.exe SmartScreen More info and Run anyway steps"
             />
-            <figcaption>Step 1: Run RIDE_0.2.11_x64-setup.exe · Step 2: Click More info · Step 3: Click Run anyway.</figcaption>
+            <figcaption>Step 1: Run RIDE_0.3.0_x64-setup.exe · Step 2: Click More info · Step 3: Click Run anyway.</figcaption>
           </figure>
 
           <div class="tutorial-divider">
@@ -383,7 +403,7 @@
             <div class="fix-grid">
               <div class="fix-item">
                 <strong>1. "Windows protected your PC" (SmartScreen)</strong>
-                <p>Shown for standalone <code>RIDE_0.2.11_x64-setup.exe</code> prior to EV code-signing. Click <strong>More info → Run anyway</strong>.</p>
+                <p>Shown for standalone <code>RIDE_0.3.0_x64-setup.exe</code> prior to EV code-signing. Click <strong>More info → Run anyway</strong>.</p>
               </div>
               <div class="fix-item">
                 <strong>2. Defender pauses engine download</strong>
@@ -391,7 +411,7 @@
               </div>
               <div class="fix-item">
                 <strong>3. Windows <code>python.exe</code> alias stub or missing Bash</strong>
-                <p>RIDE v0.2.11 automatically installs standalone Python 3.12 (with NumPy/Pandas/SciPy/Matplotlib), PortableGit Bash, and Typst inside <code>%USERPROFILE%\.ride\</code> when you click <strong>Download &amp; Set Up</strong>.</p>
+                <p>RIDE v0.3.0 includes standalone Python 3.12 (with NumPy/Pandas/SciPy/Matplotlib), PortableGit Bash, and Typst directly inside the setup and unpacks them automatically into <code>%USERPROFILE%\.ride\</code>.</p>
               </div>
               <div class="fix-item">
                 <strong>4. Blank window on older Windows 10</strong>
@@ -405,10 +425,10 @@
           <div class="setup-step-grid">
             <div class="setup-step">
               <div class="setup-step-copy">
-                <span class="setup-step-num">Step 1 · Once per machine</span>
-                <h3>Install bundled prerequisites</h3>
+                <span class="setup-step-num">Step 1 · Automatic offline setup</span>
+                <h3>Built-in runtime unpacks automatically</h3>
                 <p>
-                  Open RIDE and click <strong>Download &amp; Set Up</strong> in the right-hand Assistant panel. Wait 1–2 minutes while RIDE provisions its isolated Research Engine, Python 3.12 scientific stack, Typst PDF Builder, and (on Windows) MinGit Bash inside <code>~/.ride/</code>.
+                  Open RIDE and wait a few seconds on first launch while it extracts its built-in Research Engine, Python 3.12 scientific stack, Typst PDF Builder, and (on Windows) PortableGit Bash inside <code>~/.ride/</code>—no extra downloads required.
                 </p>
               </div>
               <figure class="setup-frame">
@@ -518,7 +538,7 @@
           </div>
           <div class="ledger-row">
             <span class="ledger-key">Current release</span>
-            <span class="ledger-val"><code>v0.2.11</code></span>
+            <span class="ledger-val"><code>v0.3.0</code></span>
           </div>
           <div class="ledger-row">
             <span class="ledger-key">GitHub owner</span>

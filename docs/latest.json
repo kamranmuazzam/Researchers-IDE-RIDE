@@ -1,15 +1,15 @@
 {
-  "version": "0.2.11",
+  "version": "0.3.0",
   "mandatory": true,
-  "notes": "RIDE v0.2.11 fixes the 'Updating…' auto-update freeze, installs real Windows Bash (PortableGit with bin/bash.exe + cygpath.exe, plus MinGit bridge fallback) so Python scripts and figures execute cleanly on Windows, accurately verifies Documents/Defender permissions, and auto-repairs missing tools after Grant Access.",
+  "notes": "RIDE v0.3.0 is a complete all-in-one installer: the Research Engine, Typst 0.15.1 PDF builder, uv, Python 3.12 runtime, offline scientific Python libraries (NumPy, Pandas, SciPy, Matplotlib, Pillow, OpenPyXL, pypdfium2), and Windows PortableGit Bash are built directly into the setup so no extra runtime download steps are required.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.11/RIDE_0.2.11_aarch64.dmg",
-      "sha256": "63943b5d713ecf0e8c28e811dbd52eb9ab6116c2804f35007b8fdc9b7969acc5"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.0/RIDE_0.3.0_aarch64.dmg",
+      "sha256": "418f6925ff60f253d3f2504c570063ca4021201a972eb1be03ce845b8fc73508"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.2.11/RIDE_0.2.11_x64-setup.exe",
-      "sha256": "c9dcd854ebf8d2aefb0e2592a574d8c761ea4f0f1ffb1ecbea265be6c4a766b0"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.0/RIDE_0.3.0_x64-setup.exe",
+      "sha256": "9ec5da8577f317632186c5d4b74767b1a43f6ca67be17ccc7d411185a083b7b6"
     }
   }
 }
