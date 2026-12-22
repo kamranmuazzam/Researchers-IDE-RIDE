@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="0; url=https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" />
+  <title>Downloading RIDE for Windows (Latest)</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <main class="doc-page">
+    <div class="wrap-narrow">
+      <h1>Downloading RIDE for Windows…</h1>
+      <p>
+        If your download does not start automatically,
+        <a id="direct" href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe">click here to download the latest Windows setup (.exe)</a>.
+      </p>
+    </div>
+  </main>
+  <script>
+    fetch("../../latest.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        var u = (m && m.platforms && m.platforms.windowsX8664 && m.platforms.windowsX8664.url) || "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe";
+        document.getElementById("direct").href = u;
+        window.location.replace(u);
+      })
+      .catch(function () {
+        window.location.replace("https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe");
+      });
+  </script>
+</body>
+</html>
