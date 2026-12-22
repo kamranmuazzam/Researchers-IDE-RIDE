@@ -3,228 +3,197 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Researchers IDE | RIDE — Desktop Research Workspace</title>
+  <title>Researchers IDE | RIDE — Calm Workspace for Papers, Data & Writing</title>
   <meta
     name="description"
-    content="Researchers IDE | RIDE keeps scholarly PDFs, statistical datasets, and cited manuscript drafts inside one local desktop workspace."
+    content="Researchers IDE | RIDE brings your academic papers, statistical charts, and manuscript drafts together in one simple desktop workspace."
   />
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="wordmark" href="./">
-        <svg class="wordmark-mark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="17" height="17" rx="3" stroke="#1f1b16" stroke-width="1.5" />
-          <path d="M6.5 2V11L9 9.2L11.5 11V2" fill="#8c2f19" />
-          <path d="M5.5 14.5H14.5" stroke="#1f1b16" stroke-width="1.4" stroke-linecap="round" />
-        </svg>
-        <span>Researchers IDE</span>
+        <img src="assets/logo.png" width="22" height="22" alt="" />
+        <span>Researchers IDE | RIDE</span>
       </a>
       <div class="masthead-right">
         <nav class="masthead-nav" aria-label="Primary">
-          <a href="#workflows">Workflows</a>
-          <a href="#tutorial">Install Guide</a>
-          <a href="#editions">Editions</a>
+          <a href="#features">What It Does</a>
+          <a href="#install">Download</a>
+          <a href="#tutorial">How to Install</a>
+          <a href="#plans">Plans</a>
           <a href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">User Guide</a>
-          <a href="#record">Record</a>
         </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light or dark theme">Dark</button>
         <a class="nav-cta" href="#install">Download</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero-stage">
-      <div class="hero-backdrop">
-        <div class="hero-scene-wrap" aria-hidden="true">
-          <img
-            class="hero-scene"
-            src="assets/hero-desk.jpg"
-            width="1344"
-            height="756"
-            alt=""
-            fetchpriority="high"
-          />
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span id="hero-version-pill">RIDE</span>
+            <span aria-hidden="true">·</span>
+            <span>Desktop App for Windows &amp; Mac</span>
+          </div>
+          <h1>Your papers, data, and manuscript in one calm workspace</h1>
+          <p class="hero-subhead">
+            Search scholarly literature, analyze your spreadsheets with clear charts, and draft journal-ready PDFs — while keeping every file organized inside your own folder.
+          </p>
+          <div class="hero-actions">
+            <a id="hero-dl-btn" class="btn-primary btn-primary-lg" href="download/">Download RIDE</a>
+            <a id="hero-alt-dl" class="btn-secondary" href="#install">See Windows &amp; Mac</a>
+            <a class="btn-secondary" href="#tutorial">Visual Install Help</a>
+          </div>
         </div>
 
-        <div class="wrap">
-          <div class="hero-copy">
-            <p class="hero-meta">
-              <span>RIDE v0.3.1</span>
-              <span aria-hidden="true">·</span>
-              <span>Published by NATDS · Windows &amp; macOS</span>
-            </p>
-            <h1>One workspace for your papers, data, and manuscript</h1>
-            <p class="hero-subhead">
-              Researchers IDE organizes source PDFs, statistical tables, and cited drafts in a single local project folder. Every claim in your review stays traceable to its source.
-            </p>
-            <div class="hero-actions">
-              <a
-                id="hero-dl-btn"
-                class="btn-primary"
-                href="download/"
-              >Download RIDE (Latest)</a>
-              <a
-                id="hero-alt-dl"
-                class="hero-secondary-link"
-                href="#install"
-              >Windows (.exe) &amp; macOS (.dmg)</a>
-              <a class="hero-secondary-link" href="#tutorial">Install Guide</a>
-              <a class="hero-secondary-link" href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">User Guide (PDF)</a>
-            </div>
-          </div>
-
-          <div class="app-preview-wrap">
-            <div class="app-window" role="region" aria-label="Researchers IDE live workspace screenshot">
-              <div class="app-chrome">
-                <div class="app-chrome-left">
-                  <div class="app-dot-row" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                  <span class="app-chrome-title">Himalayan_Telemedicine_Study — Researchers IDE | RIDE</span>
-                </div>
-                <span class="app-chrome-badge">v0.3.1 · Local workspace</span>
+        <div class="app-window" role="region" aria-label="Researchers IDE workspace preview">
+          <div class="app-chrome">
+            <div class="app-chrome-left">
+              <div class="app-dot-row" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
               </div>
-              <img
-                class="hero-app-img"
-                src="assets/app-workspace-preview.png"
-                width="2112"
-                height="1320"
-                alt="Researchers IDE RIDE workspace showing local study folders, guided research workflows, and live 5-stage Research Assistant progress"
-              />
+              <span class="app-chrome-title">My_Research_Study — Researchers IDE | RIDE</span>
             </div>
-            <p class="preview-caption">Live RIDE workspace: local stage folders, guided workflows, and sequential 5-stage Research Assistant pipeline</p>
+            <span class="app-chrome-badge">Local workspace</span>
           </div>
+          <img
+            class="hero-app-img"
+            src="assets/app-workspace-preview.png"
+            width="2112"
+            height="1320"
+            alt="Researchers IDE workspace showing project files, guided research tools, and assistant progress"
+          />
         </div>
       </div>
     </section>
 
-    <section id="workflows" class="band">
-      <div class="wrap band-split">
-        <div>
-          <h2 class="section-heading">Built around how an empirical paper comes together</h2>
+    <section id="features" class="band band-alt">
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="section-heading">Built for researchers, without technical setup</h2>
           <p class="section-lead">
-            Instead of scattering notes across browser tabs and spreadsheets, every phase writes cleanly into your own project folder.
+            Follow guided steps from finding sources to submitting your final PDF. Every conversation and file stays saved with your project.
           </p>
         </div>
 
-        <div class="workflow-list">
-          <div class="workflow-row">
-            <span class="workflow-ref">[1]</span>
-            <div>
-              <h3>Literature review and gap mapping</h3>
-              <p>Screen local collections of PDFs into structured evidence matrices, PRISMA-style inclusion tables, and grounded thematic syntheses.</p>
-            </div>
-          </div>
-          <div class="workflow-row">
-            <span class="workflow-ref">[2]</span>
-            <div>
-              <h3>Methodology notes and data analysis</h3>
-              <p>Confirm study ethics checkpoints before drafting, inspect tabular datasets, run statistical tests, and place verified figures in your results.</p>
-            </div>
-          </div>
-          <div class="workflow-row">
-            <span class="workflow-ref">[3]</span>
-            <div>
-              <h3>Manuscript typesetting and citation formatting</h3>
-              <p>Compile publisher-ready PDFs with pre-built Typst journal templates (APA 7th, IEEE, Nature, Elsevier, Springer, ACM, JNMA, and Tribhuvan Thesis) and verified workspace citations.</p>
-            </div>
-          </div>
+        <div class="card-grid-3">
+          <article class="card">
+            <span class="card-num">Step 1</span>
+            <h3>Find &amp; Review Papers</h3>
+            <p>
+              Search open academic libraries, screen abstracts quickly, and organize your literature review with verified references.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-num">Step 2</span>
+            <h3>Design Study &amp; Analyze Data</h3>
+            <p>
+              Build structured study protocols, survey forms, statistical summaries, and publication-ready charts automatically.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-num">Step 3</span>
+            <h3>Draft &amp; Export Your PDF</h3>
+            <p>
+              Write your manuscript alongside your sources and export clean, nicely formatted PDFs for APA, IEEE, Nature, Elsevier, and more.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="install" class="band">
-      <div class="wrap band-split">
-        <div class="band-rail">
-          <h2 class="section-heading">Download and install</h2>
+      <div class="wrap">
+        <div class="band-head">
+          <h2 class="section-heading">Download RIDE</h2>
           <p class="section-lead">
-            Download the standalone Windows installer or the Apple Silicon macOS disk image directly. Both include background auto-updates and local prerequisite setup.
+            Everything needed for writing, charts, and PDF export is built right into the installer, and updates arrive automatically.
           </p>
-
-          <aside class="rail-card" aria-label="Documentation and visual guides">
-            <p class="rail-kicker">Always latest · Universal link</p>
-            <h3>Shareable Download Link</h3>
-            <p>
-              Automatically detects Windows or macOS in the browser and starts the newest installer directly.
-            </p>
-            <button
-              type="button"
-              class="btn-secondary rail-btn"
-              data-copy="https://kamranmuazzam.github.io/Researchers-IDE-RIDE/download/"
-            >Copy /download Link</button>
-            <div class="rail-links">
-              <a href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">Open Illustrated User Guide (PDF) ↗</a>
-              <a href="#tutorial" data-open-tab="mac">macOS Gatekeeper guide ↓</a>
-              <a href="#tutorial" data-open-tab="win">Windows SmartScreen guide ↓</a>
-              <a href="#tutorial" data-open-tab="setup">First-run &amp; Pro sign-in ↓</a>
-            </div>
-          </aside>
         </div>
 
-        <div class="install-stack">
-          <div class="install-block" id="install-win-block">
-            <div class="install-head">
-              <h3>Windows 10 and 11 <span class="os-pill" id="win-os-pill" hidden>Your OS</span></h3>
-              <span class="install-meta" id="win-install-meta">RIDE_x64-setup.exe · 266.2 MB · v0.3.1</span>
+        <div class="install-grid">
+          <div class="install-card" id="install-win-block">
+            <div>
+              <div class="install-head">
+                <h3>Windows 10 &amp; 11 <span class="os-pill" id="win-os-pill" hidden>Recommended for you</span></h3>
+                <span class="install-meta" id="win-install-meta">Standard installer</span>
+              </div>
+              <p class="install-desc">
+                One-click Windows setup with all research, analysis, and PDF tools included inside. No extra downloads required.
+              </p>
             </div>
-            <p class="install-desc">
-              All-in-one Windows x64 installer with Research Engine, Python 3.12 scientific stack, Typst, PortableGit Bash, and WebView2 built inside—no extra download steps required. If Windows Defender SmartScreen prompts on launch, click <strong>More info</strong> → <strong>Run anyway</strong>.
-            </p>
             <div class="install-actions">
               <a
                 id="win-dl-btn"
                 class="btn-primary"
                 href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe"
-              >Download Latest Windows (.exe)</a>
-              <a class="hero-secondary-link" href="#tutorial" data-open-tab="win">See SmartScreen screenshots</a>
+              >Download for Windows</a>
+              <a class="btn-secondary" href="#tutorial" data-open-tab="win">Windows install help</a>
             </div>
-            <div class="cmd-box" style="margin-top: 16px;">
-              <div class="cmd-bar">
-                <span>One-line Command Prompt install (silent + auto-open)</span>
-                <button
-                  type="button"
-                  class="cmd-copy"
-                  data-copy='powershell -NoProfile -Command "try { Get-AppxPackage '\''*ResearchersIDERIDE*'\'' | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}" && curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" -o "%TEMP%\RIDE_x64-setup.exe" && "%TEMP%\RIDE_x64-setup.exe" /S && start "" "%LOCALAPPDATA%\RIDE\ride.exe"'
-                >Copy</button>
-              </div>
-              <pre class="cmd-pre"><code>powershell -NoProfile -Command "try { Get-AppxPackage '*ResearchersIDERIDE*' | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}" &amp;&amp; curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" -o "%TEMP%\RIDE_x64-setup.exe" &amp;&amp; "%TEMP%\RIDE_x64-setup.exe" /S &amp;&amp; start "" "%LOCALAPPDATA%\RIDE\ride.exe"</code></pre>
-            </div>
-            <p class="checksum-note">
-              <span>EXE SHA-256:</span> <code id="win-sha">3c3fc325e36936090aa62e4a3d39daac2c2c226c1b259be14624941d550ba686</code>
-            </p>
           </div>
 
-          <div class="install-block" id="install-mac-block">
-            <div class="install-head">
-              <h3>macOS (Apple Silicon) <span class="os-pill" id="mac-os-pill" hidden>Your OS</span></h3>
-              <span class="install-meta" id="mac-install-meta">RIDE_aarch64.dmg · 161.1 MB · v0.3.1</span>
+          <div class="install-card" id="install-mac-block">
+            <div>
+              <div class="install-head">
+                <h3>macOS (Apple Silicon) <span class="os-pill" id="mac-os-pill" hidden>Recommended for you</span></h3>
+                <span class="install-meta" id="mac-install-meta">Mac disk image</span>
+              </div>
+              <p class="install-desc">
+                All-in-one Mac app for Apple Silicon (M1–M4). Open the download and drag RIDE into your Applications folder.
+              </p>
             </div>
-            <p class="install-desc">
-              All-in-one disk image for Apple Silicon Macs (M1 through M4) with Research Engine, Python 3.12 scientific stack, and Typst built right inside the bundle.
-            </p>
             <div class="install-actions">
               <a
                 id="mac-dl-btn"
                 class="btn-primary"
                 href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_aarch64.dmg"
-              >Download Latest macOS (.dmg)</a>
-              <a class="hero-secondary-link" href="#tutorial" data-open-tab="mac">See Gatekeeper screenshots</a>
+              >Download for Mac</a>
+              <a class="btn-secondary" href="#tutorial" data-open-tab="mac">Mac install help</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-bar">
+          <div>
+            <strong>Sharing with students or colleagues?</strong>
+            <span style="color: var(--ink-muted);"> Send one smart link that picks Windows or Mac automatically.</span>
+          </div>
+          <div class="install-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              data-copy="https://kamranmuazzam.github.io/Researchers-IDE-RIDE/download/"
+            >Copy Smart Download Link</button>
+            <a class="btn-secondary" href="assets/RIDE_v0.2.8_User_Guide.pdf" target="_blank" rel="noopener noreferrer">Open User Guide (PDF)</a>
+          </div>
+        </div>
+
+        <details class="quiet-details">
+          <summary>Advanced: Command-line install &amp; file checksums</summary>
+          <div class="tech-grid">
+            <div class="cmd-box">
+              <div class="cmd-bar">
+                <span>Windows Command Prompt</span>
+                <button
+                  type="button"
+                  class="cmd-copy"
+                  data-copy='curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" -o "%TEMP%\RIDE_x64-setup.exe" && "%TEMP%\RIDE_x64-setup.exe" /S && start "" "%LOCALAPPDATA%\RIDE\ride.exe"'
+                >Copy</button>
+              </div>
+              <pre class="cmd-pre"><code>curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" -o "%TEMP%\RIDE_x64-setup.exe" &amp;&amp; "%TEMP%\RIDE_x64-setup.exe" /S &amp;&amp; start "" "%LOCALAPPDATA%\RIDE\ride.exe"</code></pre>
             </div>
 
-            <div class="cmd-box" style="margin-top: 16px;">
+            <div class="cmd-box">
               <div class="cmd-bar">
-                <span>One-line Terminal full install (silent + auto-open)</span>
+                <span>macOS Terminal</span>
                 <button
                   type="button"
                   class="cmd-copy"
@@ -233,332 +202,156 @@
               </div>
               <pre class="cmd-pre"><code>curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_aarch64.dmg" -o /tmp/RIDE.dmg &amp;&amp; hdiutil attach -nobrowse -quiet -mountpoint /tmp/ride_mnt /tmp/RIDE.dmg &amp;&amp; rm -rf /Applications/RIDE.app &amp;&amp; cp -R /tmp/ride_mnt/RIDE.app /Applications/ &amp;&amp; hdiutil detach -quiet /tmp/ride_mnt &amp;&amp; rm -f /tmp/RIDE.dmg &amp;&amp; xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></pre>
             </div>
-
-            <ol class="install-steps">
-              <li>
-                Or open <code>RIDE_aarch64.dmg</code> manually and drag <code>RIDE.app</code> into <code>Applications</code>.
-              </li>
-              <li>
-                If macOS shows a quarantine prompt on manual drag-and-drop install, run once in <code>Terminal</code>:
-                <div class="cmd-box">
-                  <div class="cmd-bar">
-                    <span>Unblock manual install</span>
-                    <button
-                      type="button"
-                      class="cmd-copy"
-                      data-copy="xattr -cr /Applications/RIDE.app && open /Applications/RIDE.app"
-                    >Copy</button>
-                  </div>
-                  <pre class="cmd-pre"><code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code></pre>
-                </div>
-              </li>
-            </ol>
-            <p class="checksum-note">
-              <span>DMG SHA-256:</span> <code id="mac-sha">d229abf99f3a700fdd8ed26a5a7267b8b7e3841ffb103fd95f08bd07402270c1</code>
-            </p>
           </div>
-        </div>
+          <p style="margin: 12px 0 0; font-size: 12px; color: var(--ink-muted);">
+            Windows SHA-256: <code id="win-sha">—</code> · macOS SHA-256: <code id="mac-sha">—</code>
+          </p>
+        </details>
       </div>
     </section>
 
-    <section id="tutorial" class="band">
+    <section id="tutorial" class="band band-alt">
       <div class="wrap">
         <div class="tutorial-header">
           <div class="band-head">
-            <h2 class="section-heading">Visual installation &amp; troubleshooting guide</h2>
+            <h2 class="section-heading">Simple install guide</h2>
             <p class="section-lead">
-              Step-by-step screenshots for macOS, Windows, and first-run Pro activation, including expected OS prompts and exact fixes.
+              Visual steps for your first launch and signing in with Google.
             </p>
           </div>
 
           <div class="tutorial-tabs" role="tablist" aria-label="Operating system guide">
-            <button
-              type="button"
-              class="tutorial-tab"
-              role="tab"
-              id="tab-mac"
-              aria-selected="true"
-              aria-controls="panel-mac"
-              data-tab-target="mac"
-            >macOS (Apple Silicon)</button>
-            <button
-              type="button"
-              class="tutorial-tab"
-              role="tab"
-              id="tab-win"
-              aria-selected="false"
-              aria-controls="panel-win"
-              data-tab-target="win"
-            >Windows 10 &amp; 11</button>
-            <button
-              type="button"
-              class="tutorial-tab"
-              role="tab"
-              id="tab-setup"
-              aria-selected="false"
-              aria-controls="panel-setup"
-              data-tab-target="setup"
-            >First-Run &amp; Pro Sign-In</button>
+            <button type="button" class="tutorial-tab" role="tab" id="tab-mac" aria-selected="true" aria-controls="panel-mac" data-tab-target="mac">Mac</button>
+            <button type="button" class="tutorial-tab" role="tab" id="tab-win" aria-selected="false" aria-controls="panel-win" data-tab-target="win">Windows</button>
+            <button type="button" class="tutorial-tab" role="tab" id="tab-setup" aria-selected="false" aria-controls="panel-setup" data-tab-target="setup">First Launch &amp; Sign-In</button>
           </div>
         </div>
 
         <div class="tutorial-panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" data-tab-panel="mac">
           <div class="tutorial-panel-intro">
             <div>
-              <h3>macOS Install &amp; Gatekeeper Unblock</h3>
-              <p>
-                Drag <code>RIDE.app</code> into <code>Applications</code>. If macOS displays <em>"RIDE.app is damaged"</em> or <em>"Apple could not verify RIDE"</em>, click <strong>Cancel</strong> (never Move to Trash) and clear the quarantine flag once in Terminal.
-              </p>
+              <h3>Installing on Mac</h3>
+              <p>Open the downloaded file, drag <strong>RIDE</strong> into <strong>Applications</strong>, and launch it. If Mac asks for confirmation, run the one-line helper below once.</p>
             </div>
             <button
               type="button"
-              class="cmd-chip"
+              class="btn-secondary"
               data-copy="xattr -cr /Applications/RIDE.app && open /Applications/RIDE.app"
-            >
-              <code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code>
-              <span class="cmd-chip-action">Copy</span>
-            </button>
+            >Copy Mac Open Helper</button>
           </div>
-
-          <figure class="tutorial-seamless">
-            <img
-              src="assets/tutorials/mac-install-dmg.png"
-              alt="macOS DMG drag-to-Applications, expected Gatekeeper alert, and Terminal xattr fix"
-            />
-            <figcaption>Step 1: Drag RIDE.app into Applications · Step 2: Click Cancel on the Gatekeeper alert · Step 3: Clear quarantine once in Terminal.</figcaption>
+          <figure class="tutorial-figure">
+            <img src="assets/tutorials/mac-install-dmg.png" alt="Drag RIDE into Applications on Mac" />
+            <figcaption>Step 1: Drag RIDE into Applications · Step 2: Click Cancel if asked · Step 3: Paste the helper once in Terminal if needed.</figcaption>
           </figure>
-
-          <div class="tutorial-divider">
-            <h4>Expected macOS prompts &amp; exact fixes</h4>
-            <p class="tutorial-subnote">Reference solutions for Gatekeeper warnings, prerequisite setup, and browser OAuth popup returns.</p>
-          </div>
-
-          <figure class="tutorial-seamless">
-            <img
-              src="assets/tutorials/mac-errors-fix.png"
-              alt="macOS expected errors and exact solutions"
-            />
-          </figure>
-
-          <details class="fix-drawer">
-            <summary>View mobile-friendly text &amp; copyable commands</summary>
-            <div class="fix-grid">
-              <div class="fix-item">
-                <strong>1. "RIDE.app is damaged and can't be opened"</strong>
-                <p>Caused by browser quarantine (<code>com.apple.quarantine</code>). Open Terminal and run:</p>
-                <code>xattr -cr /Applications/RIDE.app &amp;&amp; open /Applications/RIDE.app</code>
-              </div>
-              <div class="fix-item">
-                <strong>2. "Not Opened — Apple could not verify RIDE"</strong>
-                <p>Click <strong>Done</strong>, then open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run the Terminal command above.</p>
-              </div>
-              <div class="fix-item">
-                <strong>3. First launch: automatic built-in setup</strong>
-                <p>Everything is built into the setup and unpacks automatically inside <code>~/.ride/</code> on first launch with no extra downloads.</p>
-              </div>
-              <div class="fix-item">
-                <strong>4. "Continue with Google" tab doesn't return</strong>
-                <p>Allow local popups if prompted, complete Google sign-in with your registered Pro Gmail, wait for <em>"Signed in to RIDE"</em>, and switch back to the RIDE window.</p>
-              </div>
-            </div>
-          </details>
         </div>
 
         <div class="tutorial-panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win" data-tab-panel="win" hidden>
           <div class="tutorial-panel-intro">
             <div>
-              <h3>Windows 10 &amp; 11 · All-in-One Setup &amp; SmartScreen</h3>
-              <p>
-                Download and run <code>RIDE_0.3.1_x64-setup.exe</code> (or use the one-line silent install command above). If Windows Defender SmartScreen displays an unrecognized-app prompt, click <strong>More info</strong>, then <strong>Run anyway</strong>.
-              </p>
+              <h3>Installing on Windows</h3>
+              <p>Double-click the setup file. If Windows shows a blue confirmation box for a new app, click <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
             </div>
-            <a
-              class="btn-secondary"
-              href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe"
-            >Download .exe</a>
+            <a class="btn-secondary" href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe">Download for Windows</a>
           </div>
-
-          <figure class="tutorial-seamless">
-            <img
-              src="assets/tutorials/win-install-smartscreen.png"
-              alt="Windows RIDE_0.3.1_x64-setup.exe SmartScreen More info and Run anyway steps"
-            />
-            <figcaption>Step 1: Run RIDE_0.3.1_x64-setup.exe · Step 2: Click More info · Step 3: Click Run anyway.</figcaption>
+          <figure class="tutorial-figure">
+            <img src="assets/tutorials/win-install-smartscreen.png" alt="Windows More info and Run anyway steps" />
+            <figcaption>Step 1: Open the installer · Step 2: Click More info · Step 3: Click Run anyway.</figcaption>
           </figure>
-
-          <div class="tutorial-divider">
-            <h4>Expected Windows errors &amp; exact fixes</h4>
-            <p class="tutorial-subnote">Solutions for SmartScreen, Defender heuristic scans, Windows Python alias stubs, and WebView2 runtime.</p>
-          </div>
-
-          <figure class="tutorial-seamless">
-            <img
-              src="assets/tutorials/win-errors-fix.png"
-              alt="Windows expected errors and exact solutions"
-            />
-          </figure>
-
-          <details class="fix-drawer">
-            <summary>View mobile-friendly Windows troubleshooting checklist</summary>
-            <div class="fix-grid">
-              <div class="fix-item">
-                <strong>1. "Windows protected your PC" (SmartScreen)</strong>
-                <p>Shown for standalone <code>RIDE_0.3.1_x64-setup.exe</code> prior to EV code-signing. Click <strong>More info → Run anyway</strong>.</p>
-              </div>
-              <div class="fix-item">
-                <strong>2. Defender pauses engine download</strong>
-                <p>Open <strong>Windows Security → Virus &amp; threat protection → Protection history</strong> and choose <strong>Restore &amp; Allow</strong> for <code>%USERPROFILE%\.ride\</code>.</p>
-              </div>
-              <div class="fix-item">
-                <strong>3. Windows <code>python.exe</code> alias stub or missing Bash</strong>
-                <p>RIDE v0.3.1 includes standalone Python 3.12 (with NumPy/Pandas/SciPy/Matplotlib), PortableGit Bash, and Typst directly inside the setup and unpacks them automatically into <code>%USERPROFILE%\.ride\</code>.</p>
-              </div>
-              <div class="fix-item">
-                <strong>4. Blank window on older Windows 10</strong>
-                <p>The NSIS installer auto-installs Microsoft Edge WebView2 Runtime, or install the Evergreen Bootstrapper from Microsoft and relaunch RIDE.</p>
-              </div>
-            </div>
-          </details>
         </div>
 
         <div class="tutorial-panel" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" data-tab-panel="setup" hidden>
-          <div class="setup-step-grid">
-            <div class="setup-step">
-              <div class="setup-step-copy">
-                <span class="setup-step-num">Step 1 · Automatic offline setup</span>
-                <h3>Built-in runtime unpacks automatically</h3>
-                <p>
-                  Open RIDE and wait a few seconds on first launch while it extracts its built-in Research Engine, Python 3.12 scientific stack, Typst PDF Builder, and (on Windows) PortableGit Bash inside <code>~/.ride/</code>—no extra downloads required.
-                </p>
+          <div class="setup-grid">
+            <div class="setup-card">
+              <div>
+                <h4>1. Automatic Tool Setup</h4>
+                <p>Wait a few seconds on first launch while RIDE finishes unpacking its built-in writing and chart tools automatically.</p>
               </div>
-              <figure class="setup-frame">
-                <img
-                  src="assets/tutorials/first-run-prereqs.png"
-                  alt="RIDE first-launch Download and Set Up prerequisites button"
-                />
-              </figure>
+              <img src="assets/tutorials/first-run-prereqs.png" alt="First-run automatic setup screen" />
             </div>
-
-            <div class="setup-step">
-              <div class="setup-step-copy">
-                <span class="setup-step-num">Step 2 · Activate Pro access</span>
-                <h3>Continue with Google</h3>
-                <p>
-                  Click <strong>Account</strong> in the top bar (or open <strong>Research Account</strong>) and choose <strong>Continue with Google</strong> using your registered Pro Gmail address. Pre-provisioned Pro access (3 × 60m sessions/day, 150 AI helper calls, 20-PDF synthesis, Knowledge Graph) activates immediately.
-                </p>
+            <div class="setup-card">
+              <div>
+                <h4>2. Continue with Google</h4>
+                <p>Open <strong>Account</strong> and sign in with your Google account. Every account starts with a free Starter quota, and Pro members are activated right away.</p>
               </div>
-              <figure class="setup-frame">
-                <img
-                  src="assets/tutorials/google-signin-pro.png"
-                  alt="RIDE Research Account Continue with Google and Pro plan card"
-                />
-              </figure>
+              <img src="assets/tutorials/google-signin-pro.png" alt="Continue with Google account screen" />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="editions" class="band">
+    <section id="plans" class="band">
       <div class="wrap">
         <div class="band-head">
-          <h2 class="section-heading">Editions and daily allowances</h2>
+          <h2 class="section-heading">Simple plans &amp; Starter quota</h2>
           <p class="section-lead">
-            Daily quotas reset automatically at 00:00 UTC alongside Monday-start weekly allowances.
+            Start right away with a built-in Starter quota that refreshes automatically. Upgrade only when you need higher daily capacity.
           </p>
         </div>
 
-        <div class="table-scroll">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Edition</th>
-                <th>Monthly</th>
-                <th>Annual</th>
-                <th>Daily allowance</th>
-                <th>Included capabilities</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="tier-name" data-label="Edition">Free</td>
-                <td class="tier-price" data-label="Monthly">$0</td>
-                <td class="tier-price" data-label="Annual">—</td>
-                <td data-label="Daily allowance">2 tasks/day</td>
-                <td data-label="Included">1× Full Showcase Preview per wizard (max 2 PDFs), 10 AI helper calls/day, catalog search</td>
-              </tr>
-              <tr>
-                <td class="tier-name" data-label="Edition">Plus</td>
-                <td class="tier-price" data-label="Monthly">$10 / mo</td>
-                <td class="tier-price" data-label="Annual">$100 / yr</td>
-                <td data-label="Daily allowance">3 × 20m sessions</td>
-                <td data-label="Included">50 AI helper calls/day, Standard synthesis + 5 full PDFs, quant stats &amp; manuscript drafting</td>
-              </tr>
-              <tr>
-                <td class="tier-name" data-label="Edition">Pro</td>
-                <td class="tier-price" data-label="Monthly">$20 / mo</td>
-                <td class="tier-price" data-label="Annual">$200 / yr</td>
-                <td data-label="Daily allowance">3 × 60m sessions</td>
-                <td data-label="Included">150 AI helper calls/day, Deep &amp; Comparative full-PDF synthesis (20 PDFs), stage chaining, Knowledge Graph &amp; Qualitative coding</td>
-              </tr>
-              <tr>
-                <td class="tier-name" data-label="Edition">Ultra</td>
-                <td class="tier-price" data-label="Monthly">$50 / mo</td>
-                <td class="tier-price" data-label="Annual">$500 / yr</td>
-                <td data-label="Daily allowance">5 × 60m sessions</td>
-                <td data-label="Included">500 AI helper calls/day, all Pro features, Humanize prose cadence, 5-perspective Peer Review &amp; R&amp;R Rebuttal</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div class="plan-top">
+              <h3>Starter</h3>
+              <span class="plan-badge">Included</span>
+            </div>
+            <div class="plan-price">$0 <span>/ free</span></div>
+            <p class="plan-desc">Explore paper search, study tools, and workspace Q&amp;A with a refreshing Starter quota.</p>
+            <ul class="plan-list">
+              <li>Refreshing Starter quota</li>
+              <li>1 complimentary full preview</li>
+              <li>Standard PDF &amp; citations</li>
+              <li>Full local workspace</li>
+            </ul>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-top">
+              <h3>Plus</h3>
+            </div>
+            <div class="plan-price">$10 <span>/ mo · or $100/yr</span></div>
+            <p class="plan-desc">Extra daily quota for regular coursework, screening, and core statistical tables.</p>
+            <ul class="plan-list">
+              <li>Expanded daily quota</li>
+              <li>Full-PDF reading in reviews</li>
+              <li>Core statistics &amp; charts</li>
+              <li>APA, IEEE &amp; Elsevier layouts</li>
+            </ul>
+          </div>
+
+          <div class="plan-card plan-card-featured">
+            <div class="plan-top">
+              <h3>Pro</h3>
+              <span class="plan-badge">Recommended</span>
+            </div>
+            <div class="plan-price">$20 <span>/ mo · or $200/yr</span></div>
+            <p class="plan-desc">High daily quota built for complete empirical papers, theses, and publication PDFs.</p>
+            <ul class="plan-list">
+              <li>High daily research quota</li>
+              <li>End-to-end paper workflows</li>
+              <li>Full stats, qualitative &amp; charts</li>
+              <li>All journal formats &amp; offline AI</li>
+            </ul>
+          </div>
+
+          <div class="plan-card">
+            <div class="plan-top">
+              <h3>Ultra</h3>
+            </div>
+            <div class="plan-price">$50 <span>/ mo · or $500/yr</span></div>
+            <p class="plan-desc">Maximum quota with priority processing, prose polishing, and peer-review prep.</p>
+            <ul class="plan-list">
+              <li>Maximum daily quota</li>
+              <li>Everything in Pro</li>
+              <li>Prose polishing pass</li>
+              <li>Peer review &amp; rebuttal prep</li>
+            </ul>
+          </div>
         </div>
+
         <p class="tier-note">
-          Plan provisioning and institutional inquiries are handled directly by NATDS at
-          <a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a>
+          Questions or institutional access? Contact NATDS at <a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a>.
         </p>
-      </div>
-    </section>
-
-    <section id="record" class="band">
-      <div class="wrap">
-        <div class="band-head">
-          <h2 class="section-heading">Publisher record</h2>
-          <p class="section-lead">
-            Official distribution identifiers for Researchers IDE | RIDE, published by Kamran Muazzam (NATDS).
-          </p>
-        </div>
-
-        <div class="ledger">
-          <div class="ledger-row">
-            <span class="ledger-key">Application name</span>
-            <span class="ledger-val">Researchers IDE | RIDE</span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-key">Publisher and author</span>
-            <span class="ledger-val">NATDS · Kamran Muazzam</span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-key">Current release</span>
-            <span class="ledger-val"><code>v0.3.1</code></span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-key">GitHub owner</span>
-            <span class="ledger-val">
-              <a href="https://github.com/kamranmuazzam" target="_blank" rel="noopener noreferrer">@kamranmuazzam</a>
-            </span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-key">Package identity</span>
-            <span class="ledger-val"><code>NATDS.ResearchersIDERIDE</code></span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-key">Kado application ID</span>
-            <span class="ledger-val"><code>app_fyRwE-btJKq1TmhgLLyq9g</code></span>
-          </div>
-          <div class="ledger-row">
-            <span class="ledger-key">Support email</span>
-            <span class="ledger-val"><a href="mailto:kamranmuazzam@gmail.com">kamranmuazzam@gmail.com</a></span>
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -569,60 +362,71 @@
       <div class="colophon-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
+        <a href="mailto:kamranmuazzam@gmail.com">Support</a>
         <a href="https://github.com/kamranmuazzam/Researchers-IDE-RIDE" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
+
   <script>
     (function () {
-      // Copy-to-clipboard buttons (.cmd-copy and .cmd-chip)
+      // Theme toggle matching RIDE's Light Modern / Dark Modern palettes
+      var themeBtn = document.getElementById("theme-toggle");
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem("ride-site-theme"); } catch (_) {}
+      function applyTheme(t) {
+        if (t === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          if (themeBtn) themeBtn.textContent = "Light";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          if (themeBtn) themeBtn.textContent = "Dark";
+        }
+      }
+      applyTheme(savedTheme || "light");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          var next = isDark ? "light" : "dark";
+          try { localStorage.setItem("ride-site-theme", next); } catch (_) {}
+          applyTheme(next);
+        });
+      }
+
+      // Copy buttons
       document.querySelectorAll("[data-copy]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var text = btn.getAttribute("data-copy");
-          var label = btn.querySelector(".cmd-chip-action") || btn;
-          var orig = label.textContent;
+          var orig = btn.textContent;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
-              label.textContent = "Copied";
-              setTimeout(function () {
-                label.textContent = orig;
-              }, 1800);
+              btn.textContent = "Copied";
+              setTimeout(function () { btn.textContent = orig; }, 1800);
             });
           }
         });
       });
 
-      // Visual installation tabs
+      // Install tabs
       var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-tab-target]"));
       var panels = Array.prototype.slice.call(document.querySelectorAll("[data-tab-panel]"));
       function activateTab(name) {
         tabs.forEach(function (tab) {
-          var active = tab.getAttribute("data-tab-target") === name;
-          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.setAttribute("aria-selected", tab.getAttribute("data-tab-target") === name ? "true" : "false");
         });
         panels.forEach(function (panel) {
-          var active = panel.getAttribute("data-tab-panel") === name;
-          if (active) {
-            panel.removeAttribute("hidden");
-          } else {
-            panel.setAttribute("hidden", "hidden");
-          }
+          if (panel.getAttribute("data-tab-panel") === name) panel.removeAttribute("hidden");
+          else panel.setAttribute("hidden", "hidden");
         });
       }
-
       tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          activateTab(tab.getAttribute("data-tab-target"));
-        });
+        tab.addEventListener("click", function () { activateTab(tab.getAttribute("data-tab-target")); });
       });
-
       document.querySelectorAll("[data-open-tab]").forEach(function (link) {
-        link.addEventListener("click", function () {
-          activateTab(link.getAttribute("data-open-tab"));
-        });
+        link.addEventListener("click", function () { activateTab(link.getAttribute("data-open-tab")); });
       });
 
-      // Auto-select OS tab, direct hero download, and install card priority from browser OS
+      // OS detection
       var params = new URLSearchParams(window.location.search);
       var reqTab = params.get("os");
       var ua = navigator.userAgent || "";
@@ -630,13 +434,9 @@
       var isWin = reqTab === "win" || reqTab === "windows" || (!reqTab && (/Win/i.test(plat) || /Windows/i.test(ua)));
       var isMac = reqTab === "mac" || reqTab === "macos" || (!reqTab && /Mac/i.test(plat) && !/iPhone|iPad|iPod/i.test(ua));
 
-      if (reqTab === "setup") {
-        activateTab("setup");
-      } else if (isWin) {
-        activateTab("win");
-      } else {
-        activateTab("mac");
-      }
+      if (reqTab === "setup") activateTab("setup");
+      else if (isWin) activateTab("win");
+      else activateTab("mac");
 
       var evergreenWin = "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe";
       var evergreenMac = "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_aarch64.dmg";
@@ -653,39 +453,30 @@
         if (winBtn) winBtn.href = winUrl;
         if (macBtn) macBtn.href = macUrl;
         if (isWin) {
-          if (heroBtn) {
-            heroBtn.href = winUrl;
-            heroBtn.textContent = "Download for Windows (.exe)";
-          }
-          if (heroAlt) {
-            heroAlt.href = macUrl;
-            heroAlt.textContent = "macOS (.dmg)";
-          }
+          if (heroBtn) { heroBtn.href = winUrl; heroBtn.textContent = "Download for Windows"; }
+          if (heroAlt) { heroAlt.href = macUrl; heroAlt.textContent = "Mac version"; }
           if (winPill) winPill.removeAttribute("hidden");
           if (winBlock) winBlock.style.order = "-1";
         } else if (isMac) {
-          if (heroBtn) {
-            heroBtn.href = macUrl;
-            heroBtn.textContent = "Download for macOS (.dmg)";
-          }
-          if (heroAlt) {
-            heroAlt.href = winUrl;
-            heroAlt.textContent = "Windows (.exe)";
-          }
+          if (heroBtn) { heroBtn.href = macUrl; heroBtn.textContent = "Download for Mac"; }
+          if (heroAlt) { heroAlt.href = winUrl; heroAlt.textContent = "Windows version"; }
           if (macPill) macPill.removeAttribute("hidden");
           if (macBlock) macBlock.style.order = "-1";
         }
         if (ver) {
-          var metaEl = document.querySelector(".hero-meta span");
-          if (metaEl) metaEl.textContent = "RIDE v" + ver;
+          var pill = document.getElementById("hero-version-pill");
+          if (pill) pill.textContent = "RIDE v" + ver;
           var badgeEl = document.querySelector(".app-chrome-badge");
           if (badgeEl) badgeEl.textContent = "v" + ver + " · Local workspace";
+          var wm = document.getElementById("win-install-meta");
+          if (wm) wm.textContent = "v" + ver;
+          var mm = document.getElementById("mac-install-meta");
+          if (mm) mm.textContent = "v" + ver;
         }
       }
 
       applyOsUi(evergreenWin, evergreenMac, "");
 
-      // Live-sync checksums & release metadata from latest.json so the page never goes stale
       fetch("latest.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (m) {
@@ -700,14 +491,6 @@
           if (macObj.sha256) {
             var ms = document.getElementById("mac-sha");
             if (ms) ms.textContent = macObj.sha256;
-          }
-          if (v) {
-            var wm = document.getElementById("win-install-meta");
-            if (wm) wm.textContent = "RIDE_x64-setup.exe · v" + v;
-            var mm = document.getElementById("mac-install-meta");
-            if (mm) mm.textContent = "RIDE_aarch64.dmg · v" + v;
-            var rec = document.querySelector("#record .ledger-row:nth-child(3) .ledger-val code");
-            if (rec) rec.textContent = "v" + v;
           }
           applyOsUi(evergreenWin, evergreenMac, v);
         })
