@@ -1,15 +1,15 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "mandatory": true,
-  "notes": "RIDE v0.3.0 is a complete all-in-one installer: the Research Engine, Typst 0.15.1 PDF builder, uv, Python 3.12 runtime, offline scientific Python libraries (NumPy, Pandas, SciPy, Matplotlib, Pillow, OpenPyXL, pypdfium2), and Windows PortableGit Bash are built directly into the setup so no extra runtime download steps are required.",
+  "notes": "RIDE v0.3.1 eliminates memory spikes during full-paper search & PDF rendering (streaming size limits, bounded page-level extraction, PdfViewer virtualization & canvas cleanup, debounced file watcher, chat JSON cache), speeds up parallel open-access paper downloads, streams live agent thinking, and refines progress cards.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.0/RIDE_0.3.0_aarch64.dmg",
-      "sha256": "418f6925ff60f253d3f2504c570063ca4021201a972eb1be03ce845b8fc73508"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.1/RIDE_0.3.1_aarch64.dmg",
+      "sha256": "d229abf99f3a700fdd8ed26a5a7267b8b7e3841ffb103fd95f08bd07402270c1"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.0/RIDE_0.3.0_x64-setup.exe",
-      "sha256": "9ec5da8577f317632186c5d4b74767b1a43f6ca67be17ccc7d411185a083b7b6"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.1/RIDE_0.3.1_x64-setup.exe",
+      "sha256": "3c3fc325e36936090aa62e4a3d39daac2c2c226c1b259be14624941d550ba686"
     }
   }
 }

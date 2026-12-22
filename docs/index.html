@@ -58,7 +58,7 @@
         <div class="wrap">
           <div class="hero-copy">
             <p class="hero-meta">
-              <span>RIDE v0.3.0</span>
+              <span>RIDE v0.3.1</span>
               <span aria-hidden="true">·</span>
               <span>Published by NATDS · Windows &amp; macOS</span>
             </p>
@@ -93,7 +93,7 @@
                   </div>
                   <span class="app-chrome-title">Himalayan_Telemedicine_Study — Researchers IDE | RIDE</span>
                 </div>
-                <span class="app-chrome-badge">v0.3.0 · Local workspace</span>
+                <span class="app-chrome-badge">v0.3.1 · Local workspace</span>
               </div>
               <img
                 class="hero-app-img"
@@ -176,7 +176,7 @@
           <div class="install-block" id="install-win-block">
             <div class="install-head">
               <h3>Windows 10 and 11 <span class="os-pill" id="win-os-pill" hidden>Your OS</span></h3>
-              <span class="install-meta" id="win-install-meta">RIDE_x64-setup.exe · 266.2 MB · v0.3.0</span>
+              <span class="install-meta" id="win-install-meta">RIDE_x64-setup.exe · 266.2 MB · v0.3.1</span>
             </div>
             <p class="install-desc">
               All-in-one Windows x64 installer with Research Engine, Python 3.12 scientific stack, Typst, PortableGit Bash, and WebView2 built inside—no extra download steps required. If Windows Defender SmartScreen prompts on launch, click <strong>More info</strong> → <strong>Run anyway</strong>.
@@ -201,14 +201,14 @@
               <pre class="cmd-pre"><code>powershell -NoProfile -Command "try { Get-AppxPackage '*ResearchersIDERIDE*' | Remove-AppxPackage -ErrorAction SilentlyContinue } catch {}" &amp;&amp; curl -fL "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe" -o "%TEMP%\RIDE_x64-setup.exe" &amp;&amp; "%TEMP%\RIDE_x64-setup.exe" /S &amp;&amp; start "" "%LOCALAPPDATA%\RIDE\ride.exe"</code></pre>
             </div>
             <p class="checksum-note">
-              <span>EXE SHA-256:</span> <code id="win-sha">9ec5da8577f317632186c5d4b74767b1a43f6ca67be17ccc7d411185a083b7b6</code>
+              <span>EXE SHA-256:</span> <code id="win-sha">3c3fc325e36936090aa62e4a3d39daac2c2c226c1b259be14624941d550ba686</code>
             </p>
           </div>
 
           <div class="install-block" id="install-mac-block">
             <div class="install-head">
               <h3>macOS (Apple Silicon) <span class="os-pill" id="mac-os-pill" hidden>Your OS</span></h3>
-              <span class="install-meta" id="mac-install-meta">RIDE_aarch64.dmg · 161.1 MB · v0.3.0</span>
+              <span class="install-meta" id="mac-install-meta">RIDE_aarch64.dmg · 161.1 MB · v0.3.1</span>
             </div>
             <p class="install-desc">
               All-in-one disk image for Apple Silicon Macs (M1 through M4) with Research Engine, Python 3.12 scientific stack, and Typst built right inside the bundle.
@@ -254,7 +254,7 @@
               </li>
             </ol>
             <p class="checksum-note">
-              <span>DMG SHA-256:</span> <code id="mac-sha">418f6925ff60f253d3f2504c570063ca4021201a972eb1be03ce845b8fc73508</code>
+              <span>DMG SHA-256:</span> <code id="mac-sha">d229abf99f3a700fdd8ed26a5a7267b8b7e3841ffb103fd95f08bd07402270c1</code>
             </p>
           </div>
         </div>
@@ -369,7 +369,7 @@
             <div>
               <h3>Windows 10 &amp; 11 · All-in-One Setup &amp; SmartScreen</h3>
               <p>
-                Download and run <code>RIDE_0.3.0_x64-setup.exe</code> (or use the one-line silent install command above). If Windows Defender SmartScreen displays an unrecognized-app prompt, click <strong>More info</strong>, then <strong>Run anyway</strong>.
+                Download and run <code>RIDE_0.3.1_x64-setup.exe</code> (or use the one-line silent install command above). If Windows Defender SmartScreen displays an unrecognized-app prompt, click <strong>More info</strong>, then <strong>Run anyway</strong>.
               </p>
             </div>
             <a
@@ -381,9 +381,9 @@
           <figure class="tutorial-seamless">
             <img
               src="assets/tutorials/win-install-smartscreen.png"
-              alt="Windows RIDE_0.3.0_x64-setup.exe SmartScreen More info and Run anyway steps"
+              alt="Windows RIDE_0.3.1_x64-setup.exe SmartScreen More info and Run anyway steps"
             />
-            <figcaption>Step 1: Run RIDE_0.3.0_x64-setup.exe · Step 2: Click More info · Step 3: Click Run anyway.</figcaption>
+            <figcaption>Step 1: Run RIDE_0.3.1_x64-setup.exe · Step 2: Click More info · Step 3: Click Run anyway.</figcaption>
           </figure>
 
           <div class="tutorial-divider">
@@ -403,7 +403,7 @@
             <div class="fix-grid">
               <div class="fix-item">
                 <strong>1. "Windows protected your PC" (SmartScreen)</strong>
-                <p>Shown for standalone <code>RIDE_0.3.0_x64-setup.exe</code> prior to EV code-signing. Click <strong>More info → Run anyway</strong>.</p>
+                <p>Shown for standalone <code>RIDE_0.3.1_x64-setup.exe</code> prior to EV code-signing. Click <strong>More info → Run anyway</strong>.</p>
               </div>
               <div class="fix-item">
                 <strong>2. Defender pauses engine download</strong>
@@ -411,7 +411,7 @@
               </div>
               <div class="fix-item">
                 <strong>3. Windows <code>python.exe</code> alias stub or missing Bash</strong>
-                <p>RIDE v0.3.0 includes standalone Python 3.12 (with NumPy/Pandas/SciPy/Matplotlib), PortableGit Bash, and Typst directly inside the setup and unpacks them automatically into <code>%USERPROFILE%\.ride\</code>.</p>
+                <p>RIDE v0.3.1 includes standalone Python 3.12 (with NumPy/Pandas/SciPy/Matplotlib), PortableGit Bash, and Typst directly inside the setup and unpacks them automatically into <code>%USERPROFILE%\.ride\</code>.</p>
               </div>
               <div class="fix-item">
                 <strong>4. Blank window on older Windows 10</strong>
@@ -538,7 +538,7 @@
           </div>
           <div class="ledger-row">
             <span class="ledger-key">Current release</span>
-            <span class="ledger-val"><code>v0.3.0</code></span>
+            <span class="ledger-val"><code>v0.3.1</code></span>
           </div>
           <div class="ledger-row">
             <span class="ledger-key">GitHub owner</span>
