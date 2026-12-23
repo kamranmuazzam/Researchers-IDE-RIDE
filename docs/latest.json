@@ -1,15 +1,15 @@
 {
-  "version": "0.3.2",
+  "version": "0.3.3",
   "mandatory": true,
-  "notes": "RIDE v0.3.2 removes scary/technical wording across the app, guarantees project-local chat history restoration inside .ride/chats/, simplifies plans to an Antigravity-style Starter quota experience, fixes VCRUNTIME140.dll missing on clean Windows PCs via static CRT linking + bundled runtime DLLs, and refreshes PDF layout checks and UI polish.",
+  "notes": "RIDE v0.3.3 patches Vite (CVE-2026-53571), hardens auto-updater URL/path validation and Windows file opening, shrinks frontend bundles and adds thin-LTO release builds, unifies Ask/Agent controls, refines Starter quota handling and Python/OCR detection.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.2/RIDE_0.3.2_aarch64.dmg",
-      "sha256": "414cd33173d52686a23859e6361de5f56f00e9885a0de671f5aa98cc3e92eea2"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.3/RIDE_0.3.3_aarch64.dmg",
+      "sha256": "21fb61f479735cf1045dcb78919e01dc6bb14ef61061ff894e899d8bf264cc6f"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.2/RIDE_0.3.2_x64-setup.exe",
-      "sha256": "40f87f1b2347e98454963b399942d1f27da50082de796365b431057e21e3d7af"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.3/RIDE_0.3.3_x64-setup.exe",
+      "sha256": "0a55b893dfa7a0b303e0fc292b6c02c175b66305bde69fb0dd278b3a129eda91"
     }
   }
 }
