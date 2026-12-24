@@ -1,15 +1,15 @@
 {
-  "version": "0.3.2",
+  "version": "0.3.3",
   "mandatory": true,
-  "notes": "RIDE v0.3.2 removes scary/technical wording across the app, guarantees project-local chat history restoration inside .ride/chats/, simplifies plans to an Antigravity-style Starter quota experience, fixes VCRUNTIME140.dll missing on clean Windows PCs via static CRT linking + bundled runtime DLLs, and refreshes PDF layout checks and UI polish.",
+  "notes": "RIDE v0.3.3 introduces the click-to-edit Document Viewer with live exact-layout editing and Word (.docx) export/preview, an Agent-grounded comment triage & surgical apply workflow (Needs Clarification, Ready to Apply, and Resolved highlighting across both Visual Edit and PDF View), direct verbatim Agent prompt execution, plus security, quota, and bundle optimizations.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.2/RIDE_0.3.2_aarch64.dmg",
-      "sha256": "414cd33173d52686a23859e6361de5f56f00e9885a0de671f5aa98cc3e92eea2"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.3/RIDE_0.3.3_aarch64.dmg",
+      "sha256": "9f7880abe43f028d0eb390818593a9c10ffb87e72f9da18a1d21102f64bca6c9"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.2/RIDE_0.3.2_x64-setup.exe",
-      "sha256": "40f87f1b2347e98454963b399942d1f27da50082de796365b431057e21e3d7af"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.3/RIDE_0.3.3_x64-setup.exe",
+      "sha256": "2531e92c2b6ddcaaa1a14991bc51b41a649edba6f8f644b98127a1f5eaf3dc44"
     }
   }
 }
