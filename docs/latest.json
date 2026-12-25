@@ -1,15 +1,15 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "mandatory": true,
-  "notes": "RIDE v0.3.3 introduces the click-to-edit Document Viewer with live exact-layout editing and Word (.docx) export/preview, an Agent-grounded comment triage & surgical apply workflow (Needs Clarification, Ready to Apply, and Resolved highlighting across both Visual Edit and PDF View), direct verbatim Agent prompt execution, plus security, quota, and bundle optimizations.",
+  "notes": "RIDE v0.3.4 adds the merged Explore & RAG Studio (scoped multi-PDF chat, Gap & Direction Discovery, and thesis Inquiry Stress-Testing), real-time evidence Consensus synthesis with Scimago Q1-Q4, grey literature, and AI search filters, the Data Collection Instrument Builder (PDF & Google Forms script), expanded daily Smart Helper quotas (20/80/250/600), and smaller, faster builds.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.3/RIDE_0.3.3_aarch64.dmg",
-      "sha256": "9f7880abe43f028d0eb390818593a9c10ffb87e72f9da18a1d21102f64bca6c9"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.4/RIDE_0.3.4_aarch64.dmg",
+      "sha256": "e3f032ee6eedcdedc13a91a8e254cb5b58602cb908e83e1892a681ce579cc2a1"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.3/RIDE_0.3.3_x64-setup.exe",
-      "sha256": "2531e92c2b6ddcaaa1a14991bc51b41a649edba6f8f644b98127a1f5eaf3dc44"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.4/RIDE_0.3.4_x64-setup.exe",
+      "sha256": "7ac08a3fbe9685c9594dcbef99a536acb5cea48e327e4c9dc07337f9737d458d"
     }
   }
 }
