@@ -1,0 +1,78 @@
+name: Assemble Release Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.3.5)"
+        required: true
+      dmg_sha256:
+        description: "Expected SHA-256 of assembled macOS DMG"
+        required: true
+      exe_sha256:
+        description: "Expected SHA-256 of assembled Windows setup EXE"
+        required: true
+      dmg_filename:
+        description: "Versioned DMG filename"
+        required: true
+      exe_filename:
+        description: "Versioned EXE filename"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download chunk assets and assemble installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          DMG_SHA: ${{ inputs.dmg_sha256 }}
+          EXE_SHA: ${{ inputs.exe_sha256 }}
+          DMG_NAME: ${{ inputs.dmg_filename }}
+          EXE_NAME: ${{ inputs.exe_filename }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/work/chunks /tmp/work/out
+          REL_ID="$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=15" | jq -r ".[] | select(.tag_name == \"${TAG}\") | .id")"
+          echo "Assembling release ${TAG} (id=${REL_ID})..."
+
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/releases/${REL_ID}/assets" \
+            | jq -c '.[] | select(.state == "uploaded" and ((.name | startswith("dmg.part.")) or (.name | startswith("exe.part.")))) | {id, name}' \
+            > /tmp/work/assets.jsonl
+
+          while IFS= read -r row; do
+            aid="$(echo "$row" | jq -r '.id')"
+            aname="$(echo "$row" | jq -r '.name')"
+            curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/octet-stream" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/assets/${aid}" \
+              -o "/tmp/work/chunks/${aname}"
+          done < /tmp/work/assets.jsonl
+
+          ls -1 /tmp/work/chunks/dmg.part.* | LC_ALL=C sort | xargs cat > "/tmp/work/out/${DMG_NAME}"
+          ls -1 /tmp/work/chunks/exe.part.* | LC_ALL=C sort | xargs cat > "/tmp/work/out/${EXE_NAME}"
+
+          echo "${DMG_SHA}  /tmp/work/out/${DMG_NAME}" | sha256sum -c -
+          echo "${EXE_SHA}  /tmp/work/out/${EXE_NAME}" | sha256sum -c -
+
+          cp "/tmp/work/out/${DMG_NAME}" "/tmp/work/out/RIDE_aarch64.dmg"
+          cp "/tmp/work/out/${EXE_NAME}" "/tmp/work/out/RIDE_x64-setup.exe"
+
+          gh release upload "${TAG}" \
+            "/tmp/work/out/${DMG_NAME}#${DMG_NAME}" \
+            "/tmp/work/out/RIDE_aarch64.dmg#RIDE_aarch64.dmg" \
+            "/tmp/work/out/${EXE_NAME}#${EXE_NAME}" \
+            "/tmp/work/out/RIDE_x64-setup.exe#RIDE_x64-setup.exe" \
+            --repo "${GITHUB_REPOSITORY}" --clobber
+
+          # Delete temporary chunk assets cleanly
+          while IFS= read -r row; do
+            aid="$(echo "$row" | jq -r '.id')"
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${aid}" >/dev/null || true
+          done < /tmp/work/assets.jsonl
+
+          gh release edit "${TAG}" --repo "${GITHUB_REPOSITORY}" --draft=false --latest
+          gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" --json tagName,isDraft,assets
