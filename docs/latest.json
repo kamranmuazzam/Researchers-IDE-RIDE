@@ -1,15 +1,15 @@
 {
-  "version": "0.3.4",
+  "version": "0.3.5",
   "mandatory": true,
-  "notes": "RIDE v0.3.4 adds the merged Explore & RAG Studio (scoped multi-PDF chat, Gap & Direction Discovery, and thesis Inquiry Stress-Testing), real-time evidence Consensus synthesis with Scimago Q1-Q4, grey literature, and AI search filters, the Data Collection Instrument Builder (PDF & Google Forms script), expanded daily Smart Helper quotas (20/80/250/600), and smaller, faster builds.",
+  "notes": "RIDE v0.3.5 adds bulk multi-comment Review & Implement actions, strict chronological reply sequencing, Reply & Review, and Agent Replies filtering; streamlines pre-Literature-Review search/download fallbacks, PubMed abstracts & Vancouver author citekeys, Explore/RAG composer layout, and simplifies the Windows installer command.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.4/RIDE_0.3.4_aarch64.dmg",
-      "sha256": "e3f032ee6eedcdedc13a91a8e254cb5b58602cb908e83e1892a681ce579cc2a1"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.5/RIDE_0.3.5_aarch64.dmg",
+      "sha256": "561594f26ce392c05a31efe006cd1b6e1bf94fc4ae33c6d805a49634d394919e"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.4/RIDE_0.3.4_x64-setup.exe",
-      "sha256": "7ac08a3fbe9685c9594dcbef99a536acb5cea48e327e4c9dc07337f9737d458d"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.5/RIDE_0.3.5_x64-setup.exe",
+      "sha256": "d43bbd17d932e8faca28d47f6ac218f0fe62c5a371d85b88b57bb7bf79c0e2e9"
     }
   }
 }
