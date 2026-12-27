@@ -185,10 +185,10 @@
                 <button
                   type="button"
                   class="cmd-copy"
-                  data-copy="sh -c &#x27;[ &quot;$(uname -s)&quot; = Darwin ] &amp;&amp; { curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash; exit 0; } || exit 1&#x27; 2&gt;&amp;1 || powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex&quot;"
+                  data-copy="sh -c &quot;case $(uname -s) in Darwin) curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash; exit 0;; esac; exit 1&quot; _ &#x27;&quot;x&quot; 2&gt;nul &#x27; || powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex&quot;"
                 >Copy</button>
               </div>
-              <pre class="cmd-pre"><code>sh -c '[ "$(uname -s)" = Darwin ] &amp;&amp; { curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash; exit 0; } || exit 1' 2&gt;&amp;1 || powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"</code></pre>
+              <pre class="cmd-pre"><code>sh -c "case $(uname -s) in Darwin) curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash; exit 0;; esac; exit 1" _ '"x" 2&gt;nul ' || powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"</code></pre>
             </div>
           </div>
           <p style="margin: 12px 0 0; font-size: 12px; color: var(--ink-muted);">
