@@ -6,18 +6,21 @@ set -euo pipefail
 # Usage:
 #   curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash
 #   curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash -s -- --repair
+#   curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash -s -- --menu
 
 MANIFEST_URL="https://kamranmuazzam.github.io/Researchers-IDE-RIDE/latest.json"
 FALLBACK_DMG_URL="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_aarch64.dmg"
 BUNDLE_ID="com.ride.researchers-ide"
 
-ACTION="menu"
+ACTION="auto"
 ASSUME_YES=0
 NO_LAUNCH=0
 PURGE_DATA=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --auto)       ACTION="auto"; shift ;;
+    --menu)       ACTION="menu"; shift ;;
     --install)    ACTION="install"; shift ;;
     --update)     ACTION="update"; shift ;;
     --repair)     ACTION="repair"; shift ;;
@@ -27,7 +30,7 @@ while [[ $# -gt 0 ]]; do
     --no-launch)  NO_LAUNCH=1; shift ;;
     --purge-data) PURGE_DATA=1; shift ;;
     -h|--help)
-      echo "Usage: install.sh [--install|--update|--repair|--uninstall|--status] [-y|--yes] [--no-launch] [--purge-data]"
+      echo "Usage: install.sh [--auto|--install|--update|--repair|--uninstall|--status|--menu] [-y|--yes] [--no-launch] [--purge-data]"
       exit 0
       ;;
     *)
@@ -245,9 +248,31 @@ download_with_progress() {
   show_bar 100 "Downloaded $label (${final_mb} MB)" 1
 }
 
-install_latest_ride() {
+compare_semver() {
+  local a="${1#v}" b="${2#v}"
+  a="${a#V}"; b="${b#V}"
+  a="${a%%[-+]*}"; b="${b%%[-+]*}"
+  local a1 a2 a3 b1 b2 b3
+  IFS=. read -r a1 a2 a3 <<< "$a"
+  IFS=. read -r b1 b2 b3 <<< "$b"
+  a1="${a1:-0}"; a2="${a2:-0}"; a3="${a3:-0}"
+  b1="${b1:-0}"; b2="${b2:-0}"; b3="${b3:-0}"
+  [[ "$a1" =~ ^[0-9]+$ ]] && [[ "$b1" =~ ^[0-9]+$ ]] || { echo "-2"; return; }
+  for pair in "$a1:$b1" "$a2:$b2" "$a3:$b3"; do
+    local x="${pair%%:*}" y="${pair##*:}"
+    if (( x < y )); then echo "-1"; return; fi
+    if (( x > y )); then echo "1"; return; fi
+  done
+  echo "0"
+}
+
+auto_install_or_update() {
   local launch_after="$1"
-  show_bar 10 "Checking latest release..." 0
+  echo ""
+  printf '  %sRIDE (Researchers IDE) — macOS Setup%s\n' "$C_BOLD" "$C_RESET"
+  printf '  %s------------------------------------%s\n' "$C_DIM" "$C_RESET"
+  show_bar 15 "Checking installed version & latest release..." 0
+
   local mf_ver="" mf_url="" mf_sha=""
   local lines=()
   while IFS= read -r line; do
@@ -257,8 +282,53 @@ install_latest_ride() {
   mf_url="${lines[1]:-$FALLBACK_DMG_URL}"
   mf_sha="${lines[2]:-}"
 
+  local installed_app="" installed_ver=""
+  while IFS= read -r app; do
+    [[ -n "$app" ]] || continue
+    installed_app="$app"
+    installed_ver="$(app_version "$app")"
+    break
+  done < <(find_installed_apps)
+
+  if [[ -n "$installed_app" ]] && [[ -n "$mf_ver" ]] && [[ -n "$installed_ver" ]] && [[ "$installed_ver" != "unknown" ]]; then
+    local cmp
+    cmp="$(compare_semver "$installed_ver" "$mf_ver")"
+    if [[ "$cmp" -ge 0 ]]; then
+      show_bar 100 "RIDE v${installed_ver} is already installed and up to date." 1
+      info "Location : $installed_app"
+      if pgrep -x "ride" >/dev/null 2>&1 || pgrep -x "RIDE" >/dev/null 2>&1; then
+        info "RIDE is already running."
+      elif [[ "$launch_after" -eq 1 ]]; then
+        info "Launching RIDE..."
+        open "$installed_app"
+      fi
+      printf '  %s(Optional: pass -- --repair or -- --menu for repair/uninstall/menu.)%s\n\n' "$C_DIM" "$C_RESET"
+      return 0
+    fi
+    show_bar 100 "Updating RIDE (${installed_ver} -> ${mf_ver})..." 1
+  else
+    show_bar 100 "Installing RIDE ${mf_ver:-latest}..." 1
+  fi
+
+  install_latest_ride "$launch_after" "$mf_ver" "$mf_url" "$mf_sha"
+}
+
+install_latest_ride() {
+  local launch_after="$1"
+  local mf_ver="${2:-}" mf_url="${3:-}" mf_sha="${4:-}"
+  if [[ -z "$mf_url" ]]; then
+    show_bar 10 "Checking latest release..." 0
+    local lines=()
+    while IFS= read -r line; do
+      lines+=("$line")
+    done < <(fetch_manifest_fields)
+    mf_ver="${lines[0]:-}"
+    mf_url="${lines[1]:-$FALLBACK_DMG_URL}"
+    mf_sha="${lines[2]:-}"
+    show_bar 100 "Target release: RIDE ${mf_ver:-latest}" 1
+  fi
+
   local label="RIDE ${mf_ver:-latest}"
-  show_bar 100 "Target release: $label" 1
 
   local tmp_dir
   tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/ride-install.XXXXXX")"
@@ -301,8 +371,13 @@ install_latest_ride() {
 
   local dest_dir="/Applications"
   if [[ ! -w "$dest_dir" ]] && ! sudo -n true 2>/dev/null; then
-    printf '\n'
-    if ! confirm_choice "Install into /Applications (requires sudo)?" 1; then
+    if [[ "$ACTION" == "menu" ]]; then
+      printf '\n'
+      if ! confirm_choice "Install into /Applications (requires sudo)?" 1; then
+        dest_dir="$HOME/Applications"
+        mkdir -p "$dest_dir"
+      fi
+    else
       dest_dir="$HOME/Applications"
       mkdir -p "$dest_dir"
     fi
@@ -361,15 +436,19 @@ show_status() {
 
 run_action() {
   local chosen="$1"
+  local interactive="${2:-0}"
   local launch=1
   [[ "$NO_LAUNCH" -eq 1 ]] && launch=0
   case "$chosen" in
+    auto)
+      auto_install_or_update "$launch"
+      ;;
     install|update)
       install_latest_ride "$launch"
       ;;
     repair)
       local wipe="$PURGE_DATA"
-      if [[ "$wipe" -eq 0 ]] && [[ "$ASSUME_YES" -eq 0 ]]; then
+      if [[ "$interactive" -eq 1 ]] && [[ "$wipe" -eq 0 ]] && [[ "$ASSUME_YES" -eq 0 ]]; then
         confirm_choice "Also reset local ~/.ride cache and saved session?" 0 && wipe=1 || wipe=0
       fi
       uninstall_all_ride "$wipe"
@@ -377,7 +456,7 @@ run_action() {
       ;;
     uninstall)
       local wipe="$PURGE_DATA"
-      if [[ "$wipe" -eq 0 ]] && [[ "$ASSUME_YES" -eq 0 ]]; then
+      if [[ "$interactive" -eq 1 ]] && [[ "$wipe" -eq 0 ]] && [[ "$ASSUME_YES" -eq 0 ]]; then
         confirm_choice "Also remove local ~/.ride cache and saved session?" 0 && wipe=1 || wipe=0
       fi
       uninstall_all_ride "$wipe"
@@ -389,7 +468,7 @@ run_action() {
 }
 
 if [[ "$ACTION" != "menu" ]]; then
-  run_action "$ACTION"
+  run_action "$ACTION" 0
   exit 0
 fi
 
@@ -408,9 +487,9 @@ while true; do
   pick="$(prompt_tty "  Enter choice (1-5): ")"
   pick="$(printf '%s' "$pick" | xargs)"
   case "$pick" in
-    1) run_action "install"; break ;;
-    2) run_action "repair"; break ;;
-    3) run_action "uninstall"; break ;;
+    1) run_action "install" 1; break ;;
+    2) run_action "repair" 1; break ;;
+    3) run_action "uninstall" 1; break ;;
     4) show_status ;;
     5) exit 0 ;;
     *) warn "Please enter 1, 2, 3, 4, or 5." ;;

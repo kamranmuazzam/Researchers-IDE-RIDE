@@ -3,21 +3,22 @@
   RIDE (Researchers IDE) Interactive Installer, Updater, Repair & Uninstaller for Windows.
 
 .USAGE
-  # Command Prompt (cmd) or PowerShell (non-administrator works too):
+  # Automatic zero-click install / update (Command Prompt or PowerShell, non-admin works):
   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"
 
   # PowerShell shorthand:
   irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
 
-  # Non-interactive via environment variable:
+  # Optional actions (repair / uninstall / interactive menu / status):
   $env:RIDE_ACTION = 'repair'; irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
+  $env:RIDE_ACTION = 'menu'; irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
 
   # Local file execution:
-  .\scripts\install.ps1 -Action install|update|repair|uninstall|status [-Yes] [-NoLaunch] [-PurgeData]
+  .\scripts\install.ps1 -Action auto|install|update|repair|uninstall|status|menu [-Yes] [-NoLaunch] [-PurgeData]
 #>
 param(
-  [ValidateSet('menu', 'install', 'update', 'repair', 'uninstall', 'status')]
-  [string]$Action = $(if ($env:RIDE_ACTION) { $env:RIDE_ACTION } else { 'menu' }),
+  [ValidateSet('auto', 'menu', 'install', 'update', 'repair', 'uninstall', 'status')]
+  [string]$Action = $(if ($env:RIDE_ACTION) { $env:RIDE_ACTION } else { 'auto' }),
   [switch]$Yes,
   [switch]$NoLaunch,
   [switch]$PurgeData
@@ -304,9 +305,77 @@ function Download-FileWithProgress([string]$Url, [string]$OutFile, [string]$Titl
   }
 }
 
-function Install-LatestRide([bool]$LaunchAfter) {
-  Show-InlineBar 5 'Checking latest release...' $false
+function Parse-SemVer([string]$Raw) {
+  if ([string]::IsNullOrWhiteSpace($Raw)) { return $null }
+  $c = $Raw.Trim().TrimStart('v', 'V').Split('-', '+')[0]
+  $parts = $c.Split('.')
+  if ($parts.Count -lt 1) { return $null }
+  [int]$maj = 0; [int]$min = 0; [int]$pat = 0
+  if (-not [int]::TryParse($parts[0], [ref]$maj)) { return $null }
+  if ($parts.Count -ge 2) { [void][int]::TryParse($parts[1], [ref]$min) }
+  if ($parts.Count -ge 3) { [void][int]::TryParse($parts[2], [ref]$pat) }
+  return @($maj, $min, $pat)
+}
+
+function Compare-SemVer([string]$A, [string]$B) {
+  $va = Parse-SemVer $A
+  $vb = Parse-SemVer $B
+  if ($null -eq $va -or $null -eq $vb) { return -2 }
+  for ($i = 0; $i -lt 3; $i++) {
+    if ($va[$i] -lt $vb[$i]) { return -1 }
+    if ($va[$i] -gt $vb[$i]) { return 1 }
+  }
+  return 0
+}
+
+function Invoke-AutoRide([bool]$LaunchAfter) {
+  Write-Host ''
+  Write-Host '  RIDE (Researchers IDE) - Windows Setup' -ForegroundColor White
+  Write-Host '  --------------------------------------' -ForegroundColor DarkGray
+  Show-InlineBar 15 'Checking installed version & latest release...' $false
   $manifest = Get-RideManifest
+  $latestVer = if ($manifest -and $manifest.version) { Clean-PathString ([string]$manifest.version) } else { '' }
+  $paths = @(Get-InstalledRidePaths)
+  $installedVer = ''
+  if ($paths.Count -gt 0) {
+    try {
+      $installedVer = ([string](Get-Item -LiteralPath $paths[0]).VersionInfo.ProductVersion).Trim()
+    } catch {}
+  }
+
+  if ($paths.Count -gt 0 -and $latestVer -and $installedVer) {
+    $cmp = Compare-SemVer $installedVer $latestVer
+    if ($cmp -ge 0) {
+      Show-InlineBar 100 "RIDE v$latestVer is already installed and up to date." $true
+      Write-Info "Location : $($paths[0])"
+      $running = @(Get-Process -Name 'ride' -ErrorAction SilentlyContinue)
+      if ($running.Count -gt 0) {
+        Write-Info "RIDE is already running (PID $($running[0].Id))."
+      } elseif ($LaunchAfter) {
+        Write-Info 'Launching RIDE...'
+        Start-Process -FilePath $paths[0]
+      }
+      Write-Host '  (Optional: set $env:RIDE_ACTION="repair" or "menu" before running for repair/uninstall.)' -ForegroundColor DarkGray
+      Write-Host ''
+      return
+    }
+    Show-InlineBar 100 "Updating RIDE ($installedVer -> $latestVer)..." $true
+  } elseif ($paths.Count -gt 0 -and -not $latestVer) {
+    Show-InlineBar 100 "RIDE $installedVer installed (offline; installing/refreshing latest release...)" $true
+  } else {
+    $lbl = if ($latestVer) { "v$latestVer" } else { 'latest' }
+    Show-InlineBar 100 "Installing RIDE $lbl..." $true
+  }
+
+  Stop-RideProcesses
+  Install-LatestRide -LaunchAfter $LaunchAfter -PrefetchedManifest $manifest
+}
+
+function Install-LatestRide([bool]$LaunchAfter, $PrefetchedManifest = $null) {
+  $manifest = if ($null -ne $PrefetchedManifest) { $PrefetchedManifest } else { Get-RideManifest }
+  if ($null -eq $PrefetchedManifest) {
+    Show-InlineBar 5 'Checking latest release...' $false
+  }
   $url = $FallbackExeUrl
   $expectedSha = $null
   $targetVer = 'latest'
@@ -318,7 +387,9 @@ function Install-LatestRide([bool]$LaunchAfter) {
       if ($manifest.platforms.windowsX8664.sha256) { $expectedSha = $manifest.platforms.windowsX8664.sha256 }
     }
   }
-  Show-InlineBar 100 "Target version: RIDE v$targetVer" $true
+  if ($null -eq $PrefetchedManifest) {
+    Show-InlineBar 100 "Target version: RIDE v$targetVer" $true
+  }
 
   $installer = Join-Path $env:TEMP 'RIDE_x64-setup.exe'
   Download-FileWithProgress -Url $url -OutFile $installer -TitleLabel "RIDE v$targetVer"
@@ -437,8 +508,11 @@ function Confirm-Choice([string]$Prompt, [bool]$DefaultYes = $false) {
   return $ans.Trim().ToLowerInvariant().StartsWith('y')
 }
 
-function Invoke-RideAction([string]$Chosen) {
+function Invoke-RideAction([string]$Chosen, [bool]$Interactive = $false) {
   switch ($Chosen) {
+    'auto' {
+      Invoke-AutoRide -LaunchAfter (-not $NoLaunch)
+    }
     'install' {
       Stop-RideProcesses
       Install-LatestRide -LaunchAfter (-not $NoLaunch)
@@ -449,7 +523,7 @@ function Invoke-RideAction([string]$Chosen) {
     }
     'repair' {
       $wipeData = $PurgeData.IsPresent
-      if (-not $Yes -and -not $PurgeData) {
+      if ($Interactive -and -not $Yes -and -not $PurgeData) {
         $wipeData = Confirm-Choice 'Also reset local ~/.ride cache and saved session?' $false
       }
       Uninstall-AllRide -RemoveUserData $wipeData
@@ -457,7 +531,7 @@ function Invoke-RideAction([string]$Chosen) {
     }
     'uninstall' {
       $wipeData = $PurgeData.IsPresent
-      if (-not $Yes -and -not $PurgeData) {
+      if ($Interactive -and -not $Yes -and -not $PurgeData) {
         $wipeData = Confirm-Choice 'Also remove local ~/.ride cache and saved session?' $false
       }
       Uninstall-AllRide -RemoveUserData $wipeData
@@ -469,7 +543,7 @@ function Invoke-RideAction([string]$Chosen) {
 }
 
 if ($Action -ne 'menu') {
-  Invoke-RideAction $Action
+  Invoke-RideAction $Action $false
   return
 }
 
@@ -487,9 +561,9 @@ while ($true) {
   Write-Host '    [5] Exit'
   $pick = (Read-Host '  Enter choice (1-5)').Trim()
   switch ($pick) {
-    '1' { Invoke-RideAction 'install'; break }
-    '2' { Invoke-RideAction 'repair'; break }
-    '3' { Invoke-RideAction 'uninstall'; break }
+    '1' { Invoke-RideAction 'install' $true; break }
+    '2' { Invoke-RideAction 'repair' $true; break }
+    '3' { Invoke-RideAction 'uninstall' $true; break }
     '4' { Show-RideStatus; continue }
     '5' { return }
     default { Write-Warn 'Please enter 1, 2, 3, 4, or 5.' }
