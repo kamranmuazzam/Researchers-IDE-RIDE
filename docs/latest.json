@@ -1,15 +1,15 @@
 {
-  "version": "0.3.5",
+  "version": "0.3.6",
   "mandatory": true,
-  "notes": "RIDE v0.3.5 adds bulk multi-comment Review & Implement actions, strict chronological reply sequencing, Reply & Review, and Agent Replies filtering; streamlines pre-Literature-Review search/download fallbacks, PubMed abstracts & Vancouver author citekeys, Explore/RAG composer layout, and simplifies the Windows installer command.",
+  "notes": "RIDE v0.3.6 redesigns the Admin Panel from the ground up with Cloud Functions user provisioning, annual Pro/Ultra billing defaults, and Code.gs removal; upgrades Typst-to-Word conversion (HTML + Pandoc/OOXML) and in-app DocxViewer equation/table/comment fidelity; unlocks commenting across .typ, .docx, and all .pdf files; adds independent Agent queueing with rich loading details, non-Safari macOS OAuth routing, and interactive Windows/macOS CLI installers.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.5/RIDE_0.3.5_aarch64.dmg",
-      "sha256": "561594f26ce392c05a31efe006cd1b6e1bf94fc4ae33c6d805a49634d394919e"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.6/RIDE_0.3.6_aarch64.dmg",
+      "sha256": "9a99daebbdb0da13cafa681111fa537d1ba4090359654a71c8a9c4b7cde1bc0b"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.5/RIDE_0.3.5_x64-setup.exe",
-      "sha256": "d43bbd17d932e8faca28d47f6ac218f0fe62c5a371d85b88b57bb7bf79c0e2e9"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.6/RIDE_0.3.6_x64-setup.exe",
+      "sha256": "22d2359de6b9b394bb59e71a643d0b289bc53bff6677e59124d5e328ee2fb9e0"
     }
   }
 }

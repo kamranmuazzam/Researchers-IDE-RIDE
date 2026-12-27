@@ -1,0 +1,324 @@
+<#
+.SYNOPSIS
+  RIDE (Researchers IDE) Interactive Installer, Updater, Repair & Uninstaller for Windows.
+
+.USAGE
+  # PowerShell (interactive menu: install / update / repair / uninstall):
+  irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
+
+  # Non-interactive via environment variable:
+  $env:RIDE_ACTION = 'repair'; irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
+
+  # Local file execution:
+  .\scripts\install.ps1 -Action install|update|repair|uninstall|status [-Yes] [-NoLaunch] [-PurgeData]
+#>
+param(
+  [ValidateSet('menu', 'install', 'update', 'repair', 'uninstall', 'status')]
+  [string]$Action = $(if ($env:RIDE_ACTION) { $env:RIDE_ACTION } else { 'menu' }),
+  [switch]$Yes,
+  [switch]$NoLaunch,
+  [switch]$PurgeData
+)
+
+$ErrorActionPreference = 'Stop'
+try {
+  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+} catch {}
+$ManifestUrl = 'https://kamranmuazzam.github.io/Researchers-IDE-RIDE/latest.json'
+$FallbackExeUrl = 'https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe'
+
+function Test-IsAdmin {
+  $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+  $principal = New-Object Security.Principal.WindowsPrincipal($id)
+  return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+function Write-Info([string]$Msg) { Write-Host "  [*] $Msg" -ForegroundColor Cyan }
+function Write-Ok([string]$Msg)   { Write-Host "  [+] $Msg" -ForegroundColor Green }
+function Write-Warn([string]$Msg) { Write-Host "  [!] $Msg" -ForegroundColor Yellow }
+function Write-Err([string]$Msg)  { Write-Host "  [x] $Msg" -ForegroundColor Red }
+
+function Get-RideManifest {
+  try {
+    return Invoke-RestMethod -Uri $ManifestUrl -TimeoutSec 15 -UseBasicParsing
+  } catch {
+    return $null
+  }
+}
+
+function Get-InstalledRidePaths {
+  $candidates = New-Object System.Collections.Generic.List[string]
+  foreach ($base in @($env:LOCALAPPDATA, "$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+    if ($base) {
+      $exe = Join-Path $base 'RIDE\ride.exe'
+      if (Test-Path -LiteralPath $exe) { $candidates.Add($exe) }
+    }
+  }
+  $roots = @(
+    'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+  )
+  Get-ItemProperty $roots -ErrorAction SilentlyContinue |
+    Where-Object { $_.DisplayName -match '^(RIDE|Researchers IDE)' -or $_.PSChildName -eq 'com.ride.researchers-ide' } |
+    ForEach-Object {
+      $loc = $_.InstallLocation
+      if ($loc) {
+        $exe = Join-Path $loc 'ride.exe'
+        if (Test-Path -LiteralPath $exe) { $candidates.Add($exe) }
+      }
+    }
+  return $candidates | Select-Object -Unique
+}
+
+function Get-RideUninstallers {
+  $list = New-Object System.Collections.Generic.List[string]
+  $roots = @(
+    'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+    'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+  )
+  Get-ItemProperty $roots -ErrorAction SilentlyContinue |
+    Where-Object { $_.DisplayName -match '^(RIDE|Researchers IDE)' -or $_.PSChildName -eq 'com.ride.researchers-ide' } |
+    ForEach-Object {
+      $raw = @($_.QuietUninstallString, $_.UninstallString) | Where-Object { $_ } | Select-Object -First 1
+      if ($raw) {
+        $exe = ($raw -replace '^"([^"]+)".*$', '$1' -replace '\s+/.*$', '').Trim()
+        if ($exe -and (Test-Path -LiteralPath $exe)) { $list.Add($exe) }
+      }
+    }
+  foreach ($base in @($env:LOCALAPPDATA, "$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
+    if ($base) {
+      $u = Join-Path $base 'RIDE\uninstall.exe'
+      if (Test-Path -LiteralPath $u) { $list.Add($u) }
+    }
+  }
+  return $list | Select-Object -Unique
+}
+
+function Stop-RideProcesses {
+  Write-Info 'Closing all running RIDE instances...'
+  & taskkill.exe /F /IM ride.exe /T *> $null
+  Get-Process -ErrorAction SilentlyContinue |
+    Where-Object { $_.ProcessName -match '^(ride|RIDE.*setup)$' } |
+    Stop-Process -Force -ErrorAction SilentlyContinue
+  Start-Sleep -Seconds 2
+}
+
+function Uninstall-AllRide([bool]$RemoveUserData) {
+  Stop-RideProcesses
+  $isAdmin = Test-IsAdmin
+  $uninstallers = @(Get-RideUninstallers)
+  $removedAny = $false
+
+  foreach ($u in $uninstallers) {
+    $dir = Split-Path -Parent $u
+    if (($dir -like "$env:ProgramFiles*" -or $dir -like "${env:ProgramFiles(x86)}*") -and -not $isAdmin) {
+      Write-Warn "Found machine-wide install at '$dir' - Windows may prompt for Administrator permission."
+    }
+    Write-Info "Uninstalling $dir..."
+    try {
+      Start-Process -FilePath $u -ArgumentList "/S _?=$dir" -Wait -ErrorAction Stop
+      $removedAny = $true
+    } catch {
+      Write-Warn "Uninstaller returned an error for ${u}: $($_.Exception.Message)"
+    }
+    if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-Path -LiteralPath $dir)) {
+      Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
+    }
+  }
+
+  # Clean any stray manual/portable RIDE executables if uninstall.exe was absent
+  foreach ($exe in @(Get-InstalledRidePaths)) {
+    $dir = Split-Path -Parent $exe
+    if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-Path -LiteralPath $dir)) {
+      Write-Info "Removing leftover RIDE folder: $dir"
+      Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
+      $removedAny = $true
+    }
+  }
+
+  # Remove Microsoft Store / MSIX packages if present
+  $appx = @(Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '*RIDE*' -or $_.Name -like '*ResearchersIDE*' })
+  foreach ($pkg in $appx) {
+    Write-Info "Removing Store/MSIX package $($pkg.Name)..."
+    Remove-AppxPackage -Package $pkg.PackageFullName -ErrorAction SilentlyContinue
+    $removedAny = $true
+  }
+
+  if ($RemoveUserData) {
+    $rideHome = Join-Path $env:USERPROFILE '.ride'
+    if (Test-Path -LiteralPath $rideHome) {
+      Write-Info "Removing local RIDE data at $rideHome..."
+      Remove-Item -LiteralPath $rideHome -Recurse -Force -ErrorAction SilentlyContinue
+    }
+  }
+
+  if ($removedAny) {
+    Write-Ok 'Existing RIDE installation(s) removed.'
+  } else {
+    Write-Info 'No existing RIDE installation found.'
+  }
+}
+
+function Install-LatestRide([bool]$LaunchAfter) {
+  $manifest = Get-RideManifest
+  $url = $FallbackExeUrl
+  $expectedSha = $null
+  $targetVer = 'latest'
+
+  if ($manifest) {
+    if ($manifest.version) { $targetVer = $manifest.version }
+    if ($manifest.platforms -and $manifest.platforms.windowsX8664) {
+      if ($manifest.platforms.windowsX8664.url) { $url = $manifest.platforms.windowsX8664.url }
+      if ($manifest.platforms.windowsX8664.sha256) { $expectedSha = $manifest.platforms.windowsX8664.sha256 }
+    }
+  }
+
+  $installer = Join-Path $env:TEMP 'RIDE_x64-setup.exe'
+  Write-Info "Downloading RIDE ($targetVer)..."
+  try {
+    & curl.exe -fL --progress-bar $url -o $installer
+    if ($LASTEXITCODE -ne 0) { throw "curl exited with $LASTEXITCODE" }
+  } catch {
+    Write-Info 'Retrying download with Invoke-WebRequest...'
+    Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
+  }
+
+  if (-not (Test-Path -LiteralPath $installer) -or (Get-Item -LiteralPath $installer).Length -lt 100000) {
+    throw 'Downloaded installer appears incomplete or invalid.'
+  }
+
+  if ($expectedSha) {
+    $actualSha = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actualSha -ne $expectedSha.ToLowerInvariant()) {
+      Remove-Item -LiteralPath $installer -Force -ErrorAction SilentlyContinue
+      throw "SHA-256 verification failed (expected $expectedSha, got $actualSha)."
+    }
+    Write-Ok "Verified installer SHA-256 ($($actualSha.Substring(0, 12))...)."
+  }
+
+  Stop-RideProcesses
+  Write-Info "Running silent installer ($installer /S)..."
+  $proc = Start-Process -FilePath $installer -ArgumentList '/S' -Wait -PassThru
+  if ($proc.ExitCode -ne 0) {
+    throw "Installer exited with code $($proc.ExitCode)."
+  }
+  Remove-Item -LiteralPath $installer -Force -ErrorAction SilentlyContinue
+
+  Start-Sleep -Seconds 3
+  $installed = @(Get-InstalledRidePaths)
+  if ($installed.Count -gt 0) {
+    $ver = (Get-Item -LiteralPath $installed[0]).VersionInfo.ProductVersion
+    Write-Ok "RIDE $ver installed at $($installed[0])."
+    if ($LaunchAfter) {
+      Write-Info 'Launching RIDE...'
+      Start-Process -FilePath $installed[0]
+    }
+  } else {
+    Write-Warn 'Installation finished, but ride.exe was not found in standard paths.'
+  }
+}
+
+function Show-RideStatus {
+  Write-Host ''
+  Write-Host '=== RIDE Status & Diagnostics ===' -ForegroundColor White
+  $adminLabel = if (Test-IsAdmin) { 'Yes (Administrator)' } else { 'No (Standard user)' }
+  Write-Host "  Admin shell  : $adminLabel"
+  $running = @(Get-Process -Name 'ride' -ErrorAction SilentlyContinue)
+  $pidLabel = if ($running.Count -gt 0) { ($running.Id -join ', ') } else { 'None' }
+  Write-Host "  Running PIDs : $pidLabel"
+
+  $paths = @(Get-InstalledRidePaths)
+  if ($paths.Count -eq 0) {
+    Write-Host '  Installed    : Not found'
+  } else {
+    foreach ($p in $paths) {
+      $v = (Get-Item -LiteralPath $p).VersionInfo.ProductVersion
+      Write-Host "  Installed    : $v ($p)"
+    }
+  }
+
+  $appx = @(Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '*RIDE*' -or $_.Name -like '*ResearchersIDE*' })
+  if ($appx.Count -gt 0) {
+    foreach ($pkg in $appx) {
+      Write-Host "  Store/MSIX   : $($pkg.Version) ($($pkg.Name))"
+    }
+  }
+
+  $manifest = Get-RideManifest
+  if ($manifest -and $manifest.version) {
+    Write-Host "  Latest online: $($manifest.version)"
+  } else {
+    Write-Host '  Latest online: Unavailable (offline or unreachable)'
+  }
+  Write-Host ''
+}
+
+function Confirm-Choice([string]$Prompt, [bool]$DefaultYes = $false) {
+  if ($Yes) { return $true }
+  $suffix = if ($DefaultYes) { '[Y/n]' } else { '[y/N]' }
+  $ans = Read-Host "$Prompt $suffix"
+  if ([string]::IsNullOrWhiteSpace($ans)) { return $DefaultYes }
+  return $ans.Trim().ToLowerInvariant().StartsWith('y')
+}
+
+function Invoke-RideAction([string]$Chosen) {
+  switch ($Chosen) {
+    'install' {
+      Stop-RideProcesses
+      Install-LatestRide -LaunchAfter (-not $NoLaunch)
+    }
+    'update' {
+      Stop-RideProcesses
+      Install-LatestRide -LaunchAfter (-not $NoLaunch)
+    }
+    'repair' {
+      $wipeData = $PurgeData.IsPresent
+      if (-not $Yes -and -not $PurgeData) {
+        $wipeData = Confirm-Choice 'Also reset local ~/.ride cache and saved session?' $false
+      }
+      Uninstall-AllRide -RemoveUserData $wipeData
+      Install-LatestRide -LaunchAfter (-not $NoLaunch)
+    }
+    'uninstall' {
+      $wipeData = $PurgeData.IsPresent
+      if (-not $Yes -and -not $PurgeData) {
+        $wipeData = Confirm-Choice 'Also remove local ~/.ride cache and saved session?' $false
+      }
+      Uninstall-AllRide -RemoveUserData $wipeData
+    }
+    'status' {
+      Show-RideStatus
+    }
+  }
+}
+
+if ($Action -ne 'menu') {
+  Invoke-RideAction $Action
+  return
+}
+
+Write-Host ''
+Write-Host '  RIDE (Researchers IDE) - Windows Setup & Maintenance' -ForegroundColor White
+Write-Host '  ----------------------------------------------------' -ForegroundColor DarkGray
+Show-RideStatus
+
+while ($true) {
+  Write-Host '  Choose an action:'
+  Write-Host '    [1] Install / Update to latest RIDE'
+  Write-Host '    [2] Repair (close, clean uninstall all copies, fresh reinstall)'
+  Write-Host '    [3] Uninstall completely'
+  Write-Host '    [4] Refresh status'
+  Write-Host '    [5] Exit'
+  $pick = (Read-Host '  Enter choice (1-5)').Trim()
+  switch ($pick) {
+    '1' { Invoke-RideAction 'install'; break }
+    '2' { Invoke-RideAction 'repair'; break }
+    '3' { Invoke-RideAction 'uninstall'; break }
+    '4' { Show-RideStatus; continue }
+    '5' { return }
+    default { Write-Warn 'Please enter 1, 2, 3, 4, or 5.' }
+  }
+  if ($pick -in @('1', '2', '3')) { break }
+}
