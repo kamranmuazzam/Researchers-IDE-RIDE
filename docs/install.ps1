@@ -36,6 +36,87 @@ $ManifestUrl = 'https://kamranmuazzam.github.io/Researchers-IDE-RIDE/latest.json
 $FallbackExeUrl = 'https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe'
 $FillChar = [string][char]0x2588
 $EmptyChar = [string][char]0x2591
+$TopBlock = [string][char]0x2580
+$BotBlock = [string][char]0x2584
+$script:LogoShown = $false
+
+$script:BigFont = @{
+  'A' = @(' ## ', '#  #', '####', '#  #', '#  #', '    ')
+  'D' = @('### ', '#  #', '#  #', '#  #', '### ', '    ')
+  'E' = @('####', '#   ', '### ', '#   ', '####', '    ')
+  'G' = @(' ###', '#   ', '# ##', '#  #', ' ###', '    ')
+  'I' = @('###',  ' # ',  ' # ',  ' # ',  '###',  '   ')
+  'L' = @('#  ',  '#  ',  '#  ',  '#  ',  '###',  '   ')
+  'N' = @('#  #', '## #', '# ##', '#  #', '#  #', '    ')
+  'O' = @(' ## ', '#  #', '#  #', '#  #', ' ## ', '    ')
+  'P' = @('### ', '#  #', '### ', '#   ', '#   ', '    ')
+  'R' = @('### ', '#  #', '### ', '# # ', '#  #', '    ')
+  'S' = @(' ###', '#   ', ' ## ', '   #', '### ', '    ')
+  'T' = @('###',  ' # ',  ' # ',  ' # ',  ' # ',  '   ')
+  'U' = @('#  #', '#  #', '#  #', '#  #', ' ## ', '    ')
+  '!' = @('#',    '#',    '#',    ' ',    '#',    ' ')
+  ' ' = @('  ',   '  ',   '  ',   '  ',   '  ',   '  ')
+}
+
+function Show-RideLogo {
+  if ($script:LogoShown) { return }
+  $script:LogoShown = $true
+  $tpl = @(
+    '######\  ##\ ######\  #######\'
+    '##+==##\ ##| ##+==##\ ##+====]'
+    '######+] ##| ##|  ##| #####\  '
+    '##+==##\ ##| ##|  ##| ##+==]  '
+    '##|  ##| ##| ######+] #######\'
+    '/=]  /=] /=] /=====]  /======]'
+  )
+  $map = @{
+    '#' = $FillChar
+    '+' = [string][char]0x2554
+    '=' = [string][char]0x2550
+    '\' = [string][char]0x2557
+    '|' = [string][char]0x2551
+    '/' = [string][char]0x255A
+    ']' = [string][char]0x255D
+  }
+  Write-Host ''
+  foreach ($raw in $tpl) {
+    $sb = New-Object System.Text.StringBuilder '  '
+    foreach ($ch in $raw.ToCharArray()) {
+      $k = [string]$ch
+      if ($map.ContainsKey($k)) { [void]$sb.Append($map[$k]) } else { [void]$sb.Append($k) }
+    }
+    Write-Host $sb.ToString() -ForegroundColor Cyan
+  }
+  Write-Host '  Researchers IDE  -  Windows Installer & Maintenance' -ForegroundColor DarkGray
+  Write-Host ''
+}
+
+function Show-BigBanner([string]$Text, [string]$Color = 'Cyan') {
+  $rows = @('', '', '', '', '', '')
+  foreach ($ch in $Text.ToUpperInvariant().ToCharArray()) {
+    $k = [string]$ch
+    $g = if ($script:BigFont.ContainsKey($k)) { $script:BigFont[$k] } else { $script:BigFont[' '] }
+    for ($r = 0; $r -lt 6; $r++) {
+      $rows[$r] += ($g[$r] + ' ')
+    }
+  }
+  Write-Host ''
+  foreach ($topIdx in @(0, 2, 4)) {
+    $r1 = $rows[$topIdx]
+    $r2 = $rows[$topIdx + 1]
+    $sb = New-Object System.Text.StringBuilder '  '
+    for ($c = 0; $c -lt $r1.Length; $c++) {
+      $a = $r1[$c] -eq '#'
+      $b = $r2[$c] -eq '#'
+      if ($a -and $b) { [void]$sb.Append($FillChar) }
+      elseif ($a)      { [void]$sb.Append($TopBlock) }
+      elseif ($b)      { [void]$sb.Append($BotBlock) }
+      else             { [void]$sb.Append(' ') }
+    }
+    Write-Host $sb.ToString() -ForegroundColor $Color
+  }
+  Write-Host ''
+}
 
 function Test-IsAdmin {
   $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -329,9 +410,7 @@ function Compare-SemVer([string]$A, [string]$B) {
 }
 
 function Invoke-AutoRide([bool]$LaunchAfter) {
-  Write-Host ''
-  Write-Host '  RIDE (Researchers IDE) - Windows Setup' -ForegroundColor White
-  Write-Host '  --------------------------------------' -ForegroundColor DarkGray
+  Show-RideLogo
   Show-InlineBar 15 'Checking installed version & latest release...' $false
   $manifest = Get-RideManifest
   $latestVer = if ($manifest -and $manifest.version) { Clean-PathString ([string]$manifest.version) } else { '' }
@@ -343,10 +422,13 @@ function Invoke-AutoRide([bool]$LaunchAfter) {
     } catch {}
   }
 
+  $doneWord = 'INSTALLED!'
   if ($paths.Count -gt 0 -and $latestVer -and $installedVer) {
     $cmp = Compare-SemVer $installedVer $latestVer
     if ($cmp -ge 0) {
       Show-InlineBar 100 "RIDE v$latestVer is already installed and up to date." $true
+      Show-BigBanner 'UP TO DATE!' 'Green'
+      Write-Info "Version  : v$installedVer"
       Write-Info "Location : $($paths[0])"
       $running = @(Get-Process -Name 'ride' -ErrorAction SilentlyContinue)
       if ($running.Count -gt 0) {
@@ -360,18 +442,23 @@ function Invoke-AutoRide([bool]$LaunchAfter) {
       return
     }
     Show-InlineBar 100 "Updating RIDE ($installedVer -> $latestVer)..." $true
+    Show-BigBanner 'UPDATING' 'Cyan'
+    $doneWord = 'UPDATED!'
   } elseif ($paths.Count -gt 0 -and -not $latestVer) {
-    Show-InlineBar 100 "RIDE $installedVer installed (offline; installing/refreshing latest release...)" $true
+    Show-InlineBar 100 "RIDE $installedVer installed (offline; refreshing latest release...)" $true
+    Show-BigBanner 'UPDATING' 'Cyan'
+    $doneWord = 'UPDATED!'
   } else {
     $lbl = if ($latestVer) { "v$latestVer" } else { 'latest' }
     Show-InlineBar 100 "Installing RIDE $lbl..." $true
+    Show-BigBanner 'INSTALLING' 'Cyan'
   }
 
   Stop-RideProcesses
-  Install-LatestRide -LaunchAfter $LaunchAfter -PrefetchedManifest $manifest
+  Install-LatestRide -LaunchAfter $LaunchAfter -PrefetchedManifest $manifest -DoneWord $doneWord
 }
 
-function Install-LatestRide([bool]$LaunchAfter, $PrefetchedManifest = $null) {
+function Install-LatestRide([bool]$LaunchAfter, $PrefetchedManifest = $null, [string]$DoneWord = 'INSTALLED!') {
   $manifest = if ($null -ne $PrefetchedManifest) { $PrefetchedManifest } else { Get-RideManifest }
   if ($null -eq $PrefetchedManifest) {
     Show-InlineBar 5 'Checking latest release...' $false
@@ -455,6 +542,7 @@ function Install-LatestRide([bool]$LaunchAfter, $PrefetchedManifest = $null) {
   if ($installed.Count -gt 0) {
     $ver = (Get-Item -LiteralPath $installed[0]).VersionInfo.ProductVersion
     Show-InlineBar 100 "RIDE $ver installed at $($installed[0])" $true
+    Show-BigBanner $DoneWord 'Green'
     if ($LaunchAfter) {
       Write-Info 'Launching RIDE...'
       Start-Process -FilePath $installed[0]
@@ -509,32 +597,38 @@ function Confirm-Choice([string]$Prompt, [bool]$DefaultYes = $false) {
 }
 
 function Invoke-RideAction([string]$Chosen, [bool]$Interactive = $false) {
+  Show-RideLogo
   switch ($Chosen) {
     'auto' {
       Invoke-AutoRide -LaunchAfter (-not $NoLaunch)
     }
     'install' {
+      Show-BigBanner 'INSTALLING' 'Cyan'
       Stop-RideProcesses
-      Install-LatestRide -LaunchAfter (-not $NoLaunch)
+      Install-LatestRide -LaunchAfter (-not $NoLaunch) -DoneWord 'INSTALLED!'
     }
     'update' {
+      Show-BigBanner 'UPDATING' 'Cyan'
       Stop-RideProcesses
-      Install-LatestRide -LaunchAfter (-not $NoLaunch)
+      Install-LatestRide -LaunchAfter (-not $NoLaunch) -DoneWord 'UPDATED!'
     }
     'repair' {
       $wipeData = $PurgeData.IsPresent
       if ($Interactive -and -not $Yes -and -not $PurgeData) {
         $wipeData = Confirm-Choice 'Also reset local ~/.ride cache and saved session?' $false
       }
+      Show-BigBanner 'REPAIRING' 'Yellow'
       Uninstall-AllRide -RemoveUserData $wipeData
-      Install-LatestRide -LaunchAfter (-not $NoLaunch)
+      Install-LatestRide -LaunchAfter (-not $NoLaunch) -DoneWord 'REPAIRED!'
     }
     'uninstall' {
       $wipeData = $PurgeData.IsPresent
       if ($Interactive -and -not $Yes -and -not $PurgeData) {
         $wipeData = Confirm-Choice 'Also remove local ~/.ride cache and saved session?' $false
       }
+      Show-BigBanner 'UNINSTALLING' 'Yellow'
       Uninstall-AllRide -RemoveUserData $wipeData
+      Show-BigBanner 'UNINSTALLED!' 'Green'
     }
     'status' {
       Show-RideStatus
@@ -572,9 +666,7 @@ try {
   if ($Action -ne 'menu') {
     Invoke-RideAction $Action $false
   } else {
-    Write-Host ''
-    Write-Host '  RIDE (Researchers IDE) - Windows Setup & Maintenance' -ForegroundColor White
-    Write-Host '  ----------------------------------------------------' -ForegroundColor DarkGray
+    Show-RideLogo
     Show-RideStatus
 
     while ($true) {
@@ -599,7 +691,7 @@ try {
 } catch {
   $scriptFailed = $true
   $shouldPause = $true
-  Write-Host ''
+  Show-BigBanner 'ERROR' 'Red'
   Write-Err $_.Exception.Message
 }
 

@@ -56,6 +56,78 @@ ok()   { printf '  %s[+]%s %s\n' "$C_GREEN" "$C_RESET" "$*"; }
 warn() { printf '  %s[!]%s %s\n' "$C_YELLOW" "$C_RESET" "$*" >&2; }
 err()  { printf '  %s[x]%s %s\n' "$C_RED" "$C_RESET" "$*" >&2; }
 
+LOGO_SHOWN=0
+
+show_ride_logo() {
+  [[ "$LOGO_SHOWN" -eq 1 ]] && return 0
+  LOGO_SHOWN=1
+  echo ""
+  printf '  %s%s\n' "$C_CYAN" "██████╗  ██╗ ██████╗  ███████╗"
+  printf '  %s\n' "██╔══██╗ ██║ ██╔══██╗ ██╔════╝"
+  printf '  %s\n' "██████╔╝ ██║ ██║  ██║ █████╗  "
+  printf '  %s\n' "██╔══██╗ ██║ ██║  ██║ ██╔══╝  "
+  printf '  %s\n' "██║  ██║ ██║ ██████╔╝ ███████╗"
+  printf '  %s%s\n' "╚═╝  ╚═╝ ╚═╝ ╚═════╝  ╚══════╝" "$C_RESET"
+  printf '  %sResearchers IDE  —  macOS Installer & Maintenance%s\n\n' "$C_DIM" "$C_RESET"
+}
+
+glyph_spec() {
+  case "$1" in
+    A) printf ' ## |#  #|####|#  #|#  #|    ' ;;
+    D) printf '### |#  #|#  #|#  #|### |    ' ;;
+    E) printf '####|#   |### |#   |####|    ' ;;
+    G) printf ' ###|#   |# ##|#  #| ###|    ' ;;
+    I) printf '###| # | # | # |###|   ' ;;
+    L) printf '#  |#  |#  |#  |###|   ' ;;
+    N) printf '#  #|## #|# ##|#  #|#  #|    ' ;;
+    O) printf ' ## |#  #|#  #|#  #| ## |    ' ;;
+    P) printf '### |#  #|### |#   |#   |    ' ;;
+    R) printf '### |#  #|### |# # |#  #|    ' ;;
+    S) printf ' ###|#   | ## |   #|### |    ' ;;
+    T) printf '###| # | # | # | # |   ' ;;
+    U) printf '#  #|#  #|#  #|#  #| ## |    ' ;;
+    !) printf '#|#|#| |#| ' ;;
+    *) printf '  |  |  |  |  |  ' ;;
+  esac
+}
+
+show_big_text() {
+  local text="$1"
+  local color="${2:-$C_CYAN}"
+  local r0="" r1="" r2="" r3="" r4="" r5=""
+  local g0 g1 g2 g3 g4 g5 ch spec
+  local i len="${#text}"
+  for (( i = 0; i < len; i++ )); do
+    ch="${text:i:1}"
+    spec="$(glyph_spec "$ch")"
+    IFS='|' read -r g0 g1 g2 g3 g4 g5 <<< "$spec"
+    r0="${r0}${g0} "; r1="${r1}${g1} "
+    r2="${r2}${g2} "; r3="${r3}${g3} "
+    r4="${r4}${g4} "; r5="${r5}${g5} "
+  done
+
+  echo ""
+  local top bot line c cols="${#r0}" a b
+  for pair in "0" "2" "4"; do
+    case "$pair" in
+      0) top="$r0"; bot="$r1" ;;
+      2) top="$r2"; bot="$r3" ;;
+      4) top="$r4"; bot="$r5" ;;
+    esac
+    line=""
+    for (( c = 0; c < cols; c++ )); do
+      a="${top:c:1}"; b="${bot:c:1}"
+      if [[ "$a" == "#" ]] && [[ "$b" == "#" ]]; then line="${line}█"
+      elif [[ "$a" == "#" ]]; then line="${line}▀"
+      elif [[ "$b" == "#" ]]; then line="${line}▄"
+      else line="${line} "
+      fi
+    done
+    printf '  %s%s%s\n' "$color" "$line" "$C_RESET"
+  done
+  echo ""
+}
+
 show_bar() {
   local pct="$1"
   local label="$2"
@@ -268,9 +340,7 @@ compare_semver() {
 
 auto_install_or_update() {
   local launch_after="$1"
-  echo ""
-  printf '  %sRIDE (Researchers IDE) — macOS Setup%s\n' "$C_BOLD" "$C_RESET"
-  printf '  %s------------------------------------%s\n' "$C_DIM" "$C_RESET"
+  show_ride_logo
   show_bar 15 "Checking installed version & latest release..." 0
 
   local mf_ver="" mf_url="" mf_sha=""
@@ -290,11 +360,14 @@ auto_install_or_update() {
     break
   done < <(find_installed_apps)
 
+  local done_word="INSTALLED!"
   if [[ -n "$installed_app" ]] && [[ -n "$mf_ver" ]] && [[ -n "$installed_ver" ]] && [[ "$installed_ver" != "unknown" ]]; then
     local cmp
     cmp="$(compare_semver "$installed_ver" "$mf_ver")"
     if [[ "$cmp" -ge 0 ]]; then
       show_bar 100 "RIDE v${installed_ver} is already installed and up to date." 1
+      show_big_text "UP TO DATE!" "$C_GREEN"
+      info "Version  : v${installed_ver}"
       info "Location : $installed_app"
       if pgrep -x "ride" >/dev/null 2>&1 || pgrep -x "RIDE" >/dev/null 2>&1; then
         info "RIDE is already running."
@@ -306,16 +379,19 @@ auto_install_or_update() {
       return 0
     fi
     show_bar 100 "Updating RIDE (${installed_ver} -> ${mf_ver})..." 1
+    show_big_text "UPDATING" "$C_CYAN"
+    done_word="UPDATED!"
   else
     show_bar 100 "Installing RIDE ${mf_ver:-latest}..." 1
+    show_big_text "INSTALLING" "$C_CYAN"
   fi
 
-  install_latest_ride "$launch_after" "$mf_ver" "$mf_url" "$mf_sha"
+  install_latest_ride "$launch_after" "$mf_ver" "$mf_url" "$mf_sha" "$done_word"
 }
 
 install_latest_ride() {
   local launch_after="$1"
-  local mf_ver="${2:-}" mf_url="${3:-}" mf_sha="${4:-}"
+  local mf_ver="${2:-}" mf_url="${3:-}" mf_sha="${4:-}" done_word="${5:-INSTALLED!}"
   if [[ -z "$mf_url" ]]; then
     show_bar 10 "Checking latest release..." 0
     local lines=()
@@ -406,6 +482,7 @@ install_latest_ride() {
   local installed_ver
   installed_ver="$(app_version "$dest_app")"
   show_bar 100 "RIDE $installed_ver installed at $dest_app" 1
+  show_big_text "$done_word" "$C_GREEN"
 
   if [[ "$launch_after" -eq 1 ]]; then
     info "Launching RIDE..."
@@ -438,27 +515,36 @@ run_action() {
   local interactive="${2:-0}"
   local launch=1
   [[ "$NO_LAUNCH" -eq 1 ]] && launch=0
+  show_ride_logo
   case "$chosen" in
     auto)
       auto_install_or_update "$launch"
       ;;
-    install|update)
-      install_latest_ride "$launch"
+    install)
+      show_big_text "INSTALLING" "$C_CYAN"
+      install_latest_ride "$launch" "" "" "" "INSTALLED!"
+      ;;
+    update)
+      show_big_text "UPDATING" "$C_CYAN"
+      install_latest_ride "$launch" "" "" "" "UPDATED!"
       ;;
     repair)
       local wipe="$PURGE_DATA"
       if [[ "$interactive" -eq 1 ]] && [[ "$wipe" -eq 0 ]] && [[ "$ASSUME_YES" -eq 0 ]]; then
         confirm_choice "Also reset local ~/.ride cache and saved session?" 0 && wipe=1 || wipe=0
       fi
+      show_big_text "REPAIRING" "$C_YELLOW"
       uninstall_all_ride "$wipe"
-      install_latest_ride "$launch"
+      install_latest_ride "$launch" "" "" "" "REPAIRED!"
       ;;
     uninstall)
       local wipe="$PURGE_DATA"
       if [[ "$interactive" -eq 1 ]] && [[ "$wipe" -eq 0 ]] && [[ "$ASSUME_YES" -eq 0 ]]; then
         confirm_choice "Also remove local ~/.ride cache and saved session?" 0 && wipe=1 || wipe=0
       fi
+      show_big_text "UNINSTALLING" "$C_YELLOW"
       uninstall_all_ride "$wipe"
+      show_big_text "UNINSTALLED!" "$C_GREEN"
       ;;
     status)
       show_status
@@ -516,7 +602,7 @@ cleanup_resources() {
 on_err() {
   local line="${1:-?}"
   SCRIPT_FAILED=1
-  printf '\n' >&2
+  show_big_text "ERROR" "$C_RED" >&2
   err "Installer stopped unexpectedly (line $line)."
 }
 
@@ -539,9 +625,7 @@ if [[ "$ACTION" != "menu" ]]; then
   exit 0
 fi
 
-echo ""
-printf '  %sRIDE (Researchers IDE) — macOS Setup & Maintenance%s\n' "$C_BOLD" "$C_RESET"
-printf '  %s--------------------------------------------------%s\n' "$C_DIM" "$C_RESET"
+show_ride_logo
 show_status
 
 while true; do
