@@ -307,8 +307,8 @@ function Download-FileWithProgress([string]$Url, [string]$OutFile, [string]$Titl
 
 function Parse-SemVer([string]$Raw) {
   if ([string]::IsNullOrWhiteSpace($Raw)) { return $null }
-  $c = $Raw.Trim().TrimStart('v', 'V').Split('-', '+')[0]
-  $parts = $c.Split('.')
+  $c = (($Raw.Trim() -replace '^[vV]+', '') -split '[-+]', 2)[0]
+  $parts = @($c -split '\.')
   if ($parts.Count -lt 1) { return $null }
   [int]$maj = 0; [int]$min = 0; [int]$pat = 0
   if (-not [int]::TryParse($parts[0], [ref]$maj)) { return $null }

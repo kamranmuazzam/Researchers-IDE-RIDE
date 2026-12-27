@@ -335,12 +335,8 @@ install_latest_ride() {
   local dmg_path="$tmp_dir/RIDE.dmg"
   local mnt_dir="$tmp_dir/mnt"
   mkdir -p "$mnt_dir"
-
-  cleanup_tmp() {
-    hdiutil detach "$mnt_dir" -quiet >/dev/null 2>&1 || true
-    rm -rf "$tmp_dir"
-  }
-  trap cleanup_tmp RETURN
+  ACTIVE_TMP_DIR="$tmp_dir"
+  ACTIVE_MNT_DIR="$mnt_dir"
 
   download_with_progress "$mf_url" "$dmg_path" "$label"
 
@@ -404,6 +400,9 @@ install_latest_ride() {
   fi
 
   hdiutil detach "$mnt_dir" -quiet >/dev/null 2>&1 || true
+  rm -rf "$tmp_dir" 2>/dev/null || true
+  ACTIVE_MNT_DIR=""
+  ACTIVE_TMP_DIR=""
   local installed_ver
   installed_ver="$(app_version "$dest_app")"
   show_bar 100 "RIDE $installed_ver installed at $dest_app" 1
@@ -467,6 +466,74 @@ run_action() {
   esac
 }
 
+wait_before_exit() {
+  local seconds="${1:-10}"
+  local failed="${2:-0}"
+  local has_tty=0
+  if { : </dev/tty; } 2>/dev/null; then
+    has_tty=1
+  fi
+  if [[ ! -t 1 ]] && [[ "$has_tty" -eq 0 ]]; then
+    return 0
+  fi
+
+  local label="Finished."
+  local color="$C_DIM"
+  if [[ "$failed" -ne 0 ]]; then
+    label="Setup encountered an error."
+    color="$C_YELLOW"
+  fi
+
+  local s
+  for (( s = seconds; s >= 1; s-- )); do
+    printf '\r  %s%s Closing in %2ds (press any key to close now)...   %s\033[K' \
+      "$color" "$label" "$s" "$C_RESET"
+    if [[ "$has_tty" -eq 1 ]]; then
+      if IFS= read -r -s -n 1 -t 1 _ </dev/tty 2>/dev/null; then
+        break
+      fi
+    else
+      sleep 1
+    fi
+  done
+  printf '\r  %s%s%s\033[K\n\n' "$color" "$label" "$C_RESET"
+}
+
+ACTIVE_TMP_DIR=""
+ACTIVE_MNT_DIR=""
+SCRIPT_FAILED=0
+SHOULD_PAUSE=1
+
+cleanup_resources() {
+  if [[ -n "$ACTIVE_MNT_DIR" ]]; then
+    hdiutil detach "$ACTIVE_MNT_DIR" -quiet >/dev/null 2>&1 || true
+  fi
+  if [[ -n "$ACTIVE_TMP_DIR" ]]; then
+    rm -rf "$ACTIVE_TMP_DIR" 2>/dev/null || true
+  fi
+}
+
+on_err() {
+  local line="${1:-?}"
+  SCRIPT_FAILED=1
+  printf '\n' >&2
+  err "Installer stopped unexpectedly (line $line)."
+}
+
+on_exit() {
+  local rc=$?
+  cleanup_resources
+  if [[ "$rc" -ne 0 ]] && [[ "$SCRIPT_FAILED" -eq 0 ]]; then
+    SCRIPT_FAILED=1
+  fi
+  if [[ "$SHOULD_PAUSE" -eq 1 ]]; then
+    wait_before_exit 10 "$SCRIPT_FAILED" || true
+  fi
+}
+
+trap 'on_err $LINENO' ERR
+trap on_exit EXIT
+
 if [[ "$ACTION" != "menu" ]]; then
   run_action "$ACTION" 0
   exit 0
@@ -491,7 +558,7 @@ while true; do
     2) run_action "repair" 1; break ;;
     3) run_action "uninstall" 1; break ;;
     4) show_status ;;
-    5) exit 0 ;;
+    5) SHOULD_PAUSE=0; exit 0 ;;
     *) warn "Please enter 1, 2, 3, 4, or 5." ;;
   esac
 done
