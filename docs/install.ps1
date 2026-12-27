@@ -3,7 +3,10 @@
   RIDE (Researchers IDE) Interactive Installer, Updater, Repair & Uninstaller for Windows.
 
 .USAGE
-  # PowerShell (interactive menu: install / update / repair / uninstall):
+  # Command Prompt (cmd) or PowerShell (non-administrator works too):
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"
+
+  # PowerShell shorthand:
   irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
 
   # Non-interactive via environment variable:
@@ -348,7 +351,13 @@ function Install-LatestRide([bool]$LaunchAfter) {
   }
 
   $nsisArgs = @('/S', "/D=$targetDir")
-  $proc = Start-Process -FilePath $installer -ArgumentList $nsisArgs -PassThru
+  $needsElevation = (-not $isAdmin) -and ($targetDir -like "$env:ProgramFiles*" -or $targetDir -like "${env:ProgramFiles(x86)}*")
+  if ($needsElevation) {
+    Write-Info "Requesting administrator permission to update $targetDir..."
+    $proc = Start-Process -FilePath $installer -ArgumentList $nsisArgs -Verb RunAs -PassThru
+  } else {
+    $proc = Start-Process -FilePath $installer -ArgumentList $nsisArgs -PassThru
+  }
   $pct = 10
   while (-not $proc.HasExited) {
     $pct = [Math]::Min(90, $pct + 4)

@@ -181,14 +181,14 @@
           <div class="tech-grid">
             <div class="cmd-box">
               <div class="cmd-bar">
-                <span>Windows PowerShell (Install · Repair · Uninstall)</span>
+                <span>Windows (Command Prompt or PowerShell)</span>
                 <button
                   type="button"
                   class="cmd-copy"
-                  data-copy="irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"
+                  data-copy="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex&quot;"
                 >Copy</button>
               </div>
-              <pre class="cmd-pre"><code>irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex</code></pre>
+              <pre class="cmd-pre"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"</code></pre>
             </div>
 
             <div class="cmd-box">
