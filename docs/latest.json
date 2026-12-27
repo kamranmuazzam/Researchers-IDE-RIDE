@@ -1,15 +1,15 @@
 {
-  "version": "0.3.6",
+  "version": "0.3.7",
   "mandatory": true,
-  "notes": "RIDE v0.3.6 redesigns the Admin Panel from the ground up with Cloud Functions user provisioning, annual Pro/Ultra billing defaults, and Code.gs removal; upgrades Typst-to-Word conversion (HTML + Pandoc/OOXML) and in-app DocxViewer equation/table/comment fidelity; unlocks commenting across .typ, .docx, and all .pdf files; adds independent Agent queueing with rich loading details, non-Safari macOS OAuth routing, and interactive Windows/macOS CLI installers.",
+  "notes": "RIDE v0.3.7 fixes the Windows silent auto-updater (detached process + job breakaway, lock-wait & /D=<installDir>, automatic UAC elevation for Program Files, verified installer reuse) and PowerShell installer quoted registry path parsing, and keeps background updates completely silent until Restart to Update is ready.",
   "platforms": {
     "macosAarch64": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.6/RIDE_0.3.6_aarch64.dmg",
-      "sha256": "9a99daebbdb0da13cafa681111fa537d1ba4090359654a71c8a9c4b7cde1bc0b"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.7/RIDE_0.3.7_aarch64.dmg",
+      "sha256": "e5e37c45f7fa8998f0c4ecee98a1813c73a986133d2f6e892cf00a09bab43a10"
     },
     "windowsX8664": {
-      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.6/RIDE_0.3.6_x64-setup.exe",
-      "sha256": "22d2359de6b9b394bb59e71a643d0b289bc53bff6677e59124d5e328ee2fb9e0"
+      "url": "https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/download/v0.3.7/RIDE_0.3.7_x64-setup.exe",
+      "sha256": "982508cc0470027ba5f9010240fe34e7ac3310be57f8ea4beecb445932c7e20f"
     }
   }
 }

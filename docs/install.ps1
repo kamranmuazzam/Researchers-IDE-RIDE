@@ -46,12 +46,49 @@ function Get-RideManifest {
   }
 }
 
+function Clean-PathString([string]$Raw) {
+  if ([string]::IsNullOrWhiteSpace($Raw)) { return '' }
+  return $Raw.Trim().Trim('"').Trim("'").Trim()
+}
+
+function Test-SafePath([string]$PathStr) {
+  $clean = Clean-PathString $PathStr
+  if (-not $clean) { return $false }
+  try {
+    return (Test-Path -LiteralPath $clean -ErrorAction SilentlyContinue)
+  } catch {
+    return $false
+  }
+}
+
+function Extract-ExeFromCommand([string]$Raw) {
+  if ([string]::IsNullOrWhiteSpace($Raw)) { return '' }
+  $t = $Raw.Trim()
+  $candidate = ''
+  if ($t.StartsWith('"')) {
+    $parts = $t.Substring(1) -split '"', 2
+    $candidate = $parts[0]
+  } elseif ($t.StartsWith("'")) {
+    $parts = $t.Substring(1) -split "'", 2
+    $candidate = $parts[0]
+  } else {
+    $idx = $t.ToLowerInvariant().IndexOf('.exe')
+    if ($idx -ge 0) {
+      $candidate = $t.Substring(0, $idx + 4)
+    } else {
+      $candidate = ($t -split '\s+/', 2)[0]
+    }
+  }
+  return (Clean-PathString $candidate)
+}
+
 function Get-InstalledRidePaths {
   $candidates = New-Object System.Collections.Generic.List[string]
   foreach ($base in @($env:LOCALAPPDATA, "$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
-    if ($base) {
-      $exe = Join-Path $base 'RIDE\ride.exe'
-      if (Test-Path -LiteralPath $exe) { $candidates.Add($exe) }
+    $cleanBase = Clean-PathString $base
+    if ($cleanBase) {
+      $exe = Join-Path $cleanBase 'RIDE\ride.exe'
+      if (Test-SafePath $exe) { $candidates.Add($exe) }
     }
   }
   $roots = @(
@@ -62,10 +99,14 @@ function Get-InstalledRidePaths {
   Get-ItemProperty $roots -ErrorAction SilentlyContinue |
     Where-Object { $_.DisplayName -match '^(RIDE|Researchers IDE)' -or $_.PSChildName -eq 'com.ride.researchers-ide' } |
     ForEach-Object {
-      $loc = $_.InstallLocation
+      $loc = Clean-PathString ([string]$_.InstallLocation)
       if ($loc) {
         $exe = Join-Path $loc 'ride.exe'
-        if (Test-Path -LiteralPath $exe) { $candidates.Add($exe) }
+        if (Test-SafePath $exe) { $candidates.Add($exe) }
+      }
+      $displayIcon = Extract-ExeFromCommand ([string]$_.DisplayIcon)
+      if ($displayIcon -and (Split-Path -Leaf $displayIcon) -ieq 'ride.exe' -and (Test-SafePath $displayIcon)) {
+        $candidates.Add($displayIcon)
       }
     }
   return $candidates | Select-Object -Unique
@@ -81,16 +122,19 @@ function Get-RideUninstallers {
   Get-ItemProperty $roots -ErrorAction SilentlyContinue |
     Where-Object { $_.DisplayName -match '^(RIDE|Researchers IDE)' -or $_.PSChildName -eq 'com.ride.researchers-ide' } |
     ForEach-Object {
-      $raw = @($_.QuietUninstallString, $_.UninstallString) | Where-Object { $_ } | Select-Object -First 1
+      $raw = @($_.QuietUninstallString, $_.UninstallString) | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) } | Select-Object -First 1
       if ($raw) {
-        $exe = ($raw -replace '^"([^"]+)".*$', '$1' -replace '\s+/.*$', '').Trim()
-        if ($exe -and (Test-Path -LiteralPath $exe)) { $list.Add($exe) }
+        $exe = Extract-ExeFromCommand ([string]$raw)
+        if ($exe -and $exe -notmatch '(?i)\\msiexec\.exe$' -and (Test-SafePath $exe)) {
+          $list.Add($exe)
+        }
       }
     }
   foreach ($base in @($env:LOCALAPPDATA, "$env:LOCALAPPDATA\Programs", $env:ProgramFiles, ${env:ProgramFiles(x86)})) {
-    if ($base) {
-      $u = Join-Path $base 'RIDE\uninstall.exe'
-      if (Test-Path -LiteralPath $u) { $list.Add($u) }
+    $cleanBase = Clean-PathString $base
+    if ($cleanBase) {
+      $u = Join-Path $cleanBase 'RIDE\uninstall.exe'
+      if (Test-SafePath $u) { $list.Add($u) }
     }
   }
   return $list | Select-Object -Unique
@@ -112,26 +156,30 @@ function Uninstall-AllRide([bool]$RemoveUserData) {
   $removedAny = $false
 
   foreach ($u in $uninstallers) {
-    $dir = Split-Path -Parent $u
+    $cleanU = Clean-PathString $u
+    if (-not (Test-SafePath $cleanU)) { continue }
+    $dir = Split-Path -Parent $cleanU
     if (($dir -like "$env:ProgramFiles*" -or $dir -like "${env:ProgramFiles(x86)}*") -and -not $isAdmin) {
       Write-Warn "Found machine-wide install at '$dir' - Windows may prompt for Administrator permission."
     }
     Write-Info "Uninstalling $dir..."
     try {
-      Start-Process -FilePath $u -ArgumentList "/S _?=$dir" -Wait -ErrorAction Stop
+      Start-Process -FilePath $cleanU -ArgumentList "/S _?=$dir" -Wait -ErrorAction Stop
       $removedAny = $true
     } catch {
-      Write-Warn "Uninstaller returned an error for ${u}: $($_.Exception.Message)"
+      Write-Warn "Uninstaller returned an error for ${cleanU}: $($_.Exception.Message)"
     }
-    if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-Path -LiteralPath $dir)) {
+    if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-SafePath $dir)) {
       Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
     }
   }
 
   # Clean any stray manual/portable RIDE executables if uninstall.exe was absent
   foreach ($exe in @(Get-InstalledRidePaths)) {
-    $dir = Split-Path -Parent $exe
-    if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-Path -LiteralPath $dir)) {
+    $cleanExe = Clean-PathString $exe
+    if (-not $cleanExe) { continue }
+    $dir = Split-Path -Parent $cleanExe
+    if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-SafePath $dir)) {
       Write-Info "Removing leftover RIDE folder: $dir"
       Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
       $removedAny = $true
@@ -177,15 +225,20 @@ function Install-LatestRide([bool]$LaunchAfter) {
 
   $installer = Join-Path $env:TEMP 'RIDE_x64-setup.exe'
   Write-Info "Downloading RIDE ($targetVer)..."
-  try {
-    & curl.exe -fL --progress-bar $url -o $installer
-    if ($LASTEXITCODE -ne 0) { throw "curl exited with $LASTEXITCODE" }
-  } catch {
-    Write-Info 'Retrying download with Invoke-WebRequest...'
+  $hasCurl = [bool](Get-Command curl.exe -ErrorAction SilentlyContinue)
+  if ($hasCurl) {
+    try {
+      & curl.exe -fL --progress-bar $url -o $installer
+      if ($LASTEXITCODE -ne 0) { throw "curl exited with $LASTEXITCODE" }
+    } catch {
+      Write-Info 'Retrying download with Invoke-WebRequest...'
+      Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
+    }
+  } else {
     Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
   }
 
-  if (-not (Test-Path -LiteralPath $installer) -or (Get-Item -LiteralPath $installer).Length -lt 100000) {
+  if (-not (Test-SafePath $installer) -or (Get-Item -LiteralPath $installer).Length -lt 100000) {
     throw 'Downloaded installer appears incomplete or invalid.'
   }
 
