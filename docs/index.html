@@ -177,30 +177,18 @@
         </div>
 
         <details class="quiet-details">
-          <summary>Advanced: Command-line install, repair &amp; file checksums</summary>
-          <div class="tech-grid">
+          <summary>Advanced: Command-line install &amp; file checksums</summary>
+          <div class="tech-grid" style="grid-template-columns: 1fr;">
             <div class="cmd-box">
               <div class="cmd-bar">
-                <span>Windows (Command Prompt or PowerShell)</span>
+                <span>macOS Terminal &amp; Windows Command Prompt (Zero-click Install / Update)</span>
                 <button
                   type="button"
                   class="cmd-copy"
-                  data-copy="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex&quot;"
+                  data-copy="sh -c &#x27;[ &quot;$(uname -s)&quot; = Darwin ] &amp;&amp; { curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash; exit 0; } || exit 1&#x27; 2&gt;&amp;1 || powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex&quot;"
                 >Copy</button>
               </div>
-              <pre class="cmd-pre"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"</code></pre>
-            </div>
-
-            <div class="cmd-box">
-              <div class="cmd-bar">
-                <span>macOS Terminal (Install · Repair · Uninstall)</span>
-                <button
-                  type="button"
-                  class="cmd-copy"
-                  data-copy="curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash"
-                >Copy</button>
-              </div>
-              <pre class="cmd-pre"><code>curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash</code></pre>
+              <pre class="cmd-pre"><code>sh -c '[ "$(uname -s)" = Darwin ] &amp;&amp; { curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash; exit 0; } || exit 1' 2&gt;&amp;1 || powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"</code></pre>
             </div>
           </div>
           <p style="margin: 12px 0 0; font-size: 12px; color: var(--ink-muted);">
