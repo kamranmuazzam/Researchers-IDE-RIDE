@@ -18,13 +18,13 @@ PURGE_DATA=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --install)   ACTION="install"; shift ;;
-    --update)    ACTION="update"; shift ;;
-    --repair)    ACTION="repair"; shift ;;
-    --uninstall) ACTION="uninstall"; shift ;;
-    --status)    ACTION="status"; shift ;;
-    -y|--yes)    ASSUME_YES=1; shift ;;
-    --no-launch) NO_LAUNCH=1; shift ;;
+    --install)    ACTION="install"; shift ;;
+    --update)     ACTION="update"; shift ;;
+    --repair)     ACTION="repair"; shift ;;
+    --uninstall)  ACTION="uninstall"; shift ;;
+    --status)     ACTION="status"; shift ;;
+    -y|--yes)     ASSUME_YES=1; shift ;;
+    --no-launch)  NO_LAUNCH=1; shift ;;
     --purge-data) PURGE_DATA=1; shift ;;
     -h|--help)
       echo "Usage: install.sh [--install|--update|--repair|--uninstall|--status] [-y|--yes] [--no-launch] [--purge-data]"
@@ -37,10 +37,40 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-info() { printf '  [*] %s\n' "$*"; }
-ok()   { printf '  [+] %s\n' "$*"; }
-warn() { printf '  [!] %s\n' "$*" >&2; }
-err()  { printf '  [x] %s\n' "$*" >&2; }
+C_RESET="" C_CYAN="" C_GREEN="" C_YELLOW="" C_RED="" C_BOLD="" C_DIM=""
+if [[ -t 1 ]] || [[ -e /dev/tty ]]; then
+  C_RESET=$'\033[0m'
+  C_CYAN=$'\033[36m'
+  C_GREEN=$'\033[32m'
+  C_YELLOW=$'\033[33m'
+  C_RED=$'\033[31m'
+  C_BOLD=$'\033[1m'
+  C_DIM=$'\033[2m'
+fi
+
+info() { printf '  %s[*]%s %s\n' "$C_CYAN" "$C_RESET" "$*"; }
+ok()   { printf '  %s[+]%s %s\n' "$C_GREEN" "$C_RESET" "$*"; }
+warn() { printf '  %s[!]%s %s\n' "$C_YELLOW" "$C_RESET" "$*" >&2; }
+err()  { printf '  %s[x]%s %s\n' "$C_RED" "$C_RESET" "$*" >&2; }
+
+show_bar() {
+  local pct="$1"
+  local label="$2"
+  local final="${3:-0}"
+  [[ "$pct" -lt 0 ]] && pct=0
+  [[ "$pct" -gt 100 ]] && pct=100
+  local width=26
+  local filled=$(( pct * width / 100 ))
+  local empty=$(( width - filled ))
+  local fill_str="" empty_str=""
+  for ((i=0; i<filled; i++)); do fill_str+="█"; done
+  for ((i=0; i<empty; i++)); do empty_str+="░"; done
+  if [[ "$final" -eq 1 ]]; then
+    printf '\r  %s[%s%s] %3d%%  %s%s\033[K\n' "$C_GREEN" "$fill_str" "$empty_str" "$pct" "$label" "$C_RESET"
+  else
+    printf '\r  %s[%s%s] %3d%%  %s%s\033[K' "$C_CYAN" "$fill_str" "$empty_str" "$pct" "$label" "$C_RESET"
+  fi
+}
 
 prompt_tty() {
   local message="$1"
@@ -107,15 +137,17 @@ app_version() {
 }
 
 close_ride_instances() {
-  info "Closing all running RIDE instances..."
-  osascript -e 'tell application "RIDE" to quit' >/dev/null 2>&1 || true
-  pkill -x "ride" >/dev/null 2>&1 || true
-  pkill -x "RIDE" >/dev/null 2>&1 || true
-  sleep 1
   if pgrep -x "ride" >/dev/null 2>&1 || pgrep -x "RIDE" >/dev/null 2>&1; then
-    pkill -9 -x "ride" >/dev/null 2>&1 || true
-    pkill -9 -x "RIDE" >/dev/null 2>&1 || true
+    info "Closing running RIDE instances..."
+    osascript -e 'tell application "RIDE" to quit' >/dev/null 2>&1 || true
+    pkill -x "ride" >/dev/null 2>&1 || true
+    pkill -x "RIDE" >/dev/null 2>&1 || true
     sleep 1
+    if pgrep -x "ride" >/dev/null 2>&1 || pgrep -x "RIDE" >/dev/null 2>&1; then
+      pkill -9 -x "ride" >/dev/null 2>&1 || true
+      pkill -9 -x "RIDE" >/dev/null 2>&1 || true
+      sleep 1
+    fi
   fi
 }
 
@@ -127,39 +159,95 @@ remove_app_bundle() {
   if rm -rf "$target" 2>/dev/null; then
     return 0
   fi
+  printf '\n'
   info "Requesting administrator permission to remove $target..."
   sudo rm -rf "$target"
 }
 
 uninstall_all_ride() {
   local purge_data="$1"
+  show_bar 10 "Closing running RIDE instances..." 0
   close_ride_instances
 
   local removed=0
+  local apps=()
   while IFS= read -r app; do
-    [[ -n "$app" ]] || continue
-    info "Removing $app..."
-    remove_app_bundle "$app"
-    removed=1
+    [[ -n "$app" ]] && apps+=("$app")
   done < <(find_installed_apps)
 
+  local total=$(( ${#apps[@]} + 1 ))
+  local idx=0
+  for app in "${apps[@]+"${apps[@]}"}"; do
+    idx=$((idx + 1))
+    show_bar $(( idx * 80 / total )) "Removing $app..." 0
+    remove_app_bundle "$app"
+    removed=1
+  done
+
+  show_bar 90 "Cleaning caches & saved state..." 0
   rm -rf "$HOME/Library/Caches/$BUNDLE_ID" \
          "$HOME/Library/Saved Application State/${BUNDLE_ID}.savedState" 2>/dev/null || true
 
   if [[ "$purge_data" -eq 1 ]]; then
-    info "Removing local RIDE data (~/.ride and Application Support)..."
     rm -rf "$HOME/.ride" "$HOME/Library/Application Support/$BUNDLE_ID" 2>/dev/null || true
   fi
 
   if [[ "$removed" -eq 1 ]]; then
-    ok "Existing RIDE app bundle(s) removed."
+    show_bar 100 "Existing RIDE app bundle(s) removed." 1
   else
-    info "No existing RIDE.app installation found."
+    show_bar 100 "No existing RIDE.app installation found." 1
   fi
+}
+
+download_with_progress() {
+  local url="$1"
+  local dest="$2"
+  local label="$3"
+
+  local total_bytes=""
+  total_bytes="$(curl -fsSIL --max-time 10 "$url" 2>/dev/null | awk 'tolower($1) == "content-length:" { v=$2 } END { gsub(/\r/, "", v); print v }' || true)"
+
+  curl -fsSL "$url" -o "$dest" &
+  local cpid=$!
+  local spin_pct=8
+  local t_start
+  t_start="$(date +%s)"
+
+  while kill -0 "$cpid" 2>/dev/null; do
+    local cur_bytes=0
+    if [[ -f "$dest" ]]; then
+      cur_bytes="$(stat -f%z "$dest" 2>/dev/null || echo 0)"
+    fi
+    local mb_done
+    mb_done="$(awk -v b="$cur_bytes" 'BEGIN { printf "%.1f", b / 1048576 }')"
+    local elapsed=$(( $(date +%s) - t_start ))
+    [[ "$elapsed" -lt 1 ]] && elapsed=1
+    local speed
+    speed="$(awk -v b="$cur_bytes" -v s="$elapsed" 'BEGIN { printf "%.1f", (b / 1048576) / s }')"
+
+    if [[ -n "$total_bytes" ]] && [[ "$total_bytes" -gt 0 ]]; then
+      local pct=$(( cur_bytes * 99 / total_bytes ))
+      local mb_tot
+      mb_tot="$(awk -v b="$total_bytes" 'BEGIN { printf "%.1f", b / 1048576 }')"
+      show_bar "$pct" "Downloading $label  ${mb_done} / ${mb_tot} MB  (${speed} MB/s)" 0
+    else
+      spin_pct=$(( (spin_pct + 7) % 90 + 5 ))
+      show_bar "$spin_pct" "Downloading $label  ${mb_done} MB  (${speed} MB/s)" 0
+    fi
+    sleep 0.15
+  done
+
+  wait "$cpid"
+  local final_bytes
+  final_bytes="$(stat -f%z "$dest" 2>/dev/null || echo 0)"
+  local final_mb
+  final_mb="$(awk -v b="$final_bytes" 'BEGIN { printf "%.1f", b / 1048576 }')"
+  show_bar 100 "Downloaded $label (${final_mb} MB)" 1
 }
 
 install_latest_ride() {
   local launch_after="$1"
+  show_bar 10 "Checking latest release..." 0
   local mf_ver="" mf_url="" mf_sha=""
   local lines=()
   while IFS= read -r line; do
@@ -169,7 +257,9 @@ install_latest_ride() {
   mf_url="${lines[1]:-$FALLBACK_DMG_URL}"
   mf_sha="${lines[2]:-}"
 
-  local label="${mf_ver:-latest}"
+  local label="RIDE ${mf_ver:-latest}"
+  show_bar 100 "Target release: $label" 1
+
   local tmp_dir
   tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/ride-install.XXXXXX")"
   local dmg_path="$tmp_dir/RIDE.dmg"
@@ -182,32 +272,36 @@ install_latest_ride() {
   }
   trap cleanup_tmp RETURN
 
-  info "Downloading RIDE ($label)..."
-  curl -fL --progress-bar "$mf_url" -o "$dmg_path"
+  download_with_progress "$mf_url" "$dmg_path" "$label"
 
   if [[ -n "$mf_sha" ]]; then
+    show_bar 50 "Verifying DMG SHA-256 checksum..." 0
     local actual_sha
     actual_sha="$(shasum -a 256 "$dmg_path" | awk '{print $1}')"
     if [[ "$actual_sha" != "$mf_sha" ]]; then
+      printf '\n'
       err "SHA-256 verification failed (expected $mf_sha, got $actual_sha)."
       return 1
     fi
-    ok "Verified DMG SHA-256 (${actual_sha:0:12}...)."
+    show_bar 100 "SHA-256 verified (${actual_sha:0:12}...)" 1
   fi
 
-  info "Mounting DMG..."
+  show_bar 20 "Mounting DMG..." 0
   hdiutil attach "$dmg_path" -nobrowse -readonly -mountpoint "$mnt_dir" -quiet
 
   local src_app="$mnt_dir/RIDE.app"
   if [[ ! -d "$src_app" ]]; then
+    printf '\n'
     err "RIDE.app not found inside downloaded DMG."
     return 1
   fi
 
+  show_bar 40 "Closing any running RIDE instances..." 0
   close_ride_instances
 
   local dest_dir="/Applications"
   if [[ ! -w "$dest_dir" ]] && ! sudo -n true 2>/dev/null; then
+    printf '\n'
     if ! confirm_choice "Install into /Applications (requires sudo)?" 1; then
       dest_dir="$HOME/Applications"
       mkdir -p "$dest_dir"
@@ -217,15 +311,18 @@ install_latest_ride() {
   local dest_app="$dest_dir/RIDE.app"
   local staged_app="$dest_dir/RIDE.app.installing"
 
+  show_bar 65 "Copying RIDE.app into $dest_dir..." 0
   if [[ -w "$dest_dir" ]]; then
     rm -rf "$staged_app"
     ditto "$src_app" "$staged_app"
+    show_bar 88 "Clearing Gatekeeper attributes..." 0
     xattr -cr "$staged_app" >/dev/null 2>&1 || true
     rm -rf "$dest_app"
     mv "$staged_app" "$dest_app"
   else
     sudo rm -rf "$staged_app"
     sudo ditto "$src_app" "$staged_app"
+    show_bar 88 "Clearing Gatekeeper attributes..." 0
     sudo xattr -cr "$staged_app" >/dev/null 2>&1 || true
     sudo rm -rf "$dest_app"
     sudo mv "$staged_app" "$dest_app"
@@ -234,7 +331,7 @@ install_latest_ride() {
   hdiutil detach "$mnt_dir" -quiet >/dev/null 2>&1 || true
   local installed_ver
   installed_ver="$(app_version "$dest_app")"
-  ok "RIDE $installed_ver installed at $dest_app."
+  show_bar 100 "RIDE $installed_ver installed at $dest_app" 1
 
   if [[ "$launch_after" -eq 1 ]]; then
     info "Launching RIDE..."
@@ -244,7 +341,7 @@ install_latest_ride() {
 
 show_status() {
   echo ""
-  echo "=== RIDE Status & Diagnostics (macOS $(uname -m)) ==="
+  printf '  %s=== RIDE Status & Diagnostics (macOS %s) ===%s\n' "$C_BOLD" "$(uname -m)" "$C_RESET"
   local pids
   pids="$(pgrep -x 'ride' 2>/dev/null | tr '\n' ' ' || true)"
   echo "  Running PIDs : ${pids:-None}"
@@ -297,8 +394,8 @@ if [[ "$ACTION" != "menu" ]]; then
 fi
 
 echo ""
-echo "  RIDE (Researchers IDE) — macOS Setup & Maintenance"
-echo "  --------------------------------------------------"
+printf '  %sRIDE (Researchers IDE) — macOS Setup & Maintenance%s\n' "$C_BOLD" "$C_RESET"
+printf '  %s--------------------------------------------------%s\n' "$C_DIM" "$C_RESET"
 show_status
 
 while true; do

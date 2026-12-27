@@ -22,10 +22,16 @@ param(
 
 $ErrorActionPreference = 'Stop'
 try {
+  [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+} catch {}
+try {
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 } catch {}
+
 $ManifestUrl = 'https://kamranmuazzam.github.io/Researchers-IDE-RIDE/latest.json'
 $FallbackExeUrl = 'https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe'
+$FillChar = [string][char]0x2588
+$EmptyChar = [string][char]0x2591
 
 function Test-IsAdmin {
   $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -38,11 +44,18 @@ function Write-Ok([string]$Msg)   { Write-Host "  [+] $Msg" -ForegroundColor Gre
 function Write-Warn([string]$Msg) { Write-Host "  [!] $Msg" -ForegroundColor Yellow }
 function Write-Err([string]$Msg)  { Write-Host "  [x] $Msg" -ForegroundColor Red }
 
-function Get-RideManifest {
-  try {
-    return Invoke-RestMethod -Uri $ManifestUrl -TimeoutSec 15 -UseBasicParsing
-  } catch {
-    return $null
+function Show-InlineBar([int]$Percent, [string]$Label, [bool]$Final = $false) {
+  $pct = [Math]::Max(0, [Math]::Min(100, $Percent))
+  $width = 26
+  $filled = [int][Math]::Round(($pct / 100.0) * $width)
+  $empty = $width - $filled
+  $bar = ($FillChar * $filled) + ($EmptyChar * $empty)
+  $line = "  [$bar] {0,3}%  $Label" -f $pct
+  $pad = [Math]::Max(0, 78 - $line.Length)
+  if ($Final) {
+    Write-Host ("`r$line" + (' ' * $pad)) -ForegroundColor Green
+  } else {
+    Write-Host ("`r$line" + (' ' * $pad)) -NoNewline -ForegroundColor Cyan
   }
 }
 
@@ -80,6 +93,14 @@ function Extract-ExeFromCommand([string]$Raw) {
     }
   }
   return (Clean-PathString $candidate)
+}
+
+function Get-RideManifest {
+  try {
+    return Invoke-RestMethod -Uri $ManifestUrl -TimeoutSec 15 -UseBasicParsing
+  } catch {
+    return $null
+  }
 }
 
 function Get-InstalledRidePaths {
@@ -141,12 +162,24 @@ function Get-RideUninstallers {
 }
 
 function Stop-RideProcesses {
-  Write-Info 'Closing all running RIDE instances...'
-  & taskkill.exe /F /IM ride.exe /T *> $null
-  Get-Process -ErrorAction SilentlyContinue |
-    Where-Object { $_.ProcessName -match '^(ride|RIDE.*setup)$' } |
-    Stop-Process -Force -ErrorAction SilentlyContinue
-  Start-Sleep -Seconds 2
+  $running = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^(ride|RIDE.*setup)$' })
+  if ($running.Count -eq 0) {
+    return
+  }
+  Write-Info "Closing $($running.Count) running RIDE process(es)..."
+  $prevPref = $ErrorActionPreference
+  $ErrorActionPreference = 'SilentlyContinue'
+  try {
+    foreach ($p in $running) {
+      Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+    }
+    if (Get-Process -Name 'ride' -ErrorAction SilentlyContinue) {
+      Start-Process -FilePath 'taskkill.exe' -ArgumentList '/F', '/IM', 'ride.exe', '/T' -WindowStyle Hidden -Wait -ErrorAction SilentlyContinue | Out-Null
+    }
+  } finally {
+    $ErrorActionPreference = $prevPref
+  }
+  Start-Sleep -Milliseconds 900
 }
 
 function Uninstall-AllRide([bool]$RemoveUserData) {
@@ -154,19 +187,24 @@ function Uninstall-AllRide([bool]$RemoveUserData) {
   $isAdmin = Test-IsAdmin
   $uninstallers = @(Get-RideUninstallers)
   $removedAny = $false
+  $totalSteps = [Math]::Max(1, $uninstallers.Count + 2)
+  $step = 0
 
   foreach ($u in $uninstallers) {
+    $step++
     $cleanU = Clean-PathString $u
     if (-not (Test-SafePath $cleanU)) { continue }
     $dir = Split-Path -Parent $cleanU
+    Show-InlineBar ([int](($step / $totalSteps) * 100)) "Uninstalling $dir..." $false
     if (($dir -like "$env:ProgramFiles*" -or $dir -like "${env:ProgramFiles(x86)}*") -and -not $isAdmin) {
+      Write-Host ''
       Write-Warn "Found machine-wide install at '$dir' - Windows may prompt for Administrator permission."
     }
-    Write-Info "Uninstalling $dir..."
     try {
       Start-Process -FilePath $cleanU -ArgumentList "/S _?=$dir" -Wait -ErrorAction Stop
       $removedAny = $true
     } catch {
+      Write-Host ''
       Write-Warn "Uninstaller returned an error for ${cleanU}: $($_.Exception.Message)"
     }
     if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-SafePath $dir)) {
@@ -174,42 +212,97 @@ function Uninstall-AllRide([bool]$RemoveUserData) {
     }
   }
 
-  # Clean any stray manual/portable RIDE executables if uninstall.exe was absent
+  $step++
+  Show-InlineBar ([int](($step / $totalSteps) * 100)) 'Cleaning leftover folders & Store packages...' $false
+
   foreach ($exe in @(Get-InstalledRidePaths)) {
     $cleanExe = Clean-PathString $exe
     if (-not $cleanExe) { continue }
     $dir = Split-Path -Parent $cleanExe
     if ((Split-Path -Leaf $dir) -match 'RIDE' -and (Test-SafePath $dir)) {
-      Write-Info "Removing leftover RIDE folder: $dir"
       Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
       $removedAny = $true
     }
   }
 
-  # Remove Microsoft Store / MSIX packages if present
   $appx = @(Get-AppxPackage -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '*RIDE*' -or $_.Name -like '*ResearchersIDE*' })
   foreach ($pkg in $appx) {
-    Write-Info "Removing Store/MSIX package $($pkg.Name)..."
     Remove-AppxPackage -Package $pkg.PackageFullName -ErrorAction SilentlyContinue
     $removedAny = $true
   }
 
   if ($RemoveUserData) {
     $rideHome = Join-Path $env:USERPROFILE '.ride'
-    if (Test-Path -LiteralPath $rideHome) {
-      Write-Info "Removing local RIDE data at $rideHome..."
+    if (Test-SafePath $rideHome) {
       Remove-Item -LiteralPath $rideHome -Recurse -Force -ErrorAction SilentlyContinue
     }
   }
 
   if ($removedAny) {
-    Write-Ok 'Existing RIDE installation(s) removed.'
+    Show-InlineBar 100 'Existing RIDE installation(s) removed.' $true
   } else {
-    Write-Info 'No existing RIDE installation found.'
+    Show-InlineBar 100 'No existing RIDE installation found.' $true
+  }
+}
+
+function Download-FileWithProgress([string]$Url, [string]$OutFile, [string]$TitleLabel) {
+  $partFile = "$OutFile.part"
+  if (Test-SafePath $partFile) { Remove-Item -LiteralPath $partFile -Force -ErrorAction SilentlyContinue }
+  try {
+    $req = [System.Net.HttpWebRequest]::Create($Url)
+    $req.Method = 'GET'
+    $req.AllowAutoRedirect = $true
+    $req.UserAgent = 'RIDE-Installer/1.0'
+    $req.Timeout = 30000
+    $req.ReadWriteTimeout = 30000
+    $resp = $req.GetResponse()
+    try {
+      $totalBytes = $resp.ContentLength
+      $inStream = $resp.GetResponseStream()
+      $outStream = [System.IO.File]::Open($partFile, [System.IO.FileMode]::Create, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+      try {
+        $buf = New-Object byte[] 262144
+        $readTotal = [long]0
+        $sw = [System.Diagnostics.Stopwatch]::StartNew()
+        $lastDraw = 0
+        while (($n = $inStream.Read($buf, 0, $buf.Length)) -gt 0) {
+          $outStream.Write($buf, 0, $n)
+          $readTotal += $n
+          $ms = $sw.ElapsedMilliseconds
+          if (($ms - $lastDraw) -ge 120) {
+            $lastDraw = $ms
+            $mbDone = [Math]::Round($readTotal / 1MB, 1)
+            $speed = if ($sw.Elapsed.TotalSeconds -gt 0.1) { [Math]::Round(($readTotal / 1MB) / $sw.Elapsed.TotalSeconds, 1) } else { 0 }
+            if ($totalBytes -gt 0) {
+              $mbTotal = [Math]::Round($totalBytes / 1MB, 1)
+              $pct = [int][Math]::Min(99, [Math]::Floor(($readTotal * 100.0) / $totalBytes))
+              Show-InlineBar $pct "$TitleLabel  $mbDone / $mbTotal MB  ($speed MB/s)" $false
+            } else {
+              Show-InlineBar 50 "$TitleLabel  $mbDone MB  ($speed MB/s)" $false
+            }
+          }
+        }
+        $mbDone = [Math]::Round($readTotal / 1MB, 1)
+        Show-InlineBar 100 "$TitleLabel  $mbDone MB downloaded" $true
+      } finally {
+        $outStream.Dispose()
+        $inStream.Dispose()
+      }
+    } finally {
+      $resp.Dispose()
+    }
+    if (Test-SafePath $OutFile) { Remove-Item -LiteralPath $OutFile -Force -ErrorAction SilentlyContinue }
+    Move-Item -LiteralPath $partFile -Destination $OutFile -Force
+  } catch {
+    if (Test-SafePath $partFile) { Remove-Item -LiteralPath $partFile -Force -ErrorAction SilentlyContinue }
+    Write-Host ''
+    Write-Info 'Retrying download with Invoke-WebRequest...'
+    Invoke-WebRequest -Uri $Url -OutFile $OutFile -UseBasicParsing
   }
 }
 
 function Install-LatestRide([bool]$LaunchAfter) {
+  Show-InlineBar 5 'Checking latest release...' $false
   $manifest = Get-RideManifest
   $url = $FallbackExeUrl
   $expectedSha = $null
@@ -222,54 +315,73 @@ function Install-LatestRide([bool]$LaunchAfter) {
       if ($manifest.platforms.windowsX8664.sha256) { $expectedSha = $manifest.platforms.windowsX8664.sha256 }
     }
   }
+  Show-InlineBar 100 "Target version: RIDE v$targetVer" $true
 
   $installer = Join-Path $env:TEMP 'RIDE_x64-setup.exe'
-  Write-Info "Downloading RIDE ($targetVer)..."
-  $hasCurl = [bool](Get-Command curl.exe -ErrorAction SilentlyContinue)
-  if ($hasCurl) {
-    try {
-      & curl.exe -fL --progress-bar $url -o $installer
-      if ($LASTEXITCODE -ne 0) { throw "curl exited with $LASTEXITCODE" }
-    } catch {
-      Write-Info 'Retrying download with Invoke-WebRequest...'
-      Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
-    }
-  } else {
-    Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
-  }
+  Download-FileWithProgress -Url $url -OutFile $installer -TitleLabel "RIDE v$targetVer"
 
   if (-not (Test-SafePath $installer) -or (Get-Item -LiteralPath $installer).Length -lt 100000) {
     throw 'Downloaded installer appears incomplete or invalid.'
   }
 
   if ($expectedSha) {
+    Show-InlineBar 50 'Verifying SHA-256 checksum...' $false
     $actualSha = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($actualSha -ne $expectedSha.ToLowerInvariant()) {
+      Write-Host ''
       Remove-Item -LiteralPath $installer -Force -ErrorAction SilentlyContinue
       throw "SHA-256 verification failed (expected $expectedSha, got $actualSha)."
     }
-    Write-Ok "Verified installer SHA-256 ($($actualSha.Substring(0, 12))...)."
+    Show-InlineBar 100 "SHA-256 verified ($($actualSha.Substring(0, 12))...)" $true
   }
 
   Stop-RideProcesses
-  Write-Info "Running silent installer ($installer /S)..."
-  $proc = Start-Process -FilePath $installer -ArgumentList '/S' -Wait -PassThru
-  if ($proc.ExitCode -ne 0) {
+
+  $isAdmin = Test-IsAdmin
+  $existing = @(Get-InstalledRidePaths)
+  $targetDir = if ($existing.Count -gt 0) {
+    Split-Path -Parent $existing[0]
+  } elseif ($isAdmin) {
+    Join-Path $env:ProgramFiles 'RIDE'
+  } else {
+    Join-Path $env:LOCALAPPDATA 'RIDE'
+  }
+
+  $nsisArgs = @('/S', "/D=$targetDir")
+  $proc = Start-Process -FilePath $installer -ArgumentList $nsisArgs -PassThru
+  $pct = 10
+  while (-not $proc.HasExited) {
+    $pct = [Math]::Min(90, $pct + 4)
+    Show-InlineBar $pct "Installing RIDE v$targetVer into $targetDir..." $false
+    Start-Sleep -Milliseconds 300
+    $proc.Refresh()
+  }
+  try { $proc.WaitForExit() } catch {}
+  if ($null -ne $proc.ExitCode -and $proc.ExitCode -ne 0) {
+    Write-Host ''
     throw "Installer exited with code $($proc.ExitCode)."
+  }
+
+  # Wait cleanly up to 15s for NSIS file flush / sub-process completion
+  $installed = @()
+  for ($i = 0; $i -lt 30; $i++) {
+    Show-InlineBar ([Math]::Min(98, 90 + [int]($i / 4))) 'Finalizing RIDE installation...' $false
+    $installed = @(Get-InstalledRidePaths)
+    if ($installed.Count -gt 0) { break }
+    Start-Sleep -Milliseconds 500
   }
   Remove-Item -LiteralPath $installer -Force -ErrorAction SilentlyContinue
 
-  Start-Sleep -Seconds 3
-  $installed = @(Get-InstalledRidePaths)
   if ($installed.Count -gt 0) {
     $ver = (Get-Item -LiteralPath $installed[0]).VersionInfo.ProductVersion
-    Write-Ok "RIDE $ver installed at $($installed[0])."
+    Show-InlineBar 100 "RIDE $ver installed at $($installed[0])" $true
     if ($LaunchAfter) {
       Write-Info 'Launching RIDE...'
       Start-Process -FilePath $installed[0]
     }
   } else {
-    Write-Warn 'Installation finished, but ride.exe was not found in standard paths.'
+    Write-Host ''
+    Write-Warn "Installation finished, but ride.exe was not found in '$targetDir' or standard paths."
   }
 }
 
