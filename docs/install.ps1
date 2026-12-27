@@ -542,31 +542,71 @@ function Invoke-RideAction([string]$Chosen, [bool]$Interactive = $false) {
   }
 }
 
-if ($Action -ne 'menu') {
-  Invoke-RideAction $Action $false
-  return
+function Wait-BeforeExit([int]$Seconds = 10, [bool]$Failed = $false) {
+  $label = if ($Failed) { 'Setup encountered an error.' } else { 'Finished.' }
+  $color = if ($Failed) { 'Yellow' } else { 'DarkGray' }
+  $keyPressed = $false
+  for ($s = $Seconds; $s -ge 1; $s--) {
+    $msg = "  $label Closing in {0,2}s (press any key to close now)...   " -f $s
+    Write-Host "`r$msg" -NoNewline -ForegroundColor $color
+    for ($tick = 0; $tick -lt 10; $tick++) {
+      try {
+        if (-not [Console]::IsInputRedirected -and [Console]::KeyAvailable) {
+          [void][Console]::ReadKey($true)
+          $keyPressed = $true
+          break
+        }
+      } catch {}
+      Start-Sleep -Milliseconds 100
+    }
+    if ($keyPressed) { break }
+  }
+  Write-Host ("`r  $label                                                     ") -ForegroundColor $color
+  Write-Host ''
 }
 
-Write-Host ''
-Write-Host '  RIDE (Researchers IDE) - Windows Setup & Maintenance' -ForegroundColor White
-Write-Host '  ----------------------------------------------------' -ForegroundColor DarkGray
-Show-RideStatus
+$scriptFailed = $false
+$shouldPause = $true
 
-while ($true) {
-  Write-Host '  Choose an action:'
-  Write-Host '    [1] Install / Update to latest RIDE'
-  Write-Host '    [2] Repair (close, clean uninstall all copies, fresh reinstall)'
-  Write-Host '    [3] Uninstall completely'
-  Write-Host '    [4] Refresh status'
-  Write-Host '    [5] Exit'
-  $pick = (Read-Host '  Enter choice (1-5)').Trim()
-  switch ($pick) {
-    '1' { Invoke-RideAction 'install' $true; break }
-    '2' { Invoke-RideAction 'repair' $true; break }
-    '3' { Invoke-RideAction 'uninstall' $true; break }
-    '4' { Show-RideStatus; continue }
-    '5' { return }
-    default { Write-Warn 'Please enter 1, 2, 3, 4, or 5.' }
+try {
+  if ($Action -ne 'menu') {
+    Invoke-RideAction $Action $false
+  } else {
+    Write-Host ''
+    Write-Host '  RIDE (Researchers IDE) - Windows Setup & Maintenance' -ForegroundColor White
+    Write-Host '  ----------------------------------------------------' -ForegroundColor DarkGray
+    Show-RideStatus
+
+    while ($true) {
+      Write-Host '  Choose an action:'
+      Write-Host '    [1] Install / Update to latest RIDE'
+      Write-Host '    [2] Repair (close, clean uninstall all copies, fresh reinstall)'
+      Write-Host '    [3] Uninstall completely'
+      Write-Host '    [4] Refresh status'
+      Write-Host '    [5] Exit'
+      $pick = (Read-Host '  Enter choice (1-5)').Trim()
+      switch ($pick) {
+        '1' { Invoke-RideAction 'install' $true; break }
+        '2' { Invoke-RideAction 'repair' $true; break }
+        '3' { Invoke-RideAction 'uninstall' $true; break }
+        '4' { Show-RideStatus; continue }
+        '5' { $shouldPause = $false; break }
+        default { Write-Warn 'Please enter 1, 2, 3, 4, or 5.' }
+      }
+      if ($pick -in @('1', '2', '3', '5')) { break }
+    }
   }
-  if ($pick -in @('1', '2', '3')) { break }
+} catch {
+  $scriptFailed = $true
+  $shouldPause = $true
+  Write-Host ''
+  Write-Err $_.Exception.Message
+}
+
+if ($shouldPause) {
+  Wait-BeforeExit -Seconds 10 -Failed $scriptFailed
+}
+
+if ($scriptFailed) {
+  [Environment]::ExitCode = 1
 }
