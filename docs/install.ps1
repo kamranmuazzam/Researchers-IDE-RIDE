@@ -4,14 +4,14 @@
 
 .USAGE
   # Automatic zero-click install / update (Command Prompt or PowerShell, non-admin works):
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex"
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://ride.natds.com/install.ps1 | iex"
 
   # PowerShell shorthand:
-  irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
+  irm https://ride.natds.com/install.ps1 | iex
 
   # Optional actions (repair / uninstall / interactive menu / status):
-  $env:RIDE_ACTION = 'repair'; irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
-  $env:RIDE_ACTION = 'menu'; irm https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.ps1 | iex
+  $env:RIDE_ACTION = 'repair'; irm https://ride.natds.com/install.ps1 | iex
+  $env:RIDE_ACTION = 'menu'; irm https://ride.natds.com/install.ps1 | iex
 
   # Local file execution:
   .\scripts\install.ps1 -Action auto|install|update|repair|uninstall|status|menu [-Yes] [-NoLaunch] [-PurgeData]
@@ -32,7 +32,7 @@ try {
   [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 } catch {}
 
-$ManifestUrl = 'https://kamranmuazzam.github.io/Researchers-IDE-RIDE/latest.json'
+$ManifestUrl = 'https://ride.natds.com/latest.json'
 $FallbackExeUrl = 'https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_x64-setup.exe'
 $FillChar = [string][char]0x2588
 $EmptyChar = [string][char]0x2591

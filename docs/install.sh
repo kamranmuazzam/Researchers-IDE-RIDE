@@ -4,11 +4,11 @@ set -euo pipefail
 # RIDE (Researchers IDE) Interactive Installer, Updater, Repair & Uninstaller for macOS.
 #
 # Usage:
-#   curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash
-#   curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash -s -- --repair
-#   curl -fsSL https://kamranmuazzam.github.io/Researchers-IDE-RIDE/install.sh | bash -s -- --menu
+#   curl -fsSL https://ride.natds.com/install.sh | bash
+#   curl -fsSL https://ride.natds.com/install.sh | bash -s -- --repair
+#   curl -fsSL https://ride.natds.com/install.sh | bash -s -- --menu
 
-MANIFEST_URL="https://kamranmuazzam.github.io/Researchers-IDE-RIDE/latest.json"
+MANIFEST_URL="https://ride.natds.com/latest.json"
 FALLBACK_DMG_URL="https://github.com/kamranmuazzam/Researchers-IDE-RIDE/releases/latest/download/RIDE_aarch64.dmg"
 BUNDLE_ID="com.ride.researchers-ide"
 
