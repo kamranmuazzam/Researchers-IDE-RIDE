@@ -1,19 +1,16 @@
 <#
 .SYNOPSIS
-  RIDE (Researchers IDE) Interactive Installer, Updater, Repair & Uninstaller for Windows.
+  RIDE (Researchers IDE) Installer, Updater, Repair & Uninstaller for Windows (Microsoft PowerShell).
 
 .USAGE
-  # Automatic zero-click install / update (Command Prompt or PowerShell, non-admin works):
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://ride.natds.com/install.ps1 | iex"
-
-  # PowerShell shorthand:
+  # Install or update RIDE in Microsoft PowerShell (no admin needed):
   irm https://ride.natds.com/install.ps1 | iex
 
   # Optional actions (repair / uninstall / interactive menu / status):
   $env:RIDE_ACTION = 'repair'; irm https://ride.natds.com/install.ps1 | iex
   $env:RIDE_ACTION = 'menu'; irm https://ride.natds.com/install.ps1 | iex
 
-  # Local file execution:
+  # Local execution:
   .\scripts\install.ps1 -Action auto|install|update|repair|uninstall|status|menu [-Yes] [-NoLaunch] [-PurgeData]
 #>
 param(
@@ -87,7 +84,7 @@ function Show-RideLogo {
     }
     Write-Host $sb.ToString() -ForegroundColor Cyan
   }
-  Write-Host '  Researchers IDE  -  Windows Installer & Maintenance' -ForegroundColor DarkGray
+  Write-Host '  Researchers IDE  -  Windows Installer & Updater' -ForegroundColor DarkGray
   Write-Host ''
 }
 
@@ -591,7 +588,7 @@ function Show-RideStatus {
 function Confirm-Choice([string]$Prompt, [bool]$DefaultYes = $false) {
   if ($Yes) { return $true }
   $suffix = if ($DefaultYes) { '[Y/n]' } else { '[y/N]' }
-  $ans = Read-Host "$Prompt $suffix"
+  $ans = Read-Host "  $Prompt $suffix"
   if ([string]::IsNullOrWhiteSpace($ans)) { return $DefaultYes }
   return $ans.Trim().ToLowerInvariant().StartsWith('y')
 }

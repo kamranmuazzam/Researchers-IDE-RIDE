@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# RIDE (Researchers IDE) Interactive Installer, Updater, Repair & Uninstaller for macOS.
+# RIDE (Researchers IDE) Installer, Updater, Repair & Uninstaller for macOS (Terminal).
 #
 # Usage:
 #   curl -fsSL https://ride.natds.com/install.sh | bash
@@ -68,7 +68,7 @@ show_ride_logo() {
   printf '  %s\n' "██╔══██╗ ██║ ██║  ██║ ██╔══╝  "
   printf '  %s\n' "██║  ██║ ██║ ██████╔╝ ███████╗"
   printf '  %s%s\n' "╚═╝  ╚═╝ ╚═╝ ╚═════╝  ╚══════╝" "$C_RESET"
-  printf '  %sResearchers IDE  —  macOS Installer & Maintenance%s\n\n' "$C_DIM" "$C_RESET"
+  printf '  %sResearchers IDE  —  Mac Installer & Updater%s\n\n' "$C_DIM" "$C_RESET"
 }
 
 glyph_spec() {

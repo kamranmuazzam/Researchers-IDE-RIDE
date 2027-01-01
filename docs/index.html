@@ -177,18 +177,29 @@
         </div>
 
         <details class="quiet-details">
-          <summary>Advanced: Command-line install &amp; file checksums</summary>
-          <div class="tech-grid" style="grid-template-columns: 1fr;">
+          <summary>Install via Terminal (macOS) or Microsoft PowerShell (Windows) &amp; Checksums</summary>
+          <div class="tech-grid">
             <div class="cmd-box">
               <div class="cmd-bar">
-                <span>macOS Terminal, Windows Command Prompt &amp; PowerShell (Zero-click Install / Update)</span>
+                <span>macOS · Terminal</span>
                 <button
                   type="button"
                   class="cmd-copy"
-                  data-copy="set _r &#x27; &gt;nul 2&gt;nul &amp; powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;Write-Host Connecting... -ForegroundColor Cyan; [Net.ServicePointManager]::SecurityProtocol=3072; try { irm https://ride.natds.com/install.ps1 -TimeoutSec 20 | iex } catch { Write-Host $_.Exception.Message -ForegroundColor Red; Start-Sleep 10 }&quot; &amp; set _r=&#x27; ; set _r &quot;\&quot; ; Write-Host &#x27;Starting RIDE setup...&#x27; -ForegroundColor Cyan; [Net.ServicePointManager]::SecurityProtocol=3072; try { $s=irm &#x27;https://ride.natds.com/install.ps1&#x27; -TimeoutSec 20; iex $s } catch { Write-Host $_.Exception.Message -ForegroundColor Red; Start-Sleep 10 } # &quot; ; case $(uname -s) in Darwin) curl -fsSL https://ride.natds.com/install.sh | bash;; esac ; set _r &#x27;&quot;&#x27;"
+                  data-copy="curl -fsSL https://ride.natds.com/install.sh | bash"
                 >Copy</button>
               </div>
-              <pre class="cmd-pre"><code>set _r ' &gt;nul 2&gt;nul &amp; powershell -NoProfile -ExecutionPolicy Bypass -Command "Write-Host Connecting... -ForegroundColor Cyan; [Net.ServicePointManager]::SecurityProtocol=3072; try { irm https://ride.natds.com/install.ps1 -TimeoutSec 20 | iex } catch { Write-Host $_.Exception.Message -ForegroundColor Red; Start-Sleep 10 }" &amp; set _r=' ; set _r "\" ; Write-Host 'Starting RIDE setup...' -ForegroundColor Cyan; [Net.ServicePointManager]::SecurityProtocol=3072; try { $s=irm 'https://ride.natds.com/install.ps1' -TimeoutSec 20; iex $s } catch { Write-Host $_.Exception.Message -ForegroundColor Red; Start-Sleep 10 } # " ; case $(uname -s) in Darwin) curl -fsSL https://ride.natds.com/install.sh | bash;; esac ; set _r '"'</code></pre>
+              <pre class="cmd-pre"><code>curl -fsSL https://ride.natds.com/install.sh | bash</code></pre>
+            </div>
+            <div class="cmd-box">
+              <div class="cmd-bar">
+                <span>Windows · Microsoft PowerShell</span>
+                <button
+                  type="button"
+                  class="cmd-copy"
+                  data-copy="irm https://ride.natds.com/install.ps1 | iex"
+                >Copy</button>
+              </div>
+              <pre class="cmd-pre"><code>irm https://ride.natds.com/install.ps1 | iex</code></pre>
             </div>
           </div>
           <p style="margin: 12px 0 0; font-size: 12px; color: var(--ink-muted);">
